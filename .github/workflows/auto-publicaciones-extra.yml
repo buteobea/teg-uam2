@@ -8,9 +8,6 @@ on:
 permissions:
   contents: write
   issues: write
-concurrency:
-  group: automatizaciones
-  cancel-in-progress: false
 jobs:
   ejecutar:
     runs-on: ubuntu-latest
