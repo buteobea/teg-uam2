@@ -1,0 +1,57 @@
+# Aplica las altas y bajas que la comisión marca en el aviso «Revisión de miembros».
+# Basta con marcar la casilla de una persona en el aviso: en un par de minutos se da de alta
+# (con sus datos de la UAM) o pasa a antiguos miembros. Solo cuentan las marcas de personas
+# con acceso de escritura al repositorio. Explicación en herramientas/confirmar-miembros.mjs.
+name: "Confirmar miembros"
+on:
+  issues:
+    types: [edited]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  aplicar:
+    if: contains(github.event.issue.labels.*.name, 'revisar-miembros') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    env:
+      CUERPO: ${{ github.event.issue.body }}
+      NUMERO: ${{ github.event.issue.number }}
+      QUIEN: ${{ github.event.sender.login }}
+      GH_TOKEN: ${{ github.token }}
+      SALIDA: /tmp/teg-auto
+    steps:
+      - name: ¿Quien ha marcado tiene permiso?
+        run: |
+          p=$(gh api "repos/${{ github.repository }}/collaborators/$QUIEN/permission" --jq .permission 2>/dev/null || echo none)
+          echo "Permiso de $QUIEN: $p"
+          case "$p" in admin|maintain|write) ;; *) echo "::error::$QUIEN no tiene permiso para dar altas o bajas."; exit 1;; esac
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Aplicar altas y bajas marcadas
+        run: node herramientas/confirmar-miembros.mjs
+      - name: Reducir fotos nuevas
+        run: |
+          pip install --quiet pillow
+          python3 - <<'PY'
+          import pathlib
+          from PIL import Image
+          for f in pathlib.Path('img/personas').glob('*.jpg'):
+              im = Image.open(f)
+              if max(im.size) > 300:
+                  im.convert('RGB').resize((280, int(im.height * 280 / im.width))).save(f, quality=86); print('reducida', f)
+          PY
+      - name: Comprobar datos.js
+        run: node herramientas/validar.mjs
+      - uses: ./.github/actions/guardar
+        with:
+          mensaje: "Miembros: altas y bajas confirmadas en el aviso #${{ github.event.issue.number }}"
+      - name: Actualizar el aviso
+        run: |
+          gh issue edit "$NUMERO" -R "${{ github.repository }}" --body-file "$SALIDA/cuerpo.md"
+          if [ "$(cat $SALIDA/pendientes.txt)" = "0" ]; then
+            gh issue close "$NUMERO" -R "${{ github.repository }}" --comment "✅ Todo decidido. Los cambios ya están en la web."
+          fi

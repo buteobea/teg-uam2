@@ -14,7 +14,7 @@ on:
   pull_request:
   workflow_dispatch:
   workflow_run:
-    workflows: ["Actualizar publicaciones", "Ofertas", "Miembros", "Tesis", "Publicaciones: acceso abierto, cuartil y resumen", "Datos y código", "Proyectos sugeridos", "Espectrograma del mes", "Noticias propuestas", "Publicar noticia"]
+    workflows: ["Actualizar publicaciones", "Ofertas", "Miembros", "Tesis", "Publicaciones: acceso abierto, cuartil y resumen", "Datos y código", "Proyectos sugeridos", "Espectrograma del mes", "Noticias propuestas", "Publicar noticia", "Confirmar miembros"]
     types: [completed]
 permissions:
   contents: read
