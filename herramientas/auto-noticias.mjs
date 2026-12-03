@@ -83,7 +83,7 @@ export async function main({ pedirFn = pedir, escribir = true } = {}) {
   // una propuesta (issue) por noticia, con la entrada ya preparada para NOVEDADES
   const dir = (process.env.SALIDA || '/tmp/teg-auto') + '/propuestas'; fs.mkdirSync(dir, { recursive: true });
   propuestas.slice(0, 15).forEach((p, i) => {
-    const entrada = { fecha: p.fecha, tipo: p.fuente === 'UAM' ? 'Investigación' : 'Prensa', t: p.t, txt: (p.texto || '').split(/(?<=\.)\s/).slice(0, 2).join(' ').slice(0, 280) || `${p.quien.join(', ')} en ${p.fuente}.`, url: p.url, img: p.img };
+    const entrada = { fecha: p.fecha, tipo: p.fuente === 'UAM' ? 'Investigación' : 'Prensa', t: p.t, txt: (p.texto || '').trim().split(/(?<=\.)\s/).slice(0, 2).join(' ').slice(0, 280) || `${p.quien.join(', ')} en ${p.fuente}.`, url: p.url, img: /logo|escudo|favicon|icon/i.test(p.img || '') ? '' : p.img }; // el logo de la web no sirve como foto
     const cuerpo = `**${p.t}**\n\n${p.fuente} · ${p.fecha} · [abrir la noticia](${p.url})\n\nMenciona a: ${p.quien.join(', ')}\n\n` +
       `- [ ] **Publicar en la web** (marca la casilla y se publica sola en un par de minutos) <!-- publicar-noticia -->\n\nOtras formas:\n- Para **publicarla**, también puedes añadir la etiqueta \`publicar\`, o copiar el bloque de abajo al principio de \`NOVEDADES\` en \`datos.js\`. Si quieres, antes edita el texto de abajo (menú ··· → Edit): se publica tal cual.\n- Para **descartarla**, cierra esta propuesta.\n\n` +
       '```json\n' + JSON.stringify(entrada, null, 2) + '\n```\n';
