@@ -68,7 +68,7 @@ Cada una es un archivo en `.github/workflows/` que ejecuta un script de `herrami
 | Miembros: despacho, teléfono, correo y foto | día 2 | Directorio del Departamento de Ecología (UAM) | `datos.js` + aviso `revisar-miembros` con posibles altas y bajas; **al marcar una casilla se aplica sola** (`confirmar-miembros.yml`) |
 | Tesis leídas | día 2 | Repositorio de la UAM (Biblos-e) | `TESIS` en `datos.js` (pasa de «en curso» a «leída» y añade el enlace) |
 | Datos y código publicados | día 2 | DataCite (Zenodo, GBIF, Dryad, Figshare…) por ORCID | `datos-abiertos.js` (sección en Publicaciones y en cada ficha) |
-| Noticias que mencionan al grupo | día 3 | Noticias de la UAM + Google News | un aviso `propuesta-noticia` por noticia; **para publicarla, ponerle la etiqueta `publicar`**; cerrarlo la descarta |
+| Noticias que mencionan al grupo | día 3 | Noticias de la UAM + Google News | un aviso `propuesta-noticia` por noticia; **para publicarla, marcar su casilla «Publicar en la web» o ponerle la etiqueta `publicar`**; cerrarlo la descarta |
 | Proyectos sugeridos | día 3 | Financiación declarada en los artículos (OpenAlex) | aviso `revisar-proyectos` con las ayudas que no están en `PROYECTOS` |
 | Espectrograma del mes | día 1 | Biblioteca de grabaciones de Xeno-canto | `espectrograma.js` |
 

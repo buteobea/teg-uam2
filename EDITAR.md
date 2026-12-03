@@ -259,7 +259,7 @@ Los textos que no son datos (la presentación de la portada, «Formación», «C
 - **Tesis leídas:** una vez al mes, desde el repositorio de la UAM; la tesis pasa a «leída» con su fecha y el enlace al texto completo.
 - **Datos y código publicados** (Zenodo, GBIF, Dryad…): una vez al mes, por el ORCID de cada miembro.
 - **Proyectos:** una vez al mes se abre un aviso **«Proyectos sugeridos»** con las ayudas que aparecen en los artículos y no están en la web. Para añadirlos, sigue la receta de `PROYECTOS`.
-- **Noticias:** una vez al mes, cada noticia que menciona al grupo o a sus miembros se abre como aviso **«Noticia: …»**. Para publicarla, ábrela, puedes corregir el texto (··· → Edit) y ponle la etiqueta **`publicar`** (columna derecha, *Labels*). Si no interesa, ciérrala.
+- **Noticias:** una vez al mes, cada noticia que menciona al grupo o a sus miembros se abre como aviso **«Noticia: …»**. Para publicarla, ábrela y **marca la casilla «Publicar en la web»** (antes puedes corregir el texto con ··· → Edit); también vale ponerle la etiqueta **`publicar`** o copiarla a mano en `NOVEDADES`. Si no interesa, ciérrala.
 - **Espectrograma de la portada:** cambia cada mes a otra grabación real de Xeno-canto (licencia CC BY-NC-SA 4.0, sin sonido). Para añadir grabaciones, ver el `README.md`.
 
 ## 8. Si algo sale mal

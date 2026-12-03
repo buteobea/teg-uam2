@@ -1,23 +1,32 @@
-# Publica una noticia propuesta cuando la comisión le pone la etiqueta «publicar».
+# Publica una noticia propuesta cuando la comisión marca la casilla «Publicar en la web»
+# o le pone la etiqueta «publicar». Solo cuenta si lo hace alguien con permiso de escritura.
 # Toma el bloque ```json de la propuesta (se puede editar antes), lo añade al principio
 # de NOVEDADES en datos.js, comprueba el archivo, lo guarda y cierra la propuesta.
 name: "Publicar noticia"
 on:
   issues:
-    types: [labeled]
+    types: [labeled, edited]
 permissions:
   contents: write
   issues: write
 jobs:
   publicar:
-    if: github.event.label.name == 'publicar' && contains(github.event.issue.labels.*.name, 'propuesta-noticia')
+    if: >-
+      contains(github.event.issue.labels.*.name, 'propuesta-noticia') && github.event.issue.state == 'open' &&
+      ((github.event.action == 'labeled' && github.event.label.name == 'publicar') ||
+       (github.event.action == 'edited' && contains(github.event.issue.body, '- [x] **Publicar en la web**')))
     runs-on: ubuntu-latest
     env:
       CUERPO: ${{ github.event.issue.body }}
       NUMERO: ${{ github.event.issue.number }}
       GH_TOKEN: ${{ github.token }}
       SALIDA: /tmp/teg-auto
+      QUIEN: ${{ github.event.sender.login }}
     steps:
+      - name: ¿Quien la aprueba tiene permiso?
+        run: |
+          p=$(gh api "repos/${{ github.repository }}/collaborators/$QUIEN/permission" --jq .permission 2>/dev/null || echo none)
+          case "$p" in admin|maintain|write) echo "Aprueba $QUIEN ($p)";; *) echo "::error::$QUIEN no tiene permiso para publicar noticias."; exit 1;; esac
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -37,4 +46,4 @@ jobs:
       - name: Avisar si algo falló
         if: failure()
         run: |
-          gh issue comment "$NUMERO" -R "${{ github.repository }}" --body "No he podido publicarla: el bloque de texto (json) de la propuesta tiene algún error. Corrígelo (menú ··· → Edit), quita la etiqueta «publicar» y vuelve a ponerla."
+          gh issue comment "$NUMERO" -R "${{ github.repository }}" --body "No he podido publicarla: el bloque de texto (json) de la propuesta tiene algún error. Corrígelo (menú ··· → Edit), y vuelve a marcar la casilla (o quita y pon la etiqueta «publicar»)."
