@@ -10,8 +10,8 @@
       · posibles ALTAS: personas del departamento que no están en la web y cuya ficha
         menciona el TEG o el grupo de Ecología Terrestre, o que firman tesis del grupo;
       · posibles BAJAS: miembros activos que ya no aparecen en ningún listado.
-   Altas y bajas no se aplican solas: decide la comisión (marcar "antiguo": true o
-   añadir a la persona en datos.js).
+   Altas y bajas no se aplican solas: la comisión marca las casillas del aviso y
+   herramientas/confirmar-miembros.mjs las aplica (alta con sus datos de la UAM, o "antiguo": true).
    ===================================================================== */
 import fs from 'node:fs';
 import { cargar, DATOS, ruta, norm, slug, pedir, textoPlano, cambiarEntrada, informe, esPrincipal } from './lib/comun.mjs';
@@ -89,8 +89,8 @@ export async function main({ pedirFn = pedir, escribir = true } = {}) {
   let aviso = '';
   if (altas.length || bajas.length) {
     aviso = `Revisión mensual de miembros (${new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}). Comparación automática con los listados de personal del [Departamento de Ecología](${BASE}).\n\n`;
-    if (altas.length) aviso += `### ¿Altas?\nPersonas del departamento que no están en la web y que podrían ser del grupo:\n\n${altas.map(a => `- [ ] **${a.nombre}** (${a.categoria || a.listado}) — ${a.motivo}. [Ficha UAM](${a.url})`).join('\n')}\n\nPara darla de alta, añádela a \`MIEMBROS\` en \`datos.js\` (ver [EDITAR.md](../blob/main/EDITAR.md)). Su despacho, teléfono y foto se completarán solos el mes siguiente.\n\n`;
-    if (bajas.length) aviso += `### ¿Bajas?\nMiembros activos que ya no aparecen en ningún listado del departamento:\n\n${bajas.map(m => `- [ ] **${m.nombre}**${m.puesto ? ` (${m.puesto})` : ''}`).join('\n')}\n\nSi ya no están en el grupo, añade \`"antiguo": true\` a su entrada en \`datos.js\`. Si siguen (por ejemplo, con un contrato que no figura en la web de la UAM), cierra este aviso.\n`;
+    if (altas.length) aviso += `### ¿Altas?\nPersonas del departamento que no están en la web y que podrían ser del grupo:\n\n${altas.map(a => `- [ ] **${a.nombre}** (${a.categoria || a.listado}) — ${a.motivo}. [Ficha UAM](${a.url}) <!-- alta:${a.url}|${a.nombre} -->`).join('\n')}\n\n**Marca la casilla de quien sí es del grupo** y se dará de alta sola en un par de minutos, con su puesto, despacho, teléfono, correo y foto de la UAM.\n\n`;
+    if (bajas.length) aviso += `### ¿Bajas?\nMiembros activos que ya no aparecen en ningún listado del departamento:\n\n${bajas.map(m => `- [ ] **${m.nombre}**${m.puesto ? ` (${m.puesto})` : ''} <!-- baja:${m.nombre} -->`).join('\n')}\n\n**Marca la casilla de quien ya no está en el grupo** y pasará sola a «Antiguos miembros» (no se borra nada). Si alguien sigue aunque no aparezca en la UAM, deja su casilla sin marcar.\n\nEste aviso se cierra solo cuando no queda nada por decidir; también puedes cerrarlo tú.\n`;
   }
   informe({ resumen, aviso });
   return { resumen, altas, bajas };
