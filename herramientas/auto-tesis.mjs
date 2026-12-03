@@ -40,12 +40,15 @@ export async function main({ pedirFn = pedir, escribir = true } = {}) {
   for (const m of M) { try { for (const t of await buscarTesis(m.nombre, pedirFn)) vistas.set(t.url || t.t, t); } catch (e) { console.warn(`No pude buscar las tesis de ${m.nombre}: ${e.message}`); } }
   const resumen = [];
   for (const t of vistas.values()) {
-    const ya = T.find(x => mismaPersona(x.autor, t.autor) && (norm(x.t).slice(0, 25) === norm(t.t).slice(0, 25) || x.estado === 'curso'));
+    // la misma tesis puede estar con otro título (traducido) o con la fecha escrita de otra forma: basta con el mismo autor
+    // y el mismo año (o una tesis en curso o sin año); solo si no, es una tesis distinta
+    const año = f => (String(f || '').match(/(19|20)\d\d/) || [])[0];
+    const ya = T.find(x => mismaPersona(x.autor, t.autor) && (norm(x.t).slice(0, 25) === norm(t.t).slice(0, 25) || x.estado === 'curso' || !año(x.fecha) || Math.abs(año(x.fecha) - año(t.fecha)) <= 1));
     if (ya) {
       if (ya.estado === 'curso' || !ya.url) {
         const nuevo = { ...ya, estado: 'leida', fecha: ya.estado === 'curso' ? fechaES(t.fecha) : ya.fecha, url: t.url };
         if (ya.estado === 'curso' && /provisional/i.test(ya.t)) nuevo.t = t.t;
-        src = cambiarEntrada(src, 'TESIS', 'autor', ya.autor, nuevo);
+        src = cambiarEntrada(src, 'TESIS', 't', ya.t, nuevo); // por título: un autor puede tener más de una entrada
         resumen.push(ya.estado === 'curso' ? `Tesis de ${ya.autor}: pasa a leída (${fechaES(t.fecha)})` : `Tesis de ${ya.autor}: enlace al texto completo`);
       }
       continue;

@@ -9,7 +9,7 @@
    (Zenodo crea un DOI por versión) se agrupan en una sola entrada.
    ===================================================================== */
 import fs from 'node:fs';
-import { cargar, ruta, limpio, pedir, hoy, informe, esPrincipal } from './lib/comun.mjs';
+import { cargar, textoPlano, ruta, limpio, pedir, hoy, informe, esPrincipal } from './lib/comun.mjs';
 
 const TIPOS = 'dataset,software';
 export async function main({ pedirFn = pedir, escribir = true } = {}) {
@@ -19,7 +19,7 @@ export async function main({ pedirFn = pedir, escribir = true } = {}) {
     const q = encodeURIComponent(`creators.nameIdentifiers.nameIdentifier:"https://orcid.org/${m.orcid}"`);
     let j; try { j = await pedirFn(`https://api.datacite.org/dois?query=${q}&resource-type-id=${TIPOS}&page[size]=100`, { json: true }); } catch (e) { console.warn(`DataCite no respondió para ${m.nombre}`); continue; }
     for (const d of j?.data || []) {
-      const a = d.attributes || {}; const t = (a.titles?.[0]?.title || '').trim(); if (!t) continue;
+      const a = d.attributes || {}; const t = textoPlano(a.titles?.[0]?.title || '').replace(/\s+/g, ' ').trim(); if (!t) continue;
       const pub = typeof a.publisher === 'object' ? a.publisher?.name : a.publisher;
       const clave = limpio(t) + '|' + limpio(pub);
       // versión «concepto» de Zenodo (la que agrupa todas): la que no es «IsVersionOf» de otra
