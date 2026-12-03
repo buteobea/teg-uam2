@@ -29,13 +29,13 @@ export async function main({ pedirFn = pedir } = {}) {
     const filtro = `authorships.author.id:${lote.map(([, v]) => v[0]).join('|')},from_publication_date:${desde}`;
     let cursor = '*';
     for (let pag = 0; pag < 6 && cursor; pag++) {
-      const j = await pedirFn(`https://api.openalex.org/works?filter=${filtro}&per-page=100&cursor=${cursor}&select=id,doi,title,publication_year,grants,awards,funders,authorships${MAIL ? '&mailto=' + encodeURIComponent(MAIL) : ''}`, { json: true });
+      const j = await pedirFn(`https://api.openalex.org/works?filter=${filtro}&per-page=100&cursor=${cursor}&select=id,doi,title,publication_year,awards,authorships${MAIL ? '&mailto=' + encodeURIComponent(MAIL) : ''}`, { json: true });
       cursor = j?.meta?.next_cursor;
       for (const w of j?.results || []) {
         const quien = lote.filter(([, v]) => (w.authorships || []).some(a => a.author?.id?.endsWith(v[0]))).map(([n]) => n);
         const lista = [...(w.grants || []).map(g => ({ fin: g.funder_display_name, cod: g.award_id })), ...(w.awards || []).map(a => ({ fin: a.funder_display_name || a.funder?.display_name, cod: a.funder_award_id || a.award_id || a.display_name }))];
         for (const g of lista) {
-          if (!g.cod || codigo(g.cod).length < 5 || yaEsta(g.cod)) continue;
+          if (!g.cod || codigo(g.cod).length < 5 || yaEsta(g.cod) || /13039|^\s*5011\d+\s*$/.test(g.cod)) continue; // 10.13039/… es el identificador del financiador, no un proyecto
           const k = codigo(g.cod); const e = ayudas.get(k) || { cod: g.cod, fin: g.fin || '?', obras: [], quien: new Set() };
           if (!e.obras.some(o => o.id === w.id)) e.obras.push({ id: w.id, t: w.title, a: w.publication_year, doi: w.doi });
           quien.forEach(q => e.quien.add(q)); ayudas.set(k, e);
