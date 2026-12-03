@@ -35,7 +35,9 @@ jobs:
         with:
           mensaje: "Novedades: noticia propuesta #${{ github.event.issue.number }}"
       - name: Cerrar la propuesta
-        run: gh issue close "$NUMERO" -R "${{ github.repository }}" --comment "✅ Publicada en Novedades. Aparecerá en la web en un par de minutos."
+        run: |
+          gh issue close "$NUMERO" -R "${{ github.repository }}" --comment "✅ Publicada en Novedades. Aparecerá en la web en un par de minutos."
       - name: Avisar si algo falló
         if: failure()
-        run: gh issue comment "$NUMERO" -R "${{ github.repository }}" --body "No he podido publicarla: el bloque de texto (json) de la propuesta tiene algún error. Corrígelo (menú ··· → Edit), quita la etiqueta «publicar» y vuelve a ponerla."
+        run: |
+          gh issue comment "$NUMERO" -R "${{ github.repository }}" --body "No he podido publicarla: el bloque de texto (json) de la propuesta tiene algún error. Corrígelo (menú ··· → Edit), quita la etiqueta «publicar» y vuelve a ponerla."
