@@ -1,0 +1,33 @@
+# Tesis — una vez al mes. Explicación completa al principio de herramientas/auto-tesis.mjs.
+# Se puede lanzar a mano: pestaña Actions → «Tesis» → Run workflow.
+name: "Tesis"
+on:
+  schedule:
+    - cron: "11 5 2 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: automatizaciones
+  cancel-in-progress: false
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+    env:
+      SALIDA: /tmp/teg-auto
+      OPENALEX_EMAIL: ${{ vars.OPENALEX_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: "Tesis"
+        run: node herramientas/auto-tesis.mjs
+      - name: Comprobar datos.js
+        run: node herramientas/validar.mjs
+      - uses: ./.github/actions/guardar
+        with:
+          mensaje: "Tesis: lecturas y enlaces desde el repositorio de la UAM"
+          etiqueta: ""
+          titulo: ""

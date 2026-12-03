@@ -1,0 +1,24 @@
+---
+titulo: Collaboration network · TEG-UAM
+descripcion: Co-authorship network of TEG-UAM with other institutions.
+scripts: lib/d3.min.js
+---
+<section class="phead"><div class="art" aria-hidden="true"></div><div class="wrap">
+  <nav class="crumb mono" aria-label="Breadcrumb"><a href="index.html">TEG-UAM</a><span>/</span><span>Network</span></nav>
+  <h1>Collaboration network</h1>
+  <p class="lede">Who publishes with whom: co-authorships among group members and with other institutions, based on the publications on this site.</p>
+  <div class="kpis" id="kp"></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="tools"><div class="chips" id="rchips" role="group" aria-label="Network filters"></div></div>
+  <div class="netwrap">
+    <figure class="netfig" id="net"><svg role="img" aria-label="Co-authorship network between group members and other institutions"></svg><div class="nettip" hidden></div></figure>
+    <aside class="netside"><h2 class="h3">Institutions with most joint publications</h2><ol class="instlist" id="ilist"></ol></aside>
+  </div>
+  <div class="legend"><span><i style="background:var(--olive);border-radius:50%"></i>Group member</span><span><i style="background:var(--mute);border-radius:50%"></i>Former member</span><span><i style="background:var(--straw);transform:rotate(45deg);border:1px solid var(--olive)"></i>Spanish institution</span><span><i style="background:var(--red);transform:rotate(45deg);border:1px solid var(--olive)"></i>Institution abroad</span></div>
+  <p class="note" id="rnote" style="margin-top:10px"></p>
+</div></section>
+<section class="band tint"><div class="wrap">
+  <div class="sec-head rv"><h2>Co-authoring institutions by country</h2></div>
+  <div class="ctry" id="countries"></div>
+</div></section>

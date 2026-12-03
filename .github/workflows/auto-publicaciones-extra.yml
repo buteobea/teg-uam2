@@ -1,0 +1,33 @@
+# Publicaciones: acceso abierto, cuartil y resumen — dos veces al mes (días 2 y 16). Explicación completa al principio de herramientas/auto-publicaciones-extra.mjs.
+# Se puede lanzar a mano: pestaña Actions → «Publicaciones: acceso abierto, cuartil y resumen» → Run workflow.
+name: "Publicaciones: acceso abierto, cuartil y resumen"
+on:
+  schedule:
+    - cron: "37 5 2,16 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: automatizaciones
+  cancel-in-progress: false
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+    env:
+      SALIDA: /tmp/teg-auto
+      OPENALEX_EMAIL: ${{ vars.OPENALEX_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: "Publicaciones: acceso abierto, cuartil y resumen"
+        run: node herramientas/auto-publicaciones-extra.mjs
+      - name: Comprobar datos.js
+        run: node herramientas/validar.mjs
+      - uses: ./.github/actions/guardar
+        with:
+          mensaje: "Publicaciones: acceso abierto, cuartil y resumen"
+          etiqueta: ""
+          titulo: ""

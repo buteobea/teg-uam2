@@ -1,0 +1,33 @@
+# Proyectos sugeridos — una vez al mes. Explicación completa al principio de herramientas/auto-proyectos.mjs.
+# Se puede lanzar a mano: pestaña Actions → «Proyectos sugeridos» → Run workflow.
+name: "Proyectos sugeridos"
+on:
+  schedule:
+    - cron: "41 4 3 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: automatizaciones
+  cancel-in-progress: false
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+    env:
+      SALIDA: /tmp/teg-auto
+      OPENALEX_EMAIL: ${{ vars.OPENALEX_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: "Proyectos sugeridos"
+        run: node herramientas/auto-proyectos.mjs
+      - name: Comprobar datos.js
+        run: node herramientas/validar.mjs
+      - uses: ./.github/actions/guardar
+        with:
+          mensaje: "Proyectos sugeridos"
+          etiqueta: "revisar-proyectos"
+          titulo: "Proyectos sugeridos: ayudas que no están en la web"

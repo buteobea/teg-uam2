@@ -47,6 +47,9 @@ def main():
     a.add_argument('--fmax', type=float, default=10000); a.add_argument('--pxs', type=int, default=90, help='píxeles por segundo')
     a.add_argument('--alto', type=int, default=360); a.add_argument('--tabla')
     a.add_argument('--especie', default=''); a.add_argument('--lugar', default=''); a.add_argument('--fecha', default=''); a.add_argument('--autor', default='')
+    a.add_argument('--comun', default='', help='nombre común en español'); a.add_argument('--comun-en', default='', help='nombre común en inglés')
+    a.add_argument('--clave', default='', help='nombre corto para la biblioteca (p. ej. ricoti-layna)')
+    a.add_argument('--biblioteca', action='store_true', help='añadir a herramientas/espectrogramas.json (rotación mensual de la portada) en vez de fijarlo ya')
     o = a.parse_args()
     sr, x = leer(o.audio)
     fin = o.hasta if o.hasta else len(x) / sr
@@ -59,8 +62,10 @@ def main():
     lo, hi = np.percentile(db, 55), np.percentile(db, 99.7)
     v = np.clip((db - lo) / (hi - lo), 0, 1) ** 1.15
     img = Image.fromarray(cmap(v[::-1]), 'RGB').resize((max(400, int(dur * o.pxs)), o.alto), Image.BICUBIC)
-    os.makedirs(os.path.join(RAIZ, 'img'), exist_ok=True)
-    img.save(os.path.join(RAIZ, 'img', 'espectrograma.png'), optimize=True)
+    clave = o.clave or (o.especie.lower().replace(' ', '-') or 'grabacion')
+    rel = f'img/espectrogramas/{clave}.webp' if o.biblioteca else 'img/espectrograma.png'
+    os.makedirs(os.path.join(RAIZ, os.path.dirname(rel)), exist_ok=True)
+    img.save(os.path.join(RAIZ, rel), **({'quality': 80} if rel.endswith('.webp') else {'optimize': True}))
     cajas = []
     if o.tabla:
         with open(o.tabla, encoding='utf-8-sig') as fh:
@@ -71,10 +76,17 @@ def main():
                 cajas.append(dict(t0=round(max(0, b - o.desde), 3), t1=round(min(dur, e - o.desde), 3),
                                   f0=float(g('Low Freq (Hz)', 'Low Frequency (Hz)') or 0), f1=float(g('High Freq (Hz)', 'High Frequency (Hz)') or o.fmax),
                                   etiqueta=g('Species', 'Especie', 'Annotation', 'Label', 'species')))
-    datos = dict(img='img/espectrograma.png', duracion=round(dur, 3), fmax=o.fmax, cajas=cajas,
-                 especie=o.especie, lugar=o.lugar, fecha=o.fecha, autor=o.autor)
-    with open(os.path.join(RAIZ, 'espectrograma.js'), 'w', encoding='utf-8') as fh:
-        fh.write('/* Generado por herramientas/espectrograma.py — no editar a mano. */\nwindow.ESPECTROGRAMA = ' + json.dumps(datos, ensure_ascii=False, indent=1) + ';\n')
+    datos = dict(img=rel, duracion=round(dur, 3), fmax=o.fmax, cajas=cajas,
+                 especie=o.especie, especie_comun=o.comun, especie_comun_en=o.comun_en, lugar=o.lugar, fecha=o.fecha, autor=o.autor)
+    if o.biblioteca:
+        bib = os.path.join(RAIZ, 'herramientas', 'espectrogramas.json')
+        lista = json.load(open(bib, encoding='utf-8')) if os.path.exists(bib) else []
+        lista = [e for e in lista if e.get('clave') != clave] + [dict(clave=clave, **datos)]
+        json.dump(lista, open(bib, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(f'Añadido a la biblioteca ({len(lista)} grabaciones): saldrá en la portada cuando le toque en la rotación mensual.')
+    else:
+        with open(os.path.join(RAIZ, 'espectrograma.js'), 'w', encoding='utf-8') as fh:
+            fh.write('/* Generado por herramientas/espectrograma.py — no editar a mano. */\nwindow.ESPECTROGRAMA = ' + json.dumps(datos, ensure_ascii=False, indent=1) + ';\n')
     print(f'OK: {dur:.1f} s, {img.size[0]}x{img.size[1]} px, {len(cajas)} detecciones')
 
 if __name__ == '__main__': main()

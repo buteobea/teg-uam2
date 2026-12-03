@@ -36,6 +36,7 @@
   <div class="chartfig rv" id="chart"><svg role="img" aria-label="Artículos publicados por año"></svg></div>
   <div class="legend"><span><i style="background:var(--leaf)"></i>Artículos</span><span><i style="background:var(--olive)"></i>En revistas Q1</span><span><i style="border:1.5px dashed var(--mute)"></i>Año sin datos</span></div>
   <div id="impsec"><h2 style="margin-top:56px">Impacto</h2><div class="impact rv" id="impact"></div><p class="note" id="impnote"></p></div>
+  <div id="datossec"><h2 style="margin-top:56px">Datos y código</h2><p class="note" id="datosnote" style="margin:6px 0 14px"></p><div class="pubs" id="datos"></div></div>
 </div></section>
 <section class="band tint"><div class="wrap">
   <div class="tools"><input class="search" id="bq" type="search" placeholder="Autor, título, revista…" aria-label="Buscar publicaciones"><select class="sel" id="by" aria-label="Año"></select><select class="sel" id="bt" aria-label="Tipo"><option value="">Todo</option><option value="art">Artículos</option><option value="cap">Libros y capítulos</option><option value="div">Divulgación</option><option value="nota">Editoriales, cartas y notas</option><option value="prensa">Prensa</option></select><select class="sel" id="bs" aria-label="Ordenar"><option value="">Más recientes</option><option value="c">Más citadas</option></select><label style="display:flex;gap:8px;align-items:center;min-height:46px"><input type="checkbox" id="boa"> Solo acceso abierto</label></div>
@@ -47,6 +48,8 @@
 <script src="datos.js"></script>
 <script src="datos-auto.js"></script>
 <script src="datos-citas.js"></script>
+<script src="datos-extra.js"></script>
+<script src="datos-abiertos.js"></script>
 <script src="laminas.js"></script>
 <script src="app.js"></script>
 </body>
