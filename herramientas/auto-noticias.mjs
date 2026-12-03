@@ -53,7 +53,7 @@ export async function main({ pedirFn = pedir, escribir = true } = {}) {
   for (const l of LISTADOS) {
     let html; try { html = await pedirFn(l); } catch (e) { console.warn('No pude leer ' + l); continue; }
     for (const u of enlacesUAM(html)) {
-      if (vistas[u] || yaEnWeb.has(u)) continue;
+      if (vistas[u] || yaEnWeb.has(u) || /\/pag-\d+\/?$|\/noticias\/?$/.test(u)) continue; // páginas del listado, no noticias
       let n; try { n = leerNoticiaUAM(await pedirFn(u), u); } catch (e) { continue; }
       vistas[u] = new Date().toISOString().slice(0, 10);
       const quien = quienAparece(n.texto, M);
@@ -75,6 +75,11 @@ export async function main({ pedirFn = pedir, escribir = true } = {}) {
     }
   }
   if (escribir) { fs.mkdirSync(ruta('herramientas', 'estado'), { recursive: true }); fs.writeFileSync(ESTADO, JSON.stringify(vistas, null, 1)); }
+  // la misma noticia puede llegar por la UAM y por la prensa: una sola propuesta por título
+  const unicas = new Set();
+  const finales = propuestas.filter(p => { const k = norm(p.t).replace(/[^a-z0-9 ]/g, '').slice(0, 50);
+    if (k.length < 12 || unicas.has(k)) return false; unicas.add(k); return true; });
+  propuestas.splice(0, propuestas.length, ...finales);
   // una propuesta (issue) por noticia, con la entrada ya preparada para NOVEDADES
   const dir = (process.env.SALIDA || '/tmp/teg-auto') + '/propuestas'; fs.mkdirSync(dir, { recursive: true });
   propuestas.slice(0, 15).forEach((p, i) => {
