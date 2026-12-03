@@ -72,7 +72,7 @@ Cada una es un archivo en `.github/workflows/` que ejecuta un script de `herrami
 | Proyectos sugeridos | día 3 | Financiación declarada en los artículos (OpenAlex) | aviso `revisar-proyectos` con las ayudas que no están en `PROYECTOS` |
 | Espectrograma del mes | día 1 | Biblioteca de grabaciones de Xeno-canto | `espectrograma.js` |
 
-Limitaciones conocidas: TESEO no se puede consultar automáticamente (se usa el repositorio de la UAM); CORDIS no permite buscar por investigador (los proyectos se deducen de la financiación de los artículos); Xeno-canto bloquea los servidores de GitHub, por eso los espectrogramas se preparan antes y se guardan en una biblioteca. Algunas automatizaciones usan la variable opcional `OPENALEX_EMAIL` (*Settings → Secrets and variables → Actions → Variables*).
+Limitaciones conocidas: TESEO no se puede consultar automáticamente (se usa el repositorio de la UAM); CORDIS no permite buscar por investigador (los proyectos se deducen de la financiación de los artículos); Xeno-canto bloquea los servidores de GitHub, por eso los espectrogramas se preparan antes y se guardan en una biblioteca. **Clave de OpenAlex (recomendada):** sin ella, el cupo diario gratuito de OpenAlex se comparte con todos los usuarios de GitHub y a veces se agota; entonces la automatización avisa con un triángulo amarillo y conserva los datos anteriores. Para tener cupo propio: pedir una clave gratuita en [openalex.org/settings/api](https://openalex.org/settings/api) y guardarla en *Settings → Secrets and variables → Actions → New repository secret* con el nombre `OPENALEX_API_KEY`. Algunas automatizaciones usan además la variable opcional `OPENALEX_EMAIL` (*Settings → Secrets and variables → Actions → Variables*).
 
 ## Espectrograma de la portada
 

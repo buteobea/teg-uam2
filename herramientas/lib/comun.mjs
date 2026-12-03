@@ -56,6 +56,7 @@ export function anadirAlPrincipio(src, nombre, nueva) {
 
 /** fetch con reintentos y tiempo máximo; devuelve texto o JSON. */
 export async function pedir(url, { json = false, intentos = 3, cabeceras = {} } = {}) {
+  url = conClaveOpenAlex(url);
   let error;
   for (let i = 0; i < intentos; i++) {
     try {
@@ -63,9 +64,9 @@ export async function pedir(url, { json = false, intentos = 3, cabeceras = {} } 
       const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'TEG-UAM web (+https://github.com/buteobea/teg-uam2)', ...cabeceras } });
       clearTimeout(t);
       if (r.status === 404) return null;
-      if (!r.ok) throw new Error(`${r.status} ${url}`);
+      if (!r.ok) { const e = new Error(`${r.status} ${url.replace(/api_key=[^&]+/, 'api_key=***')}`); if (esCuota(r.status, url)) { e.cuota = true; throw e; } throw e; }
       return json ? await r.json() : await r.text();
-    } catch (e) { error = e; await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
+    } catch (e) { if (e.cuota) throw e; error = e; await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
   }
   throw error;
 }
@@ -83,3 +84,21 @@ export function informe({ resumen = [], aviso = '' } = {}) {
   if (aviso) console.log('\n--- aviso para la comisión ---\n' + aviso);
 }
 export const esPrincipal = url => process.argv[1] && fileURLToPath(url) === path.resolve(process.argv[1]);
+
+/* OpenAlex: sin clave, todas las webs que usan los servidores de GitHub comparten un cupo diario
+   gratuito y a veces se agota (error 401 o 429). Con una clave gratuita propia
+   (https://openalex.org/settings/api), guardada como secreto OPENALEX_API_KEY del repositorio
+   (Settings → Secrets and variables → Actions → New repository secret), el grupo tiene su propio cupo. */
+export function conClaveOpenAlex(url) {
+  const k = process.env.OPENALEX_API_KEY;
+  return k && url.includes('api.openalex.org') && !url.includes('api_key=') ? url + (url.includes('?') ? '&' : '?') + 'api_key=' + encodeURIComponent(k) : url;
+}
+export const esCuota = (status, url) => (status === 401 || status === 429) && String(url).includes('api.openalex.org');
+/** Si OpenAlex no da servicio por cupo, se avisa y se termina sin error: los datos del mes anterior se mantienen. */
+export function terminar(e) {
+  if (e.cuota || /^(401|429) https:\/\/api\.openalex\.org/.test(e.message || '')) {
+    console.log(`::warning::OpenAlex no ha dado servicio (cupo diario agotado). Se mantienen los datos anteriores y se reintentará en la próxima ejecución. Solución definitiva: guardar una clave gratuita de OpenAlex como secreto OPENALEX_API_KEY (ver README).`);
+    process.exit(0);
+  }
+  console.error(e.message || e); process.exit(1);
+}

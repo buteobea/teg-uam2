@@ -11,6 +11,7 @@
    Para pasarlas a la lista principal, cópialas a datos.js y bórralas de datos-auto.js.
    ===================================================================== */
 import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { conClaveOpenAlex, terminar } from './lib/comun.mjs';
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROR_UAM = '01cby8j38';                    // Universidad Autónoma de Madrid
 const API = 'https://api.openalex.org';
@@ -19,7 +20,7 @@ const nrm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowe
 const ldJS = f => { const c = { window: {} }; vm.createContext(c); if (fs.existsSync(f)) vm.runInContext(fs.readFileSync(f, 'utf8'), c); return c.window; };
 
 export async function main(fetchFn = globalThis.fetch, log = console.log) {
-  const get = async u => { const url = u + (MAIL ? (u.includes('?') ? '&' : '?') + 'mailto=' + encodeURIComponent(MAIL) : ''); const r = await fetchFn(url); if (!r.ok) throw new Error(r.status + ' ' + url); return r.json(); };
+  const get = async u => { const url = u + (MAIL ? (u.includes('?') ? '&' : '?') + 'mailto=' + encodeURIComponent(MAIL) : ''); const r = await fetchFn(conClaveOpenAlex(url)); if (!r.ok) throw new Error(r.status + ' ' + url); return r.json(); };
   const D = ldJS(path.join(RAIZ, 'datos.js')), AUTO = ldJS(path.join(RAIZ, 'datos-auto.js'));
   const miembros = (D.MIEMBROS || []).filter(m => !m.antiguo);
   const fAut = path.join(RAIZ, 'herramientas', 'autores-openalex.json');
@@ -74,4 +75,4 @@ window.PUBLICACIONES_AUTO = ${ser(todas)};
   log(`Revisado desde ${desde}: ${nuevas.length} publicaciones nuevas (${todas.length} en total en datos-auto.js).`);
   return nuevas.length;
 }
-if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(e => { console.error(e); process.exit(1); });
+if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(terminar);

@@ -9,6 +9,7 @@
    Lo guarda en datos-citas.js. No hace falta editar nada a mano.
    ===================================================================== */
 import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { conClaveOpenAlex, terminar } from './lib/comun.mjs';
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROR_UAM = '01cby8j38';
 const API = 'https://api.openalex.org';
@@ -18,7 +19,7 @@ const normD = d => String(d || '').trim().toLowerCase().replace(/^https?:\/\/(dx
 const nt = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 export async function main(fetchFn = globalThis.fetch, log = console.log) {
-  const get = async u => { const url = u + (MAIL ? '&mailto=' + encodeURIComponent(MAIL) : ''); const r = await fetchFn(url); if (!r.ok) throw new Error(r.status + ' ' + url); return r.json(); };
+  const get = async u => { const url = u + (MAIL ? '&mailto=' + encodeURIComponent(MAIL) : ''); const r = await fetchFn(conClaveOpenAlex(url)); if (!r.ok) throw new Error(r.status + ' ' + url); return r.json(); };
   const D = ldJS(path.join(RAIZ, 'datos.js')), AUTO = ldJS(path.join(RAIZ, 'datos-auto.js')), OLD = ldJS(path.join(RAIZ, 'datos-citas.js')).CITAS || {};
   const pubs = [...(D.PUBLICACIONES || []), ...(AUTO.PUBLICACIONES_AUTO || [])];
   const dois = [...new Set(pubs.map(p => normD(p.doi)).filter(Boolean))];
@@ -52,4 +53,4 @@ export async function main(fetchFn = globalThis.fetch, log = console.log) {
   fs.writeFileSync(path.join(RAIZ, 'datos-citas.js'), '/* Citas, instituciones coautoras e índice h según OpenAlex. Se actualiza solo cada dos semanas\n   (herramientas/actualizar-citas.mjs). No hace falta editarlo a mano. */\nwindow.CITAS = ' + JSON.stringify(out) + ';\n');
   return out;
 }
-if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main().catch(e => { console.error(e); process.exit(1); });
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main().catch(terminar);
