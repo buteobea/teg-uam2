@@ -13,6 +13,7 @@
    ===================================================================== */
 import fs from 'node:fs';
 import { cargar, ruta, normDoi, pedir, hoy, informe, esPrincipal } from './lib/comun.mjs';
+import { terminar } from './lib/comun.mjs';
 
 const MAIL = process.env.OPENALEX_EMAIL || '';
 const resumenDe = inv => { if (!inv) return ''; const p = []; for (const [w, pos] of Object.entries(inv)) for (const i of pos) p[i] = w; return p.join(' ').replace(/\s+/g, ' ').trim(); };
@@ -64,4 +65,4 @@ export async function main({ pedirFn = pedir, escribir = true } = {}) {
   informe({ resumen: [`${Object.keys(extra).length} publicaciones revisadas en OpenAlex: ${nOA} en acceso abierto, ${Object.keys(resumenes).length} con resumen`, anioSJR ? `${nQ} cuartiles según SCImago ${anioSJR}` : 'SCImago no respondió: se mantienen los cuartiles anteriores'] });
   return { extra, resumenes };
 }
-if (esPrincipal(import.meta.url)) main().catch(e => { console.error(e.message); process.exit(1); });
+if (esPrincipal(import.meta.url)) main().catch(terminar);

@@ -11,6 +11,7 @@
    ===================================================================== */
 import fs from 'node:fs';
 import { cargar, ruta, norm, pedir, informe, esPrincipal } from './lib/comun.mjs';
+import { terminar } from './lib/comun.mjs';
 
 const MAIL = process.env.OPENALEX_EMAIL || '';
 const AÑOS = 3;
@@ -54,4 +55,4 @@ export async function main({ pedirFn = pedir } = {}) {
   informe({ resumen: [`${lista.length} ayudas citadas y ${cordis.length} proyectos de CORDIS que no están en la web`], aviso });
   return { lista, cordis };
 }
-if (esPrincipal(import.meta.url)) main().catch(e => { console.error(e.message); process.exit(1); });
+if (esPrincipal(import.meta.url)) main().catch(terminar);

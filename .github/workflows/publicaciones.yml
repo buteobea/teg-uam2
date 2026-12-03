@@ -20,8 +20,12 @@ jobs:
           node-version: 20
       - name: Buscar publicaciones nuevas
         run: node herramientas/actualizar-publicaciones.mjs
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
       - name: Actualizar citas e índice h
         run: node herramientas/actualizar-citas.mjs
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
       - name: Guardar cambios
         id: guardar
         env:
