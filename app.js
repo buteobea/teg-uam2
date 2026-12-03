@@ -68,7 +68,8 @@ const S = {
   noNews: 'No news yet.', offer: 'Would you like to do your BSc, MSc or PhD with us?', offerTxt: 'There are no open calls right now. Write to the coordinators or to whoever works in the line you are interested in: see the <a href="equipo.html">team</a> and the <a href="lineas.html">research lines</a>.' }
 }[EN ? 'en' : 'es'];
 Object.assign(S, EN ? {
-  navRed: 'Network', navGal: 'Gallery',
+  navRed: 'Network', navGal: 'Gallery', fullText: 'full text', abstract: 'Abstract', noAbstract: 'No abstract available.',
+  dataH: 'Data and code', dataTxt: d => `Datasets and software published by group members in open repositories (Zenodo, Dryad, GBIF, e-cienciaDatos…), found automatically through DataCite by their ORCID. Updated on ${d}.`, dataSw: 'Software', dataDs: 'Dataset', dataMine: n => `Data and code (${n})`,
   citT: 'Citations according to OpenAlex', nCit: n => n === 1 ? '1 citation' : n + ' citations', sortNew: 'Newest first', sortCit: 'Most cited', sortL: 'Sort',
   impact: 'Impact', totCit: 'citations in total', hGroup: 'group h-index', citedPct: 'of publications cited', mostCited: 'Most cited',
   impNote: d => `Citations according to OpenAlex for the publications listed on this site (matched by DOI or title), updated on ${d}. The group h-index is the largest number h of publications with at least h citations each. Citation counts differ between databases (Web of Science, Scopus or Google Scholar give different figures).`,
@@ -82,7 +83,8 @@ Object.assign(S, EN ? {
   collabsH: 'We work with', collabsTxt: (n, c) => `The group also co-authors publications with ${n} institutions in ${c} countries.`, seeNet: 'See the collaboration network',
   galEmpty: 'There are no photos in the gallery yet.', galEmptyTxt: 'Group members can add them by following the editing guide.', close: 'Close', prev: 'Previous', next: 'Next', photoBy: 'Photo'
 } : {
-  navRed: 'Red', navGal: 'Galería',
+  navRed: 'Red', navGal: 'Galería', fullText: 'texto completo', abstract: 'Resumen', noAbstract: 'No hay resumen disponible.',
+  dataH: 'Datos y código', dataTxt: d => `Conjuntos de datos y programas publicados por miembros del grupo en repositorios abiertos (Zenodo, Dryad, GBIF, e-cienciaDatos…), localizados automáticamente en DataCite a partir de su ORCID. Actualizado el ${d}.`, dataSw: 'Software', dataDs: 'Datos', dataMine: n => `Datos y código (${n})`,
   citT: 'Citas según OpenAlex', nCit: n => n === 1 ? '1 cita' : n + ' citas', sortNew: 'Más recientes', sortCit: 'Más citadas', sortL: 'Ordenar',
   impact: 'Impacto', totCit: 'citas en total', hGroup: 'índice h del grupo', citedPct: 'de las publicaciones, citadas', mostCited: 'La más citada',
   impNote: d => `Citas según OpenAlex de las publicaciones recogidas en esta web (identificadas por DOI o por título), actualizadas el ${d}. El índice h del grupo es el mayor número h de publicaciones con al menos h citas cada una. Las cifras cambian según la base de datos (Web of Science, Scopus o Google Scholar dan valores distintos).`,
@@ -139,6 +141,9 @@ const ciKey = b => b.doi ? 'doi:' + normD(b.doi) : 't:' + norm(b.t).replace(/[^a
 const ciOf = b => CI.obras[ciKey(b)] || null;
 const cites = b => { const o = ciOf(b); return o ? o[0] : null; };
 const hIndex = arr => { const s = arr.filter(x => x != null).sort((a, b) => b - a); let h = 0; while (h < s.length && s[h] >= h + 1) h++; return h; };
+const DA = (W.DATOS_ABIERTOS || {}).items || [];
+const fmtDate = f => f ? new Date(f + 'T12:00').toLocaleDateString(EN ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+const dataHTML = x => `<div class="pub"><span class="y mono">${x.a || ''}</span><div><a class="t" href="https://doi.org/${esc(x.doi)}">${esc(x.t)}</a><div class="a">${esc(x.au)}. <em>${esc(x.repo)}</em><span class="badge k">${x.tipo === 'software' ? S.dataSw : S.dataDs}</span></div></div></div>`;
 const ciDate = () => CI.fecha ? new Date(CI.fecha + 'T12:00').toLocaleDateString(EN ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 const ctry = (() => { try { const dn = new Intl.DisplayNames([EN ? 'en' : 'es'], { type: 'region' }); return c => { try { return dn.of(c); } catch (e) { return c; } }; } catch (e) { return c => c; } })();
 const flag = c => /^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c].map(x => 0x1F1E6 + x.charCodeAt(0) - 65)) : '';
@@ -216,13 +221,22 @@ const PTS = M.map((m, i) => { const ls = mLines(m); let x = 0, y = 0; ls.forEach
 
 /* ---------- publicaciones ---------- */
 const pubHref = b => b.doi ? 'https://doi.org/' + b.doi : (b.url || 'https://scholar.google.com/scholar?q=' + encodeURIComponent(b.t));
-const pubHTML = (b, i) => `<div class="pub"><span class="y mono">${b.a}</span><div><a class="t" href="${esc(pubHref(b))}">${esc(b.t)}</a><div class="a">${b.au ? esc(b.au) + '. ' : ''}<em>${esc(b.r)}</em>${b.v ? ' ' + esc(b.v) : ''}${b.q ? `<span class="badge q">${esc(b.q)}</span>` : ''}${b.oa ? '<span class="badge oa">Open Access</span>' : ''}${b.tipo !== 'art' ? `<span class="badge k ${esc(b.tipo)}">${S.tipoPub[b.tipo] || ''}</span>` : ''}${b.auto ? `<span class="badge k">${S.autoAdded}</span>` : ''}${cites(b) ? `<span class="badge cit" title="${S.citT}">${S.nCit(cites(b))}</span>` : ''}<button class="cite" data-c="${i}">${S.copy}</button></div></div></div>`;
+const PX = (W.PUB_EXTRA || {}).pubs || {};
+const pxOf = b => b.doi ? PX[String(b.doi).trim().toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, '')] || {} : {};
+const qOf = b => b.q || pxOf(b).q || '', oaOf = b => b.oa ?? pxOf(b).oa;
+let RESUMENES = null;
+const pubHTML = (b, i) => `<div class="pub"><span class="y mono">${b.a}</span><div><a class="t" href="${esc(pubHref(b))}">${esc(b.t)}</a><div class="a">${b.au ? esc(b.au) + '. ' : ''}<em>${esc(b.r)}</em>${b.v ? ' ' + esc(b.v) : ''}${qOf(b) ? `<span class="badge q"${!b.q && pxOf(b).q_fuente ? ` title="${esc(pxOf(b).q_fuente)}"` : ''}>${esc(qOf(b))}</span>` : ''}${oaOf(b) ? (pxOf(b).oa_url ? `<a class="badge oa" href="${esc(pxOf(b).oa_url)}">Open Access ↗</a>` : '<span class="badge oa">Open Access</span>') : ''}${b.tipo !== 'art' ? `<span class="badge k ${esc(b.tipo)}">${S.tipoPub[b.tipo] || ''}</span>` : ''}${b.auto ? `<span class="badge k">${S.autoAdded}</span>` : ''}${cites(b) ? `<span class="badge cit" title="${S.citT}">${S.nCit(cites(b))}</span>` : ''}<button class="cite" data-c="${i}">${S.copy}</button>${b.doi ? `<button class="absbtn" data-a="${i}" aria-expanded="false">${S.abstract}</button>` : ''}</div><div class="abs" hidden></div></div></div>`;
+document.addEventListener('click', async e => { const btn = e.target.closest('.absbtn'); if (!btn) return; const box = btn.closest('.pub').querySelector('.abs');
+  if (!box.hidden) { box.hidden = true; btn.setAttribute('aria-expanded', 'false'); return; }
+  if (!RESUMENES) { try { RESUMENES = await (await fetch(asset('resumenes.json'))).json(); } catch (er) { RESUMENES = {}; } }
+  const b = B[+btn.dataset.a], d = String(b.doi).trim().toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, '');
+  box.textContent = RESUMENES[d] || S.noAbstract; box.hidden = false; btn.setAttribute('aria-expanded', 'true'); });
 const citeText = b => `${b.au} (${b.a}). ${b.t}. ${b.r}${b.v ? ', ' + b.v : ''}.${b.doi ? ' https://doi.org/' + b.doi : (b.url ? ' ' + b.url : '')}`;
 document.addEventListener('click', e => { const c = e.target.closest('.cite'); if (!c) return; navigator.clipboard?.writeText(citeText(B[+c.dataset.c])).then(() => toast(S.copied), () => toast(S.copyFail)); });
 const yearSeries = () => {
   const ys = new Set(B.filter(b => b.tipo === 'art').map(b => b.a)); A.forEach(a => ys.add(a.a));
   const min = Math.min(...ys), max = Math.max(...ys), out = [];
-  for (let y = min; y <= max; y++) { const arts = B.filter(b => b.a === y && b.tipo === 'art'); const an = A.find(a => a.a === y); if (arts.length) out.push({ y, n: arts.length, q1: arts.filter(b => b.q === 'Q1').length, qk: arts.some(b => b.q) }); else out.push({ y, n: an ? an.articulos : null, q1: 0, qk: false }); }
+  for (let y = min; y <= max; y++) { const arts = B.filter(b => b.a === y && b.tipo === 'art'); const an = A.find(a => a.a === y); if (arts.length) out.push({ y, n: arts.length, q1: arts.filter(b => qOf(b) === 'Q1').length, qk: arts.some(b => qOf(b)) }); else out.push({ y, n: an ? an.articulos : null, q1: 0, qk: false }); }
   return out;
 };
 
@@ -244,7 +258,7 @@ function realSpectrogram() {
   const k = E.fmax / 1000; $('.axis').innerHTML = [1, .75, .5, .25, 0].map((f, i) => `<span>${(k * f).toLocaleString(EN ? 'en' : 'es', { maximumFractionDigits: 1 })}${i ? '' : ' ' + S.kHz}</span>`).join('');
   const lic = E.licencia ? ` (<a href="${esc(E.licencia_url || '#')}">${esc(E.licencia)}</a>)` : '';
   const src = E.fuente ? `, <a href="${esc(E.url || '#')}">${esc(E.fuente)}</a>` : '';
-  $('.det-legend span').innerHTML = [S.spReal, `<em>${esc(E.especie)}</em>`, esc(E.lugar), esc(E.fecha), E.autor && `${S.spRec}: ${esc(E.autor)}${src}${lic}`].filter(Boolean).join(' · ');
+  $('.det-legend span').innerHTML = [S.spReal, `${tr(E, 'especie_comun') ? esc(tr(E, 'especie_comun')) + ' (' : ''}<em>${esc(E.especie)}</em>${tr(E, 'especie_comun') ? ')' : ''}`, esc(E.lugar), esc(E.fecha), E.autor && `${S.spRec}: ${esc(E.autor)}${src}${lic}`].filter(Boolean).join(' · ');
   if (!(E.cajas || []).length) $('.det-legend i')?.remove();
   box.innerHTML = '<canvas></canvas>';
   const cv = $('canvas', box), cx = cv.getContext('2d'), img = new Image();
@@ -428,6 +442,7 @@ miembro() {
       ${own.length ? `<h2 class="h3" style="margin-top:24px">${S.ownTh}</h2><ul class="plist">${own.map(thItem).join('')}</ul>` : ''}
       ${pr.length ? `<h2 class="h3" style="margin-top:24px">${S.projects}</h2><ul class="plist">${pr.map(x => `<li><a href="proyecto.html?id=${pid(x)}">${esc(tr(x, 't'))}</a><small>${x.ini}–${x.fin} · ${esc(x.fin_)}${active(x) ? ' · ' + S.ongoing : ''}</small></li>`).join('')}</ul>` : ''}
       ${(() => { const mo = OV.filter(o => signs(m, o.dirige) || norm(o.dirige || '').includes(norm(m.nombre.split(' ').slice(0, 2).join(' ')))); return mo.length ? `<h2 class="h3" style="margin-top:24px">${S.ofMine(mo.length)}</h2><ul class="plist">${mo.map(o => `<li><a href="contacto.html#ofertas">${esc(tr(o, 't'))}</a><small>${esc(otipo(o))}${o.plazo ? ' · ' + S.ofDeadline + ' ' + fdate(o.plazo) : ''}</small></li>`).join('')}</ul>` : ''; })()}
+      ${(() => { const dm = DA.filter(x => (x.miembros || []).includes(m.nombre)); return dm.length ? `<h2 class="h3" style="margin-top:24px">${S.dataMine(dm.length)}</h2><div class="plist">${dm.map(dataHTML).join('')}</div>` : ''; })()}
       ${th.length ? `<h2 class="h3" style="margin-top:24px">${S.dirTh(th.length)}</h2><ul class="plist">${th.map(thItem).join('')}</ul>` : ''}
     </div>
     <div>${oa ? `<h2 class="h3">${S.impact}</h2><dl class="ficha"><dt>${S.hIdx}</dt><dd>${oa.h ?? '–'}</dd><dt>${S.citsAll}</dt><dd>${(oa.citas || 0).toLocaleString(EN ? 'en' : 'es')}</dd><dt>${S.worksAll}</dt><dd>${oa.trabajos || 0}</dd></dl><p class="note">${S.impM(ciDate())} <a href="https://openalex.org/authors/${esc(oa.oa)}">${S.oaProfile} ↗</a></p><h2 class="h3" style="margin-top:24px">` : '<h2 class="h3">'}${S.pubs(pubs.length)}</h2><div id="mpubs">${pubs.length ? pubs.slice(0, 12).map(x => pubHTML(x.b, x.i)).join('') : `<p class="mute">${S.noPubs}</p>`}</div>${pubs.length > 12 ? `<button class="btn ghost" id="mmore" style="color:var(--text);margin-top:16px">${S.seeAll(pubs.length)}</button>` : ''}
@@ -519,7 +534,7 @@ mapa() {
 publicaciones() {
   pageArt('vertebrados', 14);
   const artsY = B.filter(b => b.a === NOWY && b.tipo === 'art');
-  kpis('#kp', [[artsY.length, S.artsY(NOWY)], [artsY.filter(b => b.q === 'Q1').length, S.inQ1], [artsY.filter(b => b.oa).length, S.inOA], [B.filter(b => b.tipo === 'prensa').length, S.press]]);
+  kpis('#kp', [[artsY.length, S.artsY(NOWY)], [artsY.filter(b => qOf(b) === 'Q1').length, S.inQ1], [artsY.filter(b => oaOf(b)).length, S.inOA], [B.filter(b => b.tipo === 'prensa').length, S.press]]);
   const fig = $('#chart'), svg = fig.querySelector('svg'), ser = yearSeries(); let seen = false;
   function chart(anim) {
     const Wd = fig.clientWidth, H = fig.clientHeight; if (!Wd) return; const pad = { l: 44, r: 16, t: 26, b: 34 }, iw = Wd - pad.l - pad.r, ih = H - pad.t - pad.b;
@@ -543,6 +558,7 @@ publicaciones() {
     $('#impact').innerHTML = `<div><b>${tot.toLocaleString(EN ? 'en' : 'es')}</b><span>${S.totCit}</span></div><div><b>${hIndex(withC.map(cites))}</b><span>${S.hGroup}</span></div><div><b>${Math.round(withC.filter(b => cites(b) > 0).length / withC.length * 100)} %</b><span>${S.citedPct}</span></div><div class="mc"><span class="mono mute">${S.mostCited} · ${S.nCit(cites(best))}</span><a href="${esc(pubHref(best))}">${esc(best.t)}</a><small>${esc((best.au || '').length > 70 ? best.au.slice(0, 68).replace(/[,;][^,;]*$/, '') + ' et al.' : best.au)} (${best.a}) · <em>${esc(best.r)}</em></small></div>`;
     $('#impnote').textContent = S.impNote(ciDate());
   } else $('#impsec')?.remove();
+  if ($('#datos')) { if (DA.length) { $('#datos').innerHTML = DA.map(dataHTML).join(''); $('#datosnote').textContent = S.dataTxt(fmtDate((W.DATOS_ABIERTOS || {}).fecha)); } else $('#datossec')?.remove(); }
   const years = [...new Set(B.map(b => b.a))].sort((a, b) => b - a);
   $('#by').innerHTML = `<option value="">${S.allY}</option>` + years.map(y => `<option>${y}</option>`).join('');
   let shown = 15;
@@ -568,14 +584,14 @@ tesis() {
   Object.entries(by).forEach(([y, ids]) => { if (y === '?') return; ids.forEach((i, k) => h += `<button class="dot ${T[i].estado}" data-i="${i}" style="left:${tp(+y) + ((k % 2) ? .9 : -.9)}%;bottom:${40 + Math.floor(k / 2) * 20}px;transition-delay:${(+y - 2018) * 80 + k * 40}ms" aria-label="${esc(T[i].autor)}"></button>`); });
   $('#tcal').innerHTML = h;
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $('#tcal').classList.add('in'); o.disconnect(); } }, { threshold: .3 }).observe($('#tcal'));
-  const showT = i => { const t = T[i]; $$('#tcal .dot').forEach(d => d.classList.toggle('on', +d.dataset.i === i)); $('#tinfo').innerHTML = `<b style="color:#fff">${esc(t.autor)}</b> · ${esc(t.t)}<br><span class="mono" style="color:#AEB6A2">${t.estado === 'leida' ? S.read : S.expected} ${esc(t.fecha)} · ${S.dir}: ${esc(t.dir)} · ${esc(t.prog)}</span>`; };
+  const showT = i => { const t = T[i]; $$('#tcal .dot').forEach(d => d.classList.toggle('on', +d.dataset.i === i)); $('#tinfo').innerHTML = `<b style="color:#fff">${esc(t.autor)}</b> · ${esc(t.t)}<br><span class="mono" style="color:#AEB6A2">${t.estado === 'leida' ? S.read : S.expected} ${esc(t.fecha)} · ${S.dir}: ${esc(t.dir)} · ${esc(t.prog)}${t.url ? ` · <a href="${esc(t.url)}" style="color:#E4D58C">${S.fullText} ↗</a>` : ''}</span>`; };
   $('#tcal').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) showT(+d.dataset.i); });
   $('#tcal').addEventListener('pointerover', e => { const d = e.target.closest('.dot'); if (d) showT(+d.dataset.i); });
   $('#tnote').textContent = (by['?'] || []).length ? S.noDate(by['?'].length) : '';
   let f = '';
   $('#tchips').innerHTML = [['', S.all], ['curso', S.progF], ['leida', S.readF], ['uam', S.uam], ['ext', S.otherU]].map(c => `<button class="chip" data-v="${c[0]}" aria-pressed="${c[0] === f}">${c[1]}</button>`).join('');
   const draw = () => { const list = T.filter(t => !f || (f === 'uam' ? isUAM(t) : f === 'ext' ? !isUAM(t) : t.estado === f)).sort((a, b) => (tYear(b) || 0) - (tYear(a) || 0));
-    $('#tl').innerHTML = list.map(t => `<div><b>${esc(t.autor)}</b><span>${esc(t.t)}</span><span class="mono">${t.estado === 'leida' ? S.read : S.expected} ${esc(t.fecha || S.nd)} · ${esc(t.prog)} · ${S.dir}: ${esc(t.dir)}</span></div>`).join(''); };
+    $('#tl').innerHTML = list.map(t => `<div><b>${esc(t.autor)}</b><span>${esc(t.t)}</span><span class="mono">${t.estado === 'leida' ? S.read : S.expected} ${esc(t.fecha || S.nd)} · ${esc(t.prog)} · ${S.dir}: ${esc(t.dir)}${t.url ? ` · <a href="${esc(t.url)}">${S.fullText} ↗</a>` : ''}</span></div>`).join(''); };
   $('#tchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; f = b.dataset.v; $$('#tchips .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
   draw();
 },

@@ -6,6 +6,8 @@ Web estática (HTML + CSS + JavaScript): sin PHP, WordPress ni base de datos, si
 
 ## Páginas
 
+Los **textos fijos** de cada página (títulos, párrafos de la portada, contacto, formación…) están en `paginas/es/<página>.html` y `paginas/en/<página>.html`. La cabecera, el menú y el pie comunes están en `paginas/plantilla.html`, y la dirección de la web y la descripción para Google en `paginas/config.json`. Al guardar un cambio, `herramientas/generar-paginas.mjs` vuelve a montar los `.html` de la raíz y de `en/` (lo hace solo al publicar; en local: `node herramientas/generar-paginas.mjs`). **No edites los `.html` de la raíz ni de `en/`**: se sobrescriben. Los datos (personas, proyectos, noticias…) siguen en `datos.js`.
+
 | Página | Contenido |
 |---|---|
 | `index.html` | Portada: espectrograma real (sin sonido), cifras clave, acceso a todas las secciones, red de colaboraciones, financiadores y colaboradores |
@@ -55,17 +57,35 @@ Las ilustraciones de las líneas y noticias se generan en el navegador (son vect
 
 `.github/workflows/publicaciones.yml` ejecuta `herramientas/actualizar-publicaciones.mjs` los días 1 y 15 de cada mes. Busca en [OpenAlex](https://openalex.org) los trabajos nuevos de cada miembro (por ORCID o por nombre + afiliación UAM), descarta los duplicados y los guarda en `datos-auto.js`. Después, `herramientas/actualizar-citas.mjs` actualiza en `datos-citas.js` las citas de cada publicación, el índice h de cada miembro y las instituciones coautoras (para la página Red). Se puede lanzar a mano en *Actions → Actualizar publicaciones → Run workflow*. Si una persona sale mal identificada, corrige su id en `herramientas/autores-openalex.json`. Para pasar una publicación automática a la lista principal basta con moverla a `PUBLICACIONES`.
 
+## Automatizaciones mensuales
+
+Cada una es un archivo en `.github/workflows/` que ejecuta un script de `herramientas/` (la explicación completa está al principio de cada script). Todas se pueden lanzar a mano en *Actions → nombre → Run workflow*. Lo que es seguro se guarda solo; lo que necesita criterio se propone a la comisión como aviso (*issue*) con una etiqueta.
+
+| Qué | Cuándo | Fuente | Resultado |
+|---|---|---|---|
+| Publicaciones, citas e índice h | días 1 y 15 | OpenAlex | `datos-auto.js`, `datos-citas.js` |
+| Acceso abierto, cuartil y resumen de cada publicación | días 2 y 16 | OpenAlex + SCImago | `datos-extra.js`, `resumenes.json` |
+| Miembros: despacho, teléfono, correo y foto | día 2 | Directorio del Departamento de Ecología (UAM) | `datos.js` + aviso `revisar-miembros` con posibles altas y bajas |
+| Tesis leídas | día 2 | Repositorio de la UAM (Biblos-e) | `TESIS` en `datos.js` (pasa de «en curso» a «leída» y añade el enlace) |
+| Datos y código publicados | día 2 | DataCite (Zenodo, GBIF, Dryad, Figshare…) por ORCID | `datos-abiertos.js` (sección en Publicaciones y en cada ficha) |
+| Noticias que mencionan al grupo | día 3 | Noticias de la UAM + Google News | un aviso `propuesta-noticia` por noticia; **para publicarla, ponerle la etiqueta `publicar`**; cerrarlo la descarta |
+| Proyectos sugeridos | día 3 | Financiación declarada en los artículos (OpenAlex) | aviso `revisar-proyectos` con las ayudas que no están en `PROYECTOS` |
+| Espectrograma del mes | día 1 | Biblioteca de grabaciones de Xeno-canto | `espectrograma.js` |
+
+Limitaciones conocidas: TESEO no se puede consultar automáticamente (se usa el repositorio de la UAM); CORDIS no permite buscar por investigador (los proyectos se deducen de la financiación de los artículos); Xeno-canto bloquea los servidores de GitHub, por eso los espectrogramas se preparan antes y se guardan en una biblioteca. Algunas automatizaciones usan la variable opcional `OPENALEX_EMAIL` (*Settings → Secrets and variables → Actions → Variables*).
+
 ## Espectrograma de la portada
 
-Es una grabación real convertida en imagen, que avanza en tiempo real y marca los cantos de la especie; no se reproduce ningún sonido. La actual es [XC838241](https://xeno-canto.org/838241) de Xeno-canto (cyclopithecus, *Chersophilus duponti*, Timoneda d'Alfés, Lleida, 2022; licencia CC BY-NC-SA 4.0, que exige citar la autoría, uso no comercial y compartir igual: la web lo cumple con el crédito al pie del espectrograma). Para cambiarla (necesita Python con numpy, scipy y Pillow, y ffmpeg para MP3/FLAC):
+Es una grabación real convertida en imagen, que avanza en tiempo real y marca los cantos de la especie; no se reproduce ningún sonido. Cada mes cambia a otra grabación de la biblioteca `herramientas/espectrogramas.json` (imágenes en `img/espectrogramas/`). Todas son de [Xeno-canto](https://xeno-canto.org) con licencia CC BY-NC-SA 4.0 (citar autoría, uso no comercial, compartir igual): la web muestra el crédito al pie. Para añadir una grabación a la biblioteca (necesita Python con numpy, scipy y Pillow, y ffmpeg para MP3/FLAC):
 
 ```
-python3 herramientas/espectrograma.py grabacion.wav --desde 12 --hasta 52 \
-  --especie "Chersophilus duponti" --lugar "Páramo de Layna (Soria)" --fecha 2025-04 --autor "Nombre Apellido" \
-  --tabla seleccion_raven.txt      # opcional: recuadros de las detecciones
+python3 herramientas/espectrograma.py grabacion.mp3 --desde 12 --hasta 52 \
+  --especie "Chersophilus duponti" --comun "Alondra ricotí" --comun-en "Dupont's Lark" \
+  --lugar "cerca de Layna (Soria)" --fecha 2025-04 --autor "Nombre Apellido" \
+  --fuente XC123456 --clave ricoti --biblioteca
 ```
 
-Genera `img/espectrograma.png` y `espectrograma.js`. Mientras `espectrograma.js` valga `null`, la portada muestra una lámina ilustrada en su lugar.
+Mientras `espectrograma.js` valga `null`, la portada muestra una lámina ilustrada en su lugar.
 
 ## Estadísticas de visitas
 
@@ -76,7 +96,7 @@ Con [GoatCounter](https://www.goatcounter.com) (gratuito, sin cookies, no necesi
 `.github/workflows/publicar.yml` se ejecuta en cada cambio:
 
 1. **Comprueba** `datos.js` con `herramientas/validar.mjs` (comas y comillas, campos obligatorios, años, líneas que existen, fotos que existen…). Si hay errores, marca el cambio con una ✗, indica la línea y **no publica**: sigue en línea la última versión correcta. También se puede ejecutar en local: `node herramientas/validar.mjs`.
-2. **Publica** la web en GitHub Pages: genera `sitemap.xml` (para Google) y reduce las fotos grandes de la galería.
+2. **Publica** la web en GitHub Pages: monta las páginas desde `paginas/`, genera `sitemap.xml` (para Google) y reduce las fotos grandes de la galería.
 
 Para que la comprobación bloquee la publicación hay que elegir, una sola vez, *Settings → Pages → Build and deployment → Source → **GitHub Actions***. Mientras siga en «Deploy from a branch», la web se publica directamente desde `main` y la comprobación solo avisa.
 
@@ -86,7 +106,7 @@ Para que la comprobación bloquee la publicación hay que elegir, una sola vez, 
 
 ### Vista previa al compartir
 
-Cada página lleva etiquetas Open Graph y Twitter: al pegar el enlace en WhatsApp, LinkedIn, X, Slack, etc. aparece una tarjeta con la imagen `img/compartir.jpg`, el título y la descripción. La dirección de la web está en la variable `SITE` del generador de páginas; si la web cambia de dominio, hay que actualizarla y regenerar las páginas (o pedir ayuda a quien administra la web).
+Cada página lleva etiquetas Open Graph y Twitter: al pegar el enlace en WhatsApp, LinkedIn, X, Slack, etc. aparece una tarjeta con la imagen `img/compartir.jpg`, el título y la descripción. La dirección de la web está en `sitio` de `paginas/config.json`; si la web cambia de dominio, basta con cambiarla ahí.
 Para usar el dominio `teguam.es`: *Settings → Pages → Custom domain* y crear en el proveedor del dominio los registros DNS que indica GitHub.
 
 ## Dependencias externas

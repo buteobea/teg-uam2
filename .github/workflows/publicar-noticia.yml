@@ -1,0 +1,41 @@
+# Publica una noticia propuesta cuando la comisión le pone la etiqueta «publicar».
+# Toma el bloque ```json de la propuesta (se puede editar antes), lo añade al principio
+# de NOVEDADES en datos.js, comprueba el archivo, lo guarda y cierra la propuesta.
+name: "Publicar noticia"
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: automatizaciones
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: github.event.label.name == 'publicar' && contains(github.event.issue.labels.*.name, 'propuesta-noticia')
+    runs-on: ubuntu-latest
+    env:
+      CUERPO: ${{ github.event.issue.body }}
+      NUMERO: ${{ github.event.issue.number }}
+      GH_TOKEN: ${{ github.token }}
+      SALIDA: /tmp/teg-auto
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Añadir a NOVEDADES
+        run: node herramientas/publicar-noticia.mjs
+      - name: Comprobar datos.js
+        run: node herramientas/validar.mjs
+      - uses: ./.github/actions/guardar
+        with:
+          mensaje: "Novedades: noticia propuesta #${{ github.event.issue.number }}"
+      - name: Cerrar la propuesta
+        run: gh issue close "$NUMERO" -R "${{ github.repository }}" --comment "✅ Publicada en Novedades. Aparecerá en la web en un par de minutos."
+      - name: Avisar si algo falló
+        if: failure()
+        run: gh issue comment "$NUMERO" -R "${{ github.repository }}" --body "No he podido publicarla: el bloque de texto (json) de la propuesta tiene algún error. Corrígelo (menú ··· → Edit), quita la etiqueta «publicar» y vuelve a ponerla."

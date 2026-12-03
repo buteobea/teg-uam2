@@ -14,6 +14,7 @@ Esta guía es para cualquier miembro del grupo. No hace falta saber programar ni
 4. [Recetas: qué cambiar para cada cosa](#4-recetas-qué-cambiar-para-cada-cosa)
 5. [Subir una foto](#5-subir-una-foto)
 6. [Textos en inglés](#6-textos-en-inglés)
+   · [Cambiar los textos fijos de una página](#cambiar-los-textos-fijos-de-una-página)
 7. [Lo que se actualiza solo](#7-lo-que-se-actualiza-solo)
 8. [Si algo sale mal](#8-si-algo-sale-mal)
 9. [Preguntas frecuentes](#9-preguntas-frecuentes)
@@ -237,12 +238,29 @@ La web tiene versión en inglés (botón **EN** del menú). Casi todos los campo
 
 Los títulos de publicaciones y tesis no se traducen.
 
+### Cambiar los textos fijos de una página
+
+Los textos que no son datos (la presentación de la portada, «Formación», «Contacto», los títulos de cada sección…) están en la carpeta **`paginas/`**: `paginas/es/` en español y `paginas/en/` en inglés, un archivo por página (`index.html` es la portada, `contacto.html` incluye Formación y «Únete al grupo», etc.).
+
+1. Abre el archivo, pulsa el lápiz y cambia **solo el texto** entre las etiquetas: en `<p>Texto</p>`, cambia «Texto» y deja `<p>` y `</p>` como están.
+2. Las líneas de arriba entre `---` son el título de la pestaña y la descripción para Google: también se pueden cambiar.
+3. Guarda (**Commit changes**). En 2 minutos la página está actualizada. Si algo queda mal, la comprobación automática lo avisa y no publica.
+4. Cambia también la versión inglesa (`paginas/en/…`) si el cambio afecta a las dos.
+
+⚠️ No edites los `.html` que hay fuera de `paginas/` (en la raíz y en `en/`): se generan solos y tus cambios se perderían.
+
 ## 7. Lo que se actualiza solo
 
 - **Publicaciones:** los días 1 y 15 de cada mes, la web busca en [OpenAlex](https://openalex.org) los artículos nuevos de cada miembro y los añade (archivo `datos-auto.js`; no lo edites a mano). Funciona mucho mejor si cada persona tiene su `orcid` en `MIEMBROS`. Para lanzarlo en el momento: pestaña **Actions → Actualizar publicaciones → Run workflow**.
 - **Citas, índice h y red de colaboraciones:** se actualizan a la vez que las publicaciones, también desde OpenAlex (archivo `datos-citas.js`; no lo edites a mano).
 - **Gráficas, cifras de la portada, fichas personales y páginas de proyecto:** se calculan solas a partir de `datos.js`.
-- **Espectrograma de la portada:** es una grabación real de alondra ricotí de [Xeno-canto (XC838241)](https://xeno-canto.org/838241), licencia CC BY-NC-SA 4.0, sin sonido. Para cambiarlo por otra grabación, ver el `README.md`.
+- **Acceso abierto, cuartil y resumen de cada publicación:** dos veces al mes (botón «Resumen» en cada artículo).
+- **Despacho, teléfono, correo y foto de cada miembro:** una vez al mes, desde el directorio de la UAM. Si alguien nuevo aparece en el departamento o alguien desaparece de él, se abre un aviso **«Revisión de miembros»** en la pestaña **Issues**: no se da de alta ni de baja a nadie sin que una persona lo decida en `MIEMBROS`.
+- **Tesis leídas:** una vez al mes, desde el repositorio de la UAM; la tesis pasa a «leída» con su fecha y el enlace al texto completo.
+- **Datos y código publicados** (Zenodo, GBIF, Dryad…): una vez al mes, por el ORCID de cada miembro.
+- **Proyectos:** una vez al mes se abre un aviso **«Proyectos sugeridos»** con las ayudas que aparecen en los artículos y no están en la web. Para añadirlos, sigue la receta de `PROYECTOS`.
+- **Noticias:** una vez al mes, cada noticia que menciona al grupo o a sus miembros se abre como aviso **«Noticia: …»**. Para publicarla, ábrela, puedes corregir el texto (··· → Edit) y ponle la etiqueta **`publicar`** (columna derecha, *Labels*). Si no interesa, ciérrala.
+- **Espectrograma de la portada:** cambia cada mes a otra grabación real de Xeno-canto (licencia CC BY-NC-SA 4.0, sin sonido). Para añadir grabaciones, ver el `README.md`.
 
 ## 8. Si algo sale mal
 

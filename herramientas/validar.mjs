@@ -107,6 +107,17 @@ if (!errores.length) {
   if (W.CONFIG && W.CONFIG.goatcounter && !/^[a-z0-9-]+$/.test(W.CONFIG.goatcounter)) err('goatcounter', `CONFIG.goatcounter debe ser solo el código de la cuenta (p. ej. "teguam"), sin https:// ni .goatcounter.com.`);
 }
 
+// Textos de las páginas (carpeta paginas/) y biblioteca de espectrogramas
+try {
+  const { generar } = await import('./generar-paginas.mjs');
+  for (const m of generar({ escribir: false }).errores) errores.push({ f: 'paginas', line: 1, msg: m });
+} catch (e) { errores.push({ f: 'paginas', line: 1, msg: 'No se pueden leer los textos de las páginas: ' + e.message }); }
+try {
+  const bib = JSON.parse(fs.readFileSync(path.join(RAIZ, 'herramientas/espectrogramas.json'), 'utf8'));
+  for (const b of bib) if (!fs.existsSync(path.join(RAIZ, b.img))) errores.push({ f: 'herramientas/espectrogramas.json', line: 1, msg: `Espectrograma «${b.clave}»: no existe la imagen ${b.img}.` });
+} catch (e) { errores.push({ f: 'herramientas/espectrogramas.json', line: 1, msg: 'El archivo no se puede leer: ' + e.message }); }
+cargar('datos-extra.js'); cargar('datos-abiertos.js');
+
 for (const e of errores) console.log(GH ? `::error file=${e.f},line=${e.line}::${e.msg}` : `✗ ${e.f}:${e.line}  ${e.msg}`);
 for (const a of avisos) console.log(GH ? `::warning file=${a.f},line=${a.line}::${a.msg}` : `· aviso ${a.f}:${a.line}  ${a.msg}`);
 console.log(errores.length ? `\n✗ ${errores.length} error(es): corrígelos para que la web se publique.` : `\n✓ datos.js correcto${avisos.length ? ` (${avisos.length} avisos, no impiden publicar)` : ''}.`);

@@ -1,0 +1,38 @@
+# Noticias propuestas — una vez al mes. Explicación completa al principio de herramientas/auto-noticias.mjs.
+# Cada noticia nueva que menciona al grupo se abre como propuesta (etiqueta «propuesta-noticia»).
+# Para publicarla, la comisión le pone la etiqueta «publicar» (lo hace .github/workflows/publicar-noticia.yml).
+name: "Noticias propuestas"
+on:
+  schedule:
+    - cron: "11 5 3 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: automatizaciones
+  cancel-in-progress: false
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+    env:
+      SALIDA: /tmp/teg-auto
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Buscar noticias
+        run: node herramientas/auto-noticias.mjs
+      - uses: ./.github/actions/guardar
+        with:
+          mensaje: "Noticias: registro de noticias revisadas"
+      - name: Abrir una propuesta por noticia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          for f in /tmp/teg-auto/propuestas/*.md; do
+            titulo=$(head -1 "$f"); tail -n +2 "$f" > /tmp/cuerpo.md
+            gh issue create -R "${{ github.repository }}" --title "Noticia: $titulo" --label "propuesta-noticia" --body-file /tmp/cuerpo.md
+          done

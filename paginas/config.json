@@ -1,0 +1,31 @@
+{
+ "sitio": "https://buteobea.github.io/teg-uam2/",
+ "_sitio": "Dirección pública de la web, terminada en /. Cámbiala si la web pasa a un dominio propio (p. ej. https://teg.uam.es/).",
+ "imagen_alt": {
+  "es": "Espectrograma del canto de la alondra ricotí y logotipo del TEG-UAM",
+  "en": "Spectrogram of a Dupont's lark song and the TEG-UAM logo"
+ },
+ "modulo": {
+  "index": "inicio"
+ },
+ "datos_estructurados": {
+  "@context": "https://schema.org",
+  "@type": "ResearchOrganization",
+  "name": "TEG-UAM · Grupo de Investigación de Ecología y Conservación de Ecosistemas Terrestres",
+  "alternateName": "Terrestrial Ecology Group",
+  "url": "https://buteobea.github.io/teg-uam2/",
+  "logo": "https://buteobea.github.io/teg-uam2/img/logo.png",
+  "parentOrganization": {
+   "@type": "CollegeOrUniversity",
+   "name": "Universidad Autónoma de Madrid",
+   "url": "https://www.uam.es"
+  },
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "C/ Darwin 2, Edificio de Biología",
+   "addressLocality": "Madrid",
+   "postalCode": "28049",
+   "addressCountry": "ES"
+  }
+ }
+}

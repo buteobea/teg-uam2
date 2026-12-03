@@ -1,0 +1,33 @@
+# Espectrograma del mes — una vez al mes. Explicación completa al principio de herramientas/auto-espectrograma.mjs.
+# Se puede lanzar a mano: pestaña Actions → «Espectrograma del mes» → Run workflow.
+name: "Espectrograma del mes"
+on:
+  schedule:
+    - cron: "7 0 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: automatizaciones
+  cancel-in-progress: false
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+    env:
+      SALIDA: /tmp/teg-auto
+      OPENALEX_EMAIL: ${{ vars.OPENALEX_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: "Espectrograma del mes"
+        run: node herramientas/auto-espectrograma.mjs
+      - name: Comprobar datos.js
+        run: node herramientas/validar.mjs
+      - uses: ./.github/actions/guardar
+        with:
+          mensaje: "Espectrograma de la portada: especie del mes"
+          etiqueta: ""
+          titulo: ""

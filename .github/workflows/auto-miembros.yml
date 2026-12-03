@@ -1,0 +1,44 @@
+# Miembros — una vez al mes. Explicación completa al principio de herramientas/auto-miembros.mjs.
+# Se puede lanzar a mano: pestaña Actions → «Miembros» → Run workflow.
+name: "Miembros"
+on:
+  schedule:
+    - cron: "41 4 2 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: automatizaciones
+  cancel-in-progress: false
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+    env:
+      SALIDA: /tmp/teg-auto
+      OPENALEX_EMAIL: ${{ vars.OPENALEX_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: "Miembros"
+        run: node herramientas/auto-miembros.mjs
+      - name: Reducir fotos nuevas de miembros
+        run: |
+          pip install --quiet pillow
+          python3 -c "
+          import pathlib
+          from PIL import Image
+          for f in pathlib.Path(\"img/personas\").glob(\"*.jpg\"):
+              im = Image.open(f)
+              if max(im.size) > 300:
+                  im.convert(\"RGB\").resize((280, int(im.height * 280 / im.width))).save(f, quality=86); print(\"reducida\", f)
+          "
+      - name: Comprobar datos.js
+        run: node herramientas/validar.mjs
+      - uses: ./.github/actions/guardar
+        with:
+          mensaje: "Miembros: datos de contacto y fotos desde la UAM"
+          etiqueta: "revisar-miembros"
+          titulo: "Revisión de miembros: posibles altas y bajas"

@@ -1,0 +1,669 @@
+[
+ {
+  "img": "img/espectrograma.jpg",
+  "duracion": 43.855,
+  "fmax": 8000,
+  "cajas": [
+   {
+    "t0": 0.2,
+    "t1": 2.2,
+    "f0": 1800,
+    "f1": 4800,
+    "etiqueta": "Chersophilus duponti"
+   },
+   {
+    "t0": 15.6,
+    "t1": 17.6,
+    "f0": 1800,
+    "f1": 4800,
+    "etiqueta": "Chersophilus duponti"
+   },
+   {
+    "t0": 35,
+    "t1": 37,
+    "f0": 1800,
+    "f1": 4800,
+    "etiqueta": "Chersophilus duponti"
+   }
+  ],
+  "especie": "Chersophilus duponti",
+  "lugar": "Timoneda d'Alfés (Lleida)",
+  "fecha": "2022-04-01",
+  "autor": "cyclopithecus",
+  "fuente": "XC838241",
+  "url": "https://xeno-canto.org/838241",
+  "licencia": "CC BY-NC-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "especie_comun": "Alondra ricotí",
+  "especie_comun_en": "Dupont's lark",
+  "clave": "ricoti"
+ },
+ {
+  "clave": "calandria",
+  "img": "img/espectrogramas/calandria.webp",
+  "duracion": 44.967,
+  "fmax": 10034,
+  "cajas": [
+   {
+    "t0": 8.14,
+    "t1": 8.46,
+    "f0": 4600,
+    "f1": 6300,
+    "etiqueta": "Melanocorypha calandra"
+   },
+   {
+    "t0": 11.37,
+    "t1": 11.67,
+    "f0": 3100,
+    "f1": 4700,
+    "etiqueta": "Melanocorypha calandra"
+   },
+   {
+    "t0": 13.38,
+    "t1": 14.63,
+    "f0": 3400,
+    "f1": 5000,
+    "etiqueta": "Melanocorypha calandra"
+   }
+  ],
+  "especie": "Melanocorypha calandra",
+  "especie_comun": "Calandria común",
+  "especie_comun_en": "Calandra lark",
+  "lugar": "La Serena (cerca de Helechal), Badajoz, Extremadura",
+  "fecha": "2026-04-12",
+  "autor": "Esperanza Poveda",
+  "fuente": "XC1154898",
+  "url": "https://xeno-canto.org/1154898",
+  "licencia": "CC BY-NC-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "clave": "terrera",
+  "img": "img/espectrogramas/terrera.webp",
+  "duracion": 44.767,
+  "fmax": 10034,
+  "cajas": [
+   {
+    "t0": 1.41,
+    "t1": 2.58,
+    "f0": 3200,
+    "f1": 4700,
+    "etiqueta": "Calandrella brachydactyla"
+   },
+   {
+    "t0": 4.02,
+    "t1": 4.71,
+    "f0": 3400,
+    "f1": 5000,
+    "etiqueta": "Calandrella brachydactyla"
+   },
+   {
+    "t0": 6.62,
+    "t1": 7.58,
+    "f0": 3300,
+    "f1": 4900,
+    "etiqueta": "Calandrella brachydactyla"
+   },
+   {
+    "t0": 10.58,
+    "t1": 11.57,
+    "f0": 3500,
+    "f1": 5000,
+    "etiqueta": "Calandrella brachydactyla"
+   },
+   {
+    "t0": 15.31,
+    "t1": 16.02,
+    "f0": 3600,
+    "f1": 5200,
+    "etiqueta": "Calandrella brachydactyla"
+   },
+   {
+    "t0": 18.83,
+    "t1": 19.93,
+    "f0": 3400,
+    "f1": 5000,
+    "etiqueta": "Calandrella brachydactyla"
+   },
+   {
+    "t0": 23.07,
+    "t1": 23.96,
+    "f0": 3400,
+    "f1": 4900,
+    "etiqueta": "Calandrella brachydactyla"
+   },
+   {
+    "t0": 27.66,
+    "t1": 28.78,
+    "f0": 3400,
+    "f1": 4900,
+    "etiqueta": "Calandrella brachydactyla"
+   },
+   {
+    "t0": 31.69,
+    "t1": 32.13,
+    "f0": 3800,
+    "f1": 6300,
+    "etiqueta": "Calandrella brachydactyla"
+   },
+   {
+    "t0": 34.67,
+    "t1": 35.33,
+    "f0": 3300,
+    "f1": 4800,
+    "etiqueta": "Calandrella brachydactyla"
+   },
+   {
+    "t0": 37.62,
+    "t1": 38.03,
+    "f0": 3100,
+    "f1": 4800,
+    "etiqueta": "Calandrella brachydactyla"
+   },
+   {
+    "t0": 39.38,
+    "t1": 40.24,
+    "f0": 3400,
+    "f1": 4900,
+    "etiqueta": "Calandrella brachydactyla"
+   }
+  ],
+  "especie": "Calandrella brachydactyla",
+  "especie_comun": "Terrera común",
+  "especie_comun_en": "Greater short-toed lark",
+  "lugar": "El Temple, Granada",
+  "fecha": "2025-06-11",
+  "autor": "Magnus Hellström",
+  "fuente": "XC1006695",
+  "url": "https://xeno-canto.org/1006695",
+  "licencia": "CC BY-NC-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "clave": "alcaravan",
+  "img": "img/espectrogramas/alcaravan.webp",
+  "duracion": 44.967,
+  "fmax": 10034,
+  "cajas": [
+   {
+    "t0": 21.61,
+    "t1": 22.17,
+    "f0": 2000,
+    "f1": 6500,
+    "etiqueta": "Burhinus oedicnemus"
+   },
+   {
+    "t0": 22.79,
+    "t1": 23.56,
+    "f0": 2000,
+    "f1": 5600,
+    "etiqueta": "Burhinus oedicnemus"
+   },
+   {
+    "t0": 24.02,
+    "t1": 24.8,
+    "f0": 1900,
+    "f1": 5500,
+    "etiqueta": "Burhinus oedicnemus"
+   },
+   {
+    "t0": 28.8,
+    "t1": 29.2,
+    "f0": 900,
+    "f1": 3700,
+    "etiqueta": "Burhinus oedicnemus"
+   },
+   {
+    "t0": 40.68,
+    "t1": 42.72,
+    "f0": 2000,
+    "f1": 5700,
+    "etiqueta": "Burhinus oedicnemus"
+   }
+  ],
+  "especie": "Burhinus oedicnemus",
+  "especie_comun": "Alcaraván común",
+  "especie_comun_en": "Eurasian stone-curlew",
+  "lugar": "La Serena (cerca de Helechal), Badajoz, Extremadura",
+  "fecha": "2026-04-12",
+  "autor": "Esperanza Poveda",
+  "fuente": "XC1153967",
+  "url": "https://xeno-canto.org/1153967",
+  "licencia": "CC BY-NC-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "clave": "ortega",
+  "img": "img/espectrogramas/ortega.webp",
+  "duracion": 44.967,
+  "fmax": 10034,
+  "cajas": [
+   {
+    "t0": 7.67,
+    "t1": 9.47,
+    "f0": 2500,
+    "f1": 4100,
+    "etiqueta": "Pterocles orientalis"
+   },
+   {
+    "t0": 15.81,
+    "t1": 17.54,
+    "f0": 900,
+    "f1": 4700,
+    "etiqueta": "Pterocles orientalis"
+   },
+   {
+    "t0": 18.71,
+    "t1": 21.78,
+    "f0": 900,
+    "f1": 4600,
+    "etiqueta": "Pterocles orientalis"
+   },
+   {
+    "t0": 22.2,
+    "t1": 22.62,
+    "f0": 900,
+    "f1": 2500,
+    "etiqueta": "Pterocles orientalis"
+   },
+   {
+    "t0": 23.22,
+    "t1": 23.6,
+    "f0": 900,
+    "f1": 4700,
+    "etiqueta": "Pterocles orientalis"
+   },
+   {
+    "t0": 27.78,
+    "t1": 28.6,
+    "f0": 900,
+    "f1": 2500,
+    "etiqueta": "Pterocles orientalis"
+   },
+   {
+    "t0": 38.49,
+    "t1": 38.91,
+    "f0": 900,
+    "f1": 5600,
+    "etiqueta": "Pterocles orientalis"
+   },
+   {
+    "t0": 43.4,
+    "t1": 43.89,
+    "f0": 900,
+    "f1": 4300,
+    "etiqueta": "Pterocles orientalis"
+   }
+  ],
+  "especie": "Pterocles orientalis",
+  "especie_comun": "Ganga ortega",
+  "especie_comun_en": "Black-bellied sandgrouse",
+  "lugar": "Campo de Belchite (cerca de Codo), Zaragoza, Aragón",
+  "fecha": "2022-05-18",
+  "autor": "Stanislas Wroza",
+  "fuente": "XC730346",
+  "url": "https://xeno-canto.org/730346",
+  "licencia": "CC BY-NC-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "clave": "cogujada",
+  "img": "img/espectrogramas/cogujada.webp",
+  "duracion": 44.967,
+  "fmax": 10034,
+  "cajas": [
+   {
+    "t0": 6.59,
+    "t1": 7.92,
+    "f0": 3000,
+    "f1": 4700,
+    "etiqueta": "Galerida cristata"
+   },
+   {
+    "t0": 13.96,
+    "t1": 14.71,
+    "f0": 3200,
+    "f1": 4800,
+    "etiqueta": "Galerida cristata"
+   },
+   {
+    "t0": 42.2,
+    "t1": 42.94,
+    "f0": 3100,
+    "f1": 4600,
+    "etiqueta": "Galerida cristata"
+   }
+  ],
+  "especie": "Galerida cristata",
+  "especie_comun": "Cogujada común",
+  "especie_comun_en": "Crested lark",
+  "lugar": "La Moraña (cerca de Moraleja de Matacabras), Ávila, Castilla y León",
+  "fecha": "2024-01-28",
+  "autor": "SonoNatura",
+  "fuente": "XC864276",
+  "url": "https://xeno-canto.org/864276",
+  "licencia": "CC BY-NC-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "clave": "montesina",
+  "img": "img/espectrogramas/montesina.webp",
+  "duracion": 44.967,
+  "fmax": 10034,
+  "cajas": [
+   {
+    "t0": 1.32,
+    "t1": 5.42,
+    "f0": 3700,
+    "f1": 5300,
+    "etiqueta": "Galerida theklae"
+   },
+   {
+    "t0": 13.99,
+    "t1": 15.12,
+    "f0": 3700,
+    "f1": 5300,
+    "etiqueta": "Galerida theklae"
+   },
+   {
+    "t0": 20.12,
+    "t1": 20.7,
+    "f0": 2900,
+    "f1": 5000,
+    "etiqueta": "Galerida theklae"
+   },
+   {
+    "t0": 28.7,
+    "t1": 30.76,
+    "f0": 3500,
+    "f1": 5000,
+    "etiqueta": "Galerida theklae"
+   },
+   {
+    "t0": 34.96,
+    "t1": 36,
+    "f0": 3200,
+    "f1": 5500,
+    "etiqueta": "Galerida theklae"
+   },
+   {
+    "t0": 41.78,
+    "t1": 44.97,
+    "f0": 3400,
+    "f1": 5000,
+    "etiqueta": "Galerida theklae"
+   }
+  ],
+  "especie": "Galerida theklae",
+  "especie_comun": "Cogujada montesina",
+  "especie_comun_en": "Thekla's lark",
+  "lugar": "La Guareña (cerca de La Bóveda de Toro), Zamora, Castilla y León",
+  "fecha": "2026-04-14",
+  "autor": "João Ferreira Tomás",
+  "fuente": "XC1164416",
+  "url": "https://xeno-canto.org/1164416",
+  "licencia": "CC BY-NC-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "clave": "marismena",
+  "img": "img/espectrogramas/marismena.webp",
+  "duracion": 35.256,
+  "fmax": 10034,
+  "cajas": [
+   {
+    "t0": 0.49,
+    "t1": 1.79,
+    "f0": 3200,
+    "f1": 4800,
+    "etiqueta": "Alaudala rufescens"
+   },
+   {
+    "t0": 5.78,
+    "t1": 6.28,
+    "f0": 3400,
+    "f1": 5000,
+    "etiqueta": "Alaudala rufescens"
+   },
+   {
+    "t0": 8.36,
+    "t1": 8.9,
+    "f0": 3200,
+    "f1": 4900,
+    "etiqueta": "Alaudala rufescens"
+   },
+   {
+    "t0": 9.89,
+    "t1": 10.57,
+    "f0": 4700,
+    "f1": 6200,
+    "etiqueta": "Alaudala rufescens"
+   },
+   {
+    "t0": 15.98,
+    "t1": 16.31,
+    "f0": 4500,
+    "f1": 6000,
+    "etiqueta": "Alaudala rufescens"
+   },
+   {
+    "t0": 21.61,
+    "t1": 23.07,
+    "f0": 3400,
+    "f1": 5500,
+    "etiqueta": "Alaudala rufescens"
+   },
+   {
+    "t0": 23.5,
+    "t1": 23.97,
+    "f0": 3800,
+    "f1": 5600,
+    "etiqueta": "Alaudala rufescens"
+   },
+   {
+    "t0": 26.14,
+    "t1": 26.67,
+    "f0": 3400,
+    "f1": 5000,
+    "etiqueta": "Alaudala rufescens"
+   },
+   {
+    "t0": 29.46,
+    "t1": 29.94,
+    "f0": 3200,
+    "f1": 4700,
+    "etiqueta": "Alaudala rufescens"
+   },
+   {
+    "t0": 33.43,
+    "t1": 35.26,
+    "f0": 3200,
+    "f1": 4800,
+    "etiqueta": "Alaudala rufescens"
+   }
+  ],
+  "especie": "Alaudala rufescens",
+  "especie_comun": "Terrera marismeña",
+  "especie_comun_en": "Lesser short-toed lark",
+  "lugar": "Campo de Belchite (cerca de Codo), Zaragoza, Aragón",
+  "fecha": "2022-05-19",
+  "autor": "Stanislas Wroza",
+  "fuente": "XC730386",
+  "url": "https://xeno-canto.org/730386",
+  "licencia": "CC BY-NC-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "clave": "triguero",
+  "img": "img/espectrogramas/triguero.webp",
+  "duracion": 25.889,
+  "fmax": 10034,
+  "cajas": [
+   {
+    "t0": 2.06,
+    "t1": 3.38,
+    "f0": 5000,
+    "f1": 7200,
+    "etiqueta": "Emberiza calandra"
+   },
+   {
+    "t0": 12.54,
+    "t1": 14.01,
+    "f0": 4800,
+    "f1": 6300,
+    "etiqueta": "Emberiza calandra"
+   },
+   {
+    "t0": 21.37,
+    "t1": 22.84,
+    "f0": 4700,
+    "f1": 6200,
+    "etiqueta": "Emberiza calandra"
+   }
+  ],
+  "especie": "Emberiza calandra",
+  "especie_comun": "Escribano triguero",
+  "especie_comun_en": "Corn bunting",
+  "lugar": "Medinaceli (cerca de Urex de Medinaceli), Soria, Castilla y León",
+  "fecha": "2025-04-22",
+  "autor": "Pere Josa",
+  "fuente": "XC996314",
+  "url": "https://xeno-canto.org/996314",
+  "licencia": "CC BY-NC-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "clave": "bisbita",
+  "img": "img/espectrogramas/bisbita.webp",
+  "duracion": 24.878,
+  "fmax": 10034,
+  "cajas": [
+   {
+    "t0": 0.38,
+    "t1": 0.87,
+    "f0": 3300,
+    "f1": 5000,
+    "etiqueta": "Anthus campestris"
+   },
+   {
+    "t0": 2.26,
+    "t1": 2.82,
+    "f0": 3200,
+    "f1": 4700,
+    "etiqueta": "Anthus campestris"
+   },
+   {
+    "t0": 4.23,
+    "t1": 4.77,
+    "f0": 3300,
+    "f1": 4900,
+    "etiqueta": "Anthus campestris"
+   },
+   {
+    "t0": 8.02,
+    "t1": 8.63,
+    "f0": 3100,
+    "f1": 4900,
+    "etiqueta": "Anthus campestris"
+   },
+   {
+    "t0": 14.2,
+    "t1": 14.66,
+    "f0": 3200,
+    "f1": 4800,
+    "etiqueta": "Anthus campestris"
+   },
+   {
+    "t0": 18.81,
+    "t1": 19.51,
+    "f0": 3300,
+    "f1": 5000,
+    "etiqueta": "Anthus campestris"
+   },
+   {
+    "t0": 20.94,
+    "t1": 21.34,
+    "f0": 3200,
+    "f1": 4900,
+    "etiqueta": "Anthus campestris"
+   },
+   {
+    "t0": 23.28,
+    "t1": 23.78,
+    "f0": 3100,
+    "f1": 4700,
+    "etiqueta": "Anthus campestris"
+   }
+  ],
+  "especie": "Anthus campestris",
+  "especie_comun": "Bisbita campestre",
+  "especie_comun_en": "Tawny pipit",
+  "lugar": "L'Anoia (cerca de Rubió), Barcelona, Cataluña",
+  "fecha": "2015-05-12",
+  "autor": "Jordi Calvet",
+  "fuente": "XC241647",
+  "url": "https://xeno-canto.org/241647",
+  "licencia": "CC BY-NC-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "clave": "collalba",
+  "img": "img/espectrogramas/collalba.webp",
+  "duracion": 44.967,
+  "fmax": 10034,
+  "cajas": [
+   {
+    "t0": 3.01,
+    "t1": 3.89,
+    "f0": 2800,
+    "f1": 4300,
+    "etiqueta": "Oenanthe hispanica"
+   },
+   {
+    "t0": 8.39,
+    "t1": 9.54,
+    "f0": 2800,
+    "f1": 4600,
+    "etiqueta": "Oenanthe hispanica"
+   },
+   {
+    "t0": 16.73,
+    "t1": 17.06,
+    "f0": 3400,
+    "f1": 5100,
+    "etiqueta": "Oenanthe hispanica"
+   },
+   {
+    "t0": 23.71,
+    "t1": 24.82,
+    "f0": 2700,
+    "f1": 4200,
+    "etiqueta": "Oenanthe hispanica"
+   },
+   {
+    "t0": 36.57,
+    "t1": 36.94,
+    "f0": 3600,
+    "f1": 5200,
+    "etiqueta": "Oenanthe hispanica"
+   },
+   {
+    "t0": 39.02,
+    "t1": 40.2,
+    "f0": 2800,
+    "f1": 4600,
+    "etiqueta": "Oenanthe hispanica"
+   }
+  ],
+  "especie": "Oenanthe hispanica",
+  "especie_comun": "Collalba rubia",
+  "especie_comun_en": "Black-eared wheatear",
+  "lugar": "Sayago (cerca de Cozcurrita), Zamora, Castilla y León",
+  "fecha": "2026-05-17",
+  "autor": "João Ferreira Tomás",
+  "fuente": "XC1135154",
+  "url": "https://xeno-canto.org/1135154",
+  "licencia": "CC BY-NC-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ }
+]

@@ -4,6 +4,8 @@
 #   sigue publicada la última versión correcta.
 # · Si todo está bien, publica la web en GitHub Pages (reduce las fotos grandes de la galería
 #   y genera el mapa del sitio para Google).
+# · Las páginas se generan siempre desde paginas/ (textos) + paginas/plantilla.html, así que
+#   basta con editar paginas/es/… o paginas/en/… para cambiar un texto.
 # Requisito (una sola vez): Settings → Pages → Build and deployment → Source: «GitHub Actions».
 name: Comprobar y publicar
 on:
@@ -12,7 +14,7 @@ on:
   pull_request:
   workflow_dispatch:
   workflow_run:
-    workflows: ["Actualizar publicaciones", "Ofertas"]
+    workflows: ["Actualizar publicaciones", "Ofertas", "Miembros", "Tesis", "Publicaciones: acceso abierto, cuartil y resumen", "Datos y código", "Proyectos sugeridos", "Espectrograma del mes", "Noticias propuestas", "Publicar noticia"]
     types: [completed]
 permissions:
   contents: read
@@ -30,7 +32,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Comprobar datos.js
+      - name: Comprobar datos.js y los textos de las páginas
         run: node herramientas/validar.mjs
   construir:
     needs: comprobar
@@ -58,6 +60,9 @@ jobs:
       - uses: actions/configure-pages@v5
         if: steps.modo.outputs.modo == 'workflow'
         id: pages
+      - name: Generar las páginas desde paginas/
+        if: steps.modo.outputs.modo == 'workflow'
+        run: node herramientas/generar-paginas.mjs
       - name: Mapa del sitio
         if: steps.modo.outputs.modo == 'workflow'
         run: node herramientas/sitemap.mjs "${{ steps.pages.outputs.base_url }}/"
@@ -65,7 +70,7 @@ jobs:
         if: steps.modo.outputs.modo == 'workflow'
         run: |
           mkdir _site
-          cp -r *.html *.js *.css *.xml robots.txt img lib en _site/ 2>/dev/null || true
+          cp -r *.html *.js *.css *.xml resumenes.json robots.txt img lib en _site/ 2>/dev/null || true
           [ -f CNAME ] && cp CNAME _site/ || true
       - name: Reducir fotos grandes de la galería
         if: steps.modo.outputs.modo == 'workflow'

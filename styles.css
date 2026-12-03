@@ -371,3 +371,8 @@ h2.h3{font-size:19px;line-height:1.25;font-weight:650;font-stretch:106%}
 .offbar b{display:block;font-size:22px}.offbar span{color:var(--mute)}.offbar .btn{margin:0}
 .otxt p{margin:0 0 8px}.otxt ul,.otxt ol,.offer dd ul,.offer dd ol{margin:4px 0 8px;padding-left:20px}.otxt li,.offer dd li{margin:2px 0}.offer dd p{margin:0 0 4px}
 .cols3 h3 a{color:inherit;text-decoration-color:var(--leaf);text-underline-offset:3px}
+/* resumen de publicaciones y datos abiertos */
+.absbtn{font:inherit;font-size:12.5px;background:none;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;margin-left:6px;cursor:pointer;color:var(--text)}
+.absbtn[aria-expanded=true]{background:var(--ink);color:#E9ECE1;border-color:var(--ink)}
+.pub .abs{margin:10px 0 2px;font-size:14.5px;line-height:1.6;color:var(--text);max-width:80ch;border-left:3px solid var(--leaf);padding-left:12px}
+a.badge.oa{text-decoration:none}

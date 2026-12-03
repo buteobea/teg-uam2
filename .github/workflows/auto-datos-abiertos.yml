@@ -1,0 +1,33 @@
+# Datos y código — una vez al mes. Explicación completa al principio de herramientas/auto-datos-abiertos.mjs.
+# Se puede lanzar a mano: pestaña Actions → «Datos y código» → Run workflow.
+name: "Datos y código"
+on:
+  schedule:
+    - cron: "7 6 2 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: automatizaciones
+  cancel-in-progress: false
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+    env:
+      SALIDA: /tmp/teg-auto
+      OPENALEX_EMAIL: ${{ vars.OPENALEX_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: "Datos y código"
+        run: node herramientas/auto-datos-abiertos.mjs
+      - name: Comprobar datos.js
+        run: node herramientas/validar.mjs
+      - uses: ./.github/actions/guardar
+        with:
+          mensaje: "Datos y código publicados por el grupo (DataCite)"
+          etiqueta: ""
+          titulo: ""
