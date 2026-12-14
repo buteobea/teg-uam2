@@ -604,7 +604,7 @@ tesis() {
   const dirige = (m, txt) => signs(m, txt) || (() => { const ap = nCorto(m).split(' ').pop(); return ap.length > 4 && !COMUN.test(ap) && norm(txt || '').includes(norm(ap)); })();
   const linesOf = t => [...new Set(MALL.filter(m => dirige(m, t.dir)).flatMap(m => (m.lineas || '').split(/\s+/)).filter(Boolean))];
   T.forEach(t => { t._l = linesOf(t); });
-  let f = '', fl = '', selL = null, selC = null;
+  let f = '', fl = '', selL = 'l' + NOWY, selC = 'c' + NOWY; // por defecto se abre el año en curso
   $('#tchips').innerHTML = [['', S.all], ['curso', S.progF], ['leida', S.readF], ['uam', S.uam], ['ext', S.otherU]].map(c => `<button class="chip" data-v="${c[0]}" aria-pressed="${c[0] === f}">${c[1]}</button>`).join('');
   $('#tlines').innerHTML = [['', S.allLines]].concat(L.map(l => [l.id, tr(l, 'corto')])).map(c => `<button class="chip" data-l="${c[0]}" aria-pressed="${c[0] === fl}">${esc(c[1])}</button>`).join('');
   const item = t => `<div><b>${esc(t.autor)}</b><span>${esc(t.t)}</span><span class="mono">${t.estado === 'leida' ? S.read : S.expected} ${esc(t.fecha || S.nd)} · ${esc(t.prog)} · ${S.dir}: ${esc(t.dir)}${t.url ? ` · <a href="${esc(t.url)}">${S.fullText} ↗</a>` : ''}</span></div>`;
