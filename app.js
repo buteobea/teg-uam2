@@ -30,7 +30,7 @@ const S = {
   doors: { lineas: ['Líneas de investigación', n => `${n} líneas, del individuo al paisaje y de lo local a lo global.`], equipo: ['Equipo', n => `${n} personas ordenadas según lo que investigan, con su ficha individual.`], proyectos: ['Proyectos', n => `${n} proyectos en curso: LIFE, Plan Estatal, internacionales y transferencia.`], mapa: ['Dónde trabajamos', n => `Trabajo de campo y colaboraciones en ${n} países de cuatro continentes.`], publicaciones: ['Publicaciones', (n, y) => `${n} publicaciones desde ${y}: evolución anual, buscador y citas.`], tesis: ['Tesis doctorales', (a, b) => `${a} tesis leídas y ${b} en curso, en un calendario de defensas.`] },
   featured: 'Proyecto destacado', allProj: 'Todos los proyectos', seeProj: 'Ver el proyecto',
   lines: 'líneas', inves: 'investigadores', lineOf: (i, n) => `Línea ${i} de ${n}`, who: 'Quién', activeP: 'Proyectos en curso', recentPubs: n => `Publicaciones recientes (${n} en la web)`, workIn: 'Trabajo en', onMap: 'ver en el mapa',
-  people: 'personas', withOrcid: 'con ORCID enlazado', thInProg: 'tesis en curso', allLines: 'Todas las líneas', tGroupC: y => `Defensa prevista en ${y}`, tGroupL: y => `Leídas en ${y}`, tNoDate: 'En curso, sin fecha prevista', thN: n => `${n} ${n === 1 ? 'tesis' : 'tesis'}`, noThesis: 'No hay tesis con estos filtros.', pickYear: 'Elige un año para ver sus tesis.', all: 'Todas', allM: 'Todos', person: n => n === 1 ? '1 persona' : n + ' personas', nobody: 'Nadie coincide con la búsqueda.', seeProfile: 'ver ficha',
+  people: 'personas', withOrcid: 'con ORCID enlazado', thInProg: 'tesis en curso', allLines: 'Todas las líneas', tGroupC: y => `Defensa prevista en ${y}`, tGroupL: y => `Leídas en ${y}`, tNoDate: 'En curso, sin fecha prevista', thN: n => `${n} ${n === 1 ? 'tesis' : 'tesis'}`, noThesis: 'No hay tesis con estos filtros.', pickYear: 'Elige un año para ver sus tesis.', progExp: 'En curso · año previsto de defensa', noDateShort: 'Sin fecha', all: 'Todas', allM: 'Todos', person: n => n === 1 ? '1 persona' : n + ' personas', nobody: 'Nadie coincide con la búsqueda.', seeProfile: 'ver ficha',
   axis1: 'eje 1', axis2: 'eje 2', former: 'Antiguos miembros', formerTxt: 'Personas que han formado parte del grupo.', formerTag: 'Antiguo miembro del TEG-UAM', member: 'Miembro del TEG-UAM',
   notFound: 'Persona no encontrada', backTeam: 'Volver al equipo', pubsWeb: 'publicaciones en esta web', projIP: 'proyectos como IP o participante', thDir: 'tesis dirigidas o tutorizadas',
   linesH: 'Líneas', pending: 'Pendiente de asignar', contact: 'Contacto', email: 'Correo', office: 'Despacho', phone: 'Teléfono', noContact: 'Sin datos de contacto públicos.', uamProfile: 'Ficha en la UAM', personalWeb: 'Web personal',
@@ -52,7 +52,7 @@ const S = {
   doors: { lineas: ['Research lines', n => `${n} lines, from individuals to landscapes and from local to global.`], equipo: ['Team', n => `${n} people arranged by what they study, each with a profile page.`], proyectos: ['Projects', n => `${n} ongoing projects: LIFE, national, international and knowledge transfer.`], mapa: ['Where we work', n => `Fieldwork and collaborations in ${n} countries on four continents.`], publicaciones: ['Publications', (n, y) => `${n} publications since ${y}: yearly trend, search and citations.`], tesis: ['PhD theses', (a, b) => `${a} completed and ${b} ongoing theses on a defence calendar.`] },
   featured: 'Featured project', allProj: 'All projects', seeProj: 'See the project',
   lines: 'research lines', inves: 'researchers', lineOf: (i, n) => `Line ${i} of ${n}`, who: 'Who', activeP: 'Ongoing projects', recentPubs: n => `Recent publications (${n} on this site)`, workIn: 'Work in', onMap: 'see on the map',
-  people: 'people', withOrcid: 'with ORCID linked', thInProg: 'ongoing theses', allLines: 'All lines', tGroupC: y => `Expected defence in ${y}`, tGroupL: y => `Defended in ${y}`, tNoDate: 'Ongoing, no expected date', thN: n => `${n} ${n === 1 ? 'thesis' : 'theses'}`, noThesis: 'No theses match these filters.', pickYear: 'Pick a year to see its theses.', all: 'All', allM: 'All', person: n => n === 1 ? '1 person' : n + ' people', nobody: 'No one matches your search.', seeProfile: 'open profile',
+  people: 'people', withOrcid: 'with ORCID linked', thInProg: 'ongoing theses', allLines: 'All lines', tGroupC: y => `Expected defence in ${y}`, tGroupL: y => `Defended in ${y}`, tNoDate: 'Ongoing, no expected date', thN: n => `${n} ${n === 1 ? 'thesis' : 'theses'}`, noThesis: 'No theses match these filters.', pickYear: 'Pick a year to see its theses.', progExp: 'Ongoing · expected defence year', noDateShort: 'No date', all: 'All', allM: 'All', person: n => n === 1 ? '1 person' : n + ' people', nobody: 'No one matches your search.', seeProfile: 'open profile',
   axis1: 'axis 1', axis2: 'axis 2', former: 'Former members', formerTxt: 'People who have been part of the group.', formerTag: 'Former TEG-UAM member', member: 'TEG-UAM member',
   notFound: 'Person not found', backTeam: 'Back to the team', pubsWeb: 'publications on this site', projIP: 'projects as PI or participant', thDir: 'theses supervised',
   linesH: 'Research lines', pending: 'Not yet assigned', contact: 'Contact', email: 'Email', office: 'Office', phone: 'Phone', noContact: 'No public contact details.', uamProfile: 'UAM profile', personalWeb: 'Personal website',
@@ -595,7 +595,7 @@ tesis() {
   const dirige = (m, txt) => signs(m, txt) || (() => { const ap = nCorto(m).split(' ').pop(); return ap.length > 4 && !COMUN.test(ap) && norm(txt || '').includes(norm(ap)); })();
   const linesOf = t => [...new Set(MALL.filter(m => dirige(m, t.dir)).flatMap(m => (m.lineas || '').split(/\s+/)).filter(Boolean))];
   T.forEach(t => { t._l = linesOf(t); });
-  let f = '', fl = '', selL = null;
+  let f = '', fl = '', selL = null, selC = null;
   $('#tchips').innerHTML = [['', S.all], ['curso', S.progF], ['leida', S.readF], ['uam', S.uam], ['ext', S.otherU]].map(c => `<button class="chip" data-v="${c[0]}" aria-pressed="${c[0] === f}">${c[1]}</button>`).join('');
   $('#tlines').innerHTML = [['', S.allLines]].concat(L.map(l => [l.id, tr(l, 'corto')])).map(c => `<button class="chip" data-l="${c[0]}" aria-pressed="${c[0] === fl}">${esc(c[1])}</button>`).join('');
   const item = t => `<div><b>${esc(t.autor)}</b><span>${esc(t.t)}</span><span class="mono">${t.estado === 'leida' ? S.read : S.expected} ${esc(t.fecha || S.nd)} · ${esc(t.prog)} · ${S.dir}: ${esc(t.dir)}${t.url ? ` · <a href="${esc(t.url)}">${S.fullText} ↗</a>` : ''}</span></div>`;
@@ -607,17 +607,15 @@ tesis() {
     const cur = list.filter(t => t.estado === 'curso'), lei = list.filter(t => t.estado !== 'curso');
     [...new Set(cur.map(tYear))].sort((a, b) => (a ?? 9999) - (b ?? 9999)).forEach(y => add('c' + y, y ? S.tGroupC(y) : S.tNoDate, cur.filter(t => tYear(t) === y)));
     [...new Set(lei.map(tYear))].sort((a, b) => (b ?? 0) - (a ?? 0)).forEach(y => add('l' + y, y ? S.tGroupL(y) : S.tNoDate, lei.filter(t => tYear(t) === y)));
-    let nG = 0; // en curso: solo se abren los dos primeros años (o todos si un filtro deja pocas tesis)
     const gc = G.filter(g => g.k[0] === 'c'), gl = G.filter(g => g.k[0] === 'l');
-    if (!gl.some(g => g.k === selL)) selL = null;
-    $('#tl').innerHTML = (G.length ? '' : `<p class="empty">${S.noThesis}</p>`)
-      + gc.map(g => { const abierto = nG++ < 2 || ((f || fl) && list.length <= 12);
-        return `<details class="tgroup"${abierto ? ' open' : ''}><summary><span>${esc(g.tit)}</span><span class="mono mute">${S.thN(g.arr.length)}</span></summary><div class="tl">${g.arr.map(item).join('')}</div></details>`; }).join('')
-      + (gl.length ? `<div class="tleidas"><h3 class="h3">${S.readF}</h3><div class="ttiles">${gl.map(g => `<button class="ttile" data-k="${g.k}" aria-pressed="${g.k === selL}"><b>${g.k === 'lnull' ? '–' : g.k.slice(1)}</b><span class="mono">${S.thN(g.arr.length)}</span></button>`).join('')}</div>`
-        + (selL ? `<div class="tl" style="margin-top:14px">${gl.find(g => g.k === selL).arr.map(item).join('')}</div>` : `<p class="note" style="margin-top:10px">${S.pickYear}</p>`) + '</div>' : '');
+    if (!G.some(g => g.k === selC)) selC = null; if (!G.some(g => g.k === selL)) selL = null;
+    // en curso y leídas: un rectángulo por año; al pulsarlo se abren sus tesis debajo
+    const bloque = (tit, gs, sel) => gs.length ? `<div class="tleidas"><h3 class="h3">${tit}</h3><div class="ttiles">${gs.map(g => `<button class="ttile" data-k="${g.k}" aria-pressed="${g.k === sel}">${/null$/.test(g.k) ? `<b style="font-size:20px;white-space:nowrap;line-height:1.3">${S.noDateShort}</b>` : `<b>${g.k.slice(1)}</b>`}<span class="mono">${S.thN(g.arr.length)}</span></button>`).join('')}</div>`
+      + (sel ? `<div class="tl" style="margin-top:14px">${gs.find(g => g.k === sel).arr.map(item).join('')}</div>` : `<p class="note" style="margin-top:10px">${S.pickYear}</p>`) + '</div>' : '';
+    $('#tl').innerHTML = (G.length ? '' : `<p class="empty">${S.noThesis}</p>`) + bloque(S.progExp, gc, selC) + bloque(S.readF, gl, selL);
   };
   $('#tchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; f = b.dataset.v; $$('#tchips .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
-  $('#tl').addEventListener('click', e => { const b = e.target.closest('.ttile'); if (!b) return; selL = selL === b.dataset.k ? null : b.dataset.k; draw(); });
+  $('#tl').addEventListener('click', e => { const b = e.target.closest('.ttile'); if (!b) return; if (b.dataset.k[0] === 'c') selC = selC === b.dataset.k ? null : b.dataset.k; else selL = selL === b.dataset.k ? null : b.dataset.k; draw(); });
   $('#tlines').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; fl = b.dataset.l; $$('#tlines .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
   draw();
 },

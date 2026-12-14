@@ -663,8 +663,8 @@ window.TESIS = [
   {"estado": "curso", "autor": "Angélica Viviana Yantén Arévalo", "t": "Bat conservation in Amazonian savannas: ecological and social dimensions", "dir": "W. D. Carvalho y P. E. D. Bobrowiec", "fecha": "jul. 2030", "prog": "INPA (Brasil)"},
   {"estado": "curso", "autor": "Beatriz Rodríguez Moreno", "t": "Ecología de la migración estival del cernícalo primilla en la Península Ibérica", "dir": "P. P. Olea y M. B. Morales", "fecha": "", "prog": "Ecología UAM"},
   {"estado": "curso", "autor": "Laura Solé Bujalance", "t": "Interacción entre aves y desarrollos fotovoltaicos: lecciones para la planificación territorial", "dir": "G. Bota y M. B. Morales", "fecha": "", "prog": "Ecología UAM · Cátedra Steppe Forward"},
-  {"estado": "curso", "autor": "Javier Hernández Cabello", "t": "Ecología del movimiento post-reproductor y migración estival en un contexto de cambio global", "dir": "M. B. Morales y P. P. Olea", "fecha": "", "prog": "Ecología UAM · Cátedra Steppe Forward"},
-  {"estado": "curso", "autor": "Rocío Ruiz Daza", "t": "Abandono de la ganadería, necrófagos y servicios ecosistémicos", "dir": "P. P. Olea y P. Acebes", "fecha": "", "prog": "Ecología UAM · Contrato predoctoral CAM"},
+  {"estado": "curso", "autor": "Javier Hernández Cabello", "t": "Ecología del movimiento post-reproductor y migración estival en un contexto de cambio global", "dir": "M. B. Morales y P. P. Olea", "fecha": "2032", "prog": "Ecología UAM · Cátedra Steppe Forward"},
+  {"estado": "curso", "autor": "Rocío Ruiz Daza", "t": "Abandono de la ganadería, necrófagos y servicios ecosistémicos", "dir": "P. P. Olea y P. Acebes", "fecha": "2028", "prog": "Ecología UAM · Contrato predoctoral CAM"},
   {"estado": "curso", "autor": "Catalina Pérez García", "t": "Perturbaciones antrópicas y perezosos silvestres en Costa Rica", "dir": "P. Acebes y R. Cliffe", "fecha": "", "prog": "Ecología UAM"},
   {"estado": "curso", "autor": "Noelia de Diego", "t": "Papel de la comadreja en el control biológico del topillo campesino", "dir": "J. T. García, F. Díaz y P. P. Olea", "fecha": "", "prog": "UCLM"}
 ];
