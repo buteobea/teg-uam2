@@ -384,3 +384,4 @@ a.badge.oa{text-decoration:none}
 .tgroup summary span:first-child::before{content:"▸";display:inline-block;width:1.2em;color:var(--acc);transition:transform .2s}
 .tgroup[open] summary span:first-child::before{transform:rotate(90deg)}
 .tgroup .tl{padding-bottom:18px}
+.impact .mc small{margin-bottom:8px}

@@ -71,7 +71,7 @@ Object.assign(S, EN ? {
   navRed: 'Network', navGal: 'Gallery', fullText: 'full text', abstract: 'Abstract', noAbstract: 'No abstract available.',
   dataH: 'Data and code', shownOf: (a, b) => `${a} of ${b}`, dataTxt: d => `Datasets and software published by group members in open repositories (Zenodo, Dryad, GBIF, e-cienciaDatos…), found automatically through DataCite by their ORCID. Updated on ${d}.`, dataSw: 'Software', dataDs: 'Dataset', dataMine: n => `Data and code (${n})`,
   citT: 'Citations according to OpenAlex', nCit: n => n === 1 ? '1 citation' : n + ' citations', sortNew: 'Newest first', sortCit: 'Most cited', sortL: 'Sort',
-  impact: 'Impact', totCit: 'citations in total', hGroup: 'group h-index', citedPct: 'of publications cited', mostCited: 'Most cited',
+  impact: 'Impact', totCit: 'citations in total', hGroup: 'group h-index', citedPct: 'of publications cited', mostCited: 'Most cited papers',
   impNote: d => `Citations according to OpenAlex for the publications listed on this site (matched by DOI or title), updated on ${d}. The group h-index is the largest number h of publications with at least h citations each. Citation counts differ between databases (Web of Science, Scopus or Google Scholar give different figures).`,
   hIdx: 'h-index', citsAll: 'Citations', worksAll: 'Works', impM: d => `According to OpenAlex, whole career (updated on ${d}).`, oaProfile: 'OpenAlex profile', kpiH: 'h-index (OpenAlex)',
   netMembers: 'connected people', netPairs: 'co-author pairs within the group', netInst: 'co-authoring institutions', netCountries: 'countries',
@@ -86,7 +86,7 @@ Object.assign(S, EN ? {
   navRed: 'Red', navGal: 'Galería', fullText: 'texto completo', abstract: 'Resumen', noAbstract: 'No hay resumen disponible.',
   dataH: 'Datos y código', shownOf: (a, b) => `${a} de ${b}`, dataTxt: d => `Conjuntos de datos y programas publicados por miembros del grupo en repositorios abiertos (Zenodo, Dryad, GBIF, e-cienciaDatos…), localizados automáticamente en DataCite a partir de su ORCID. Actualizado el ${d}.`, dataSw: 'Software', dataDs: 'Datos', dataMine: n => `Datos y código (${n})`,
   citT: 'Citas según OpenAlex', nCit: n => n === 1 ? '1 cita' : n + ' citas', sortNew: 'Más recientes', sortCit: 'Más citadas', sortL: 'Ordenar',
-  impact: 'Impacto', totCit: 'citas en total', hGroup: 'índice h del grupo', citedPct: 'de las publicaciones, citadas', mostCited: 'La más citada',
+  impact: 'Impacto', totCit: 'citas en total', hGroup: 'índice h del grupo', citedPct: 'de las publicaciones, citadas', mostCited: 'Las más citadas',
   impNote: d => `Citas según OpenAlex de las publicaciones recogidas en esta web (identificadas por DOI o por título), actualizadas el ${d}. El índice h del grupo es el mayor número h de publicaciones con al menos h citas cada una. Las cifras cambian según la base de datos (Web of Science, Scopus o Google Scholar dan valores distintos).`,
   hIdx: 'Índice h', citsAll: 'Citas', worksAll: 'Trabajos', impM: d => `Según OpenAlex, para toda su trayectoria (actualizado el ${d}).`, oaProfile: 'Perfil en OpenAlex', kpiH: 'índice h (OpenAlex)',
   netMembers: 'personas conectadas', netPairs: 'parejas de coautores dentro del grupo', netInst: 'instituciones coautoras', netCountries: 'países',
@@ -555,8 +555,8 @@ publicaciones() {
   $('#chartnote').textContent = S.pubNote(NOWY, ser.filter(s => s.n == null).map(s => s.y));
   const withC = B.filter(b => cites(b) != null);
   if (withC.length && $('#impact')) {
-    const tot = withC.reduce((s, b) => s + cites(b), 0), best = withC.slice().sort((a, b) => cites(b) - cites(a))[0];
-    $('#impact').innerHTML = `<div><b>${tot.toLocaleString(EN ? 'en' : 'es')}</b><span>${S.totCit}</span></div><div><b>${hIndex(withC.map(cites))}</b><span>${S.hGroup}</span></div><div><b>${Math.round(withC.filter(b => cites(b) > 0).length / withC.length * 100)} %</b><span>${S.citedPct}</span></div><div class="mc"><span class="mono mute">${S.mostCited} · ${S.nCit(cites(best))}</span><a href="${esc(pubHref(best))}">${esc(best.t)}</a><small>${esc((best.au || '').length > 70 ? best.au.slice(0, 68).replace(/[,;][^,;]*$/, '') + ' et al.' : best.au)} (${best.a}) · <em>${esc(best.r)}</em></small></div>`;
+    const tot = withC.reduce((s, b) => s + cites(b), 0), top3 = withC.slice().sort((a, b) => cites(b) - cites(a)).slice(0, 3);
+    $('#impact').innerHTML = `<div><b>${tot.toLocaleString(EN ? 'en' : 'es')}</b><span>${S.totCit}</span></div><div><b>${hIndex(withC.map(cites))}</b><span>${S.hGroup}</span></div><div><b>${Math.round(withC.filter(b => cites(b) > 0).length / withC.length * 100)} %</b><span>${S.citedPct}</span></div><div class="mc"><span class="mono mute">${S.mostCited}</span>${top3.map(b => `<a href="${esc(pubHref(b))}">${esc(b.t)}</a><small>${esc((b.au || '').length > 70 ? b.au.slice(0, 68).replace(/[,;][^,;]*$/, '') + ' et al.' : b.au)} (${b.a}) · <em>${esc(b.r)}</em> · ${S.nCit(cites(b))}</small>`).join('')}</div>`;
     $('#impnote').textContent = S.impNote(ciDate());
   } else $('#impsec')?.remove();
   if ($('#datos')) { if (DA.length) { let dn = 5; const dd = () => { $('#datos').innerHTML = DA.slice(0, dn).map(dataHTML).join(''); $('#dcount').textContent = S.shownOf(Math.min(dn, DA.length), DA.length); $('#dmore').style.display = DA.length > dn ? '' : 'none'; };
@@ -700,7 +700,7 @@ function drawNet(fig, net, opts = {}) {
   const blur = () => { N2.classed('dim', false); L2.classed('dim', false); tip.hidden = true; };
   N2.on('mouseenter focusin', (ev, n) => focus(n, ev)).on('mouseleave focusout', blur);
   if (line) N2.classed('dim', n => !(isM(n) && mLines(n.m).includes(line)));
-  N2.call(d3.drag().on('start', (ev, n) => { sim.alphaTarget(.2).restart(); n.fx = n.x; n.fy = n.y; }).on('drag', (ev, n) => { n.fx = ev.x; n.fy = ev.y; }).on('end', (ev, n) => { sim.alphaTarget(0); n.fx = n.fy = null; }));
+  N2.call(d3.drag().on('start', (ev, n) => { sim.alphaTarget(.2).restart(); n.fx = n.x; n.fy = n.y; }).on('drag', (ev, n) => { n.fx = ev.x; n.fy = ev.y; }).on('end', (ev, n) => { sim.alphaTarget(0); /* el nodo se queda donde se suelta */ }));
   sim.on('tick', pos);
   if (!RM) sim.alpha(.05).restart();
 }
