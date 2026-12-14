@@ -12,6 +12,24 @@ import fs from 'node:fs';
 import { cargar, textoPlano, ruta, limpio, pedir, hoy, informe, esPrincipal } from './lib/comun.mjs';
 
 const TIPOS = 'dataset,software';
+/** Devuelve una función que cambia cada palabra con «?» por la palabra conocida que encaja (misma longitud y letras),
+    tomada de los nombres de miembros, firmas y autores de PUBLICACIONES; y aplica herramientas/correcciones-texto.json. */
+export function arregladorDeTexto(W) {
+  let fijas = {}; try { fijas = JSON.parse(fs.readFileSync(ruta('herramientas/correcciones-texto.json'), 'utf8')); delete fijas._; } catch (e) { /* sin correcciones */ }
+  const conocidas = new Set();
+  const txt = [...(W.MIEMBROS || []).flatMap(m => [m.nombre, m.firma, m.corto]), ...(W.PUBLICACIONES || []).map(p => p.au)].filter(Boolean).join(' ');
+  for (const w of txt.split(/[\s,;.|()]+/)) if (/[^\x00-\x7f]/.test(w) && w.length > 2) conocidas.add(w);
+  return s => {
+    if (!s || !s.includes('?')) return s;
+    for (const [mal, bien] of Object.entries(fijas)) s = s.split(mal).join(bien);
+    return s.replace(/[\p{L}-]*\?[\p{L}?-]*/gu, w => {
+      if (!/\p{L}/u.test(w)) return w;
+      const re = new RegExp('^' + w.replace(/\?/g, '.') + '$', 'u');
+      const c = [...conocidas].filter(k => re.test(k)); return c.length === 1 ? c[0] : w;
+    });
+  };
+}
+
 export async function main({ pedirFn = pedir, escribir = true } = {}) {
   const W = cargar(); const M = (W.MIEMBROS || []).filter(m => m.orcid);
   const porClave = new Map();
@@ -33,6 +51,9 @@ export async function main({ pedirFn = pedir, escribir = true } = {}) {
       porClave.set(clave, entrada);
     }
   }
+  // letras mal guardadas en el repositorio de origen («Due?as» por «Dueñas»): se corrigen con los nombres que ya están bien en la web
+  const arreglar = arregladorDeTexto(W);
+  for (const e of porClave.values()) { e.t = arreglar(e.t); e.au = arreglar(e.au); }
   const lista = [...porClave.values()].sort((x, y) => (y.a || 0) - (x.a || 0) || x.t.localeCompare(y.t));
   const antes = cargar(ruta('datos-abiertos.js')).DATOS_ABIERTOS?.items || [];
   const nuevos = lista.filter(x => !antes.some(y => y.doi === x.doi));

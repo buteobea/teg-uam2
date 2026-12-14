@@ -1,0 +1,5 @@
+{
+  "_": "Arreglos de letras que algunos repositorios guardan mal (ñ, ç, ã, guiones… convertidos en «?»). Se aplican a los títulos y autores de «Datos y código». Además, la herramienta arregla sola los apellidos de miembros y coautores que ya aparecen bien escritos en la web. Añade aquí los que no sepa arreglar sola: «texto mal»: «texto bien».",
+  "Abr?o": "Abrão",
+  "pasturelands ? data": "pasturelands – data"
+}
