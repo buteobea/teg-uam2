@@ -580,11 +580,20 @@ tesis() {
   const lei = T.filter(t => t.estado === 'leida'), curT = T.filter(t => t.estado === 'curso');
   kpis('#kp', [[curT.length, S.thInProg], [lei.length, S.thReadK], [T.filter(t => !isUAM(t)).length, S.otherUni]]);
   const tYear = t => { const m = String(t.fecha).match(/20\d\d/); return m ? +m[0] : null; };
-  const TY0 = 2017.5, TY1 = 2030.5, tp = y => (y - TY0) / (TY1 - TY0) * 100, by = {};
-  T.forEach((t, i) => { const y = tYear(t) ?? '?'; (by[y] = by[y] || []).push(i); });
-  let h = '<div class="base"></div>'; for (let y = 2018; y <= 2030; y++) h += `<span class="yr mono" style="left:${tp(y)}%">${y}</span>`;
-  Object.entries(by).forEach(([y, ids]) => { if (y === '?') return; ids.forEach((i, k) => h += `<button class="dot ${T[i].estado}" data-i="${i}" style="left:${tp(+y) + ((k % 2) ? .9 : -.9)}%;bottom:${40 + Math.floor(k / 2) * 20}px;transition-delay:${(+y - 2018) * 80 + k * 40}ms" aria-label="${esc(T[i].autor)}"></button>`); });
-  $('#tcal').innerHTML = h; $('#tcal').style.height = (40 + Math.ceil(Math.max(...Object.entries(by).filter(([y]) => y !== '?').map(([, v]) => v.length)) / 2) * 20 + 20) + 'px';
+  const by = {}; T.forEach((t, i) => { const y = tYear(t) ?? '?'; (by[y] = by[y] || []).push(i); });
+  // el eje va del primer al último año con tesis (se amplía solo si se añade una prevista para más adelante)
+  const ys = Object.keys(by).filter(y => y !== '?').map(Number), Y0 = Math.min(2018, ...ys), Y1 = Math.max(NOWY + 2, ...ys);
+  const TY0 = Y0 - .5, TY1 = Y1 + .5, tp = y => (y - TY0) / (TY1 - TY0) * 100;
+  const maxN = Math.max(...ys.map(y => by[y].length));
+  // en pantallas estrechas: una columna de puntos por año y etiquetas de años cada 2 o 3
+  const drawCal = () => {
+    const colW = ($('#tcal').clientWidth || 1000) / (Y1 - Y0 + 1), dos = colW >= 44, paso = colW >= 40 ? 1 : colW >= 22 ? 2 : 3, sz = colW < 22 ? 10 : 16, st = sz + 4;
+    let h = '<div class="base"></div>'; for (let y = Y0; y <= Y1; y++) if ((y - Y0) % paso === 0) h += `<span class="yr mono" style="left:${tp(y)}%">${y}</span>`;
+    Object.entries(by).forEach(([y, ids]) => { if (y === '?') return; ids.forEach((i, k) => h += `<button class="dot ${T[i].estado}" data-i="${i}" style="width:${sz}px;height:${sz}px;left:calc(${tp(+y)}% ${dos ? ((k % 2) ? '+ 11px' : '- 11px') : '+ 0px'});bottom:${40 + Math.floor(dos ? k / 2 : k) * st}px;transition-delay:${(+y - Y0) * 80 + k * 40}ms" aria-label="${esc(T[i].autor)}"></button>`); });
+    $('#tcal').innerHTML = h; $('#tcal').style.height = (40 + Math.ceil(dos ? maxN / 2 : maxN) * st + 20) + 'px';
+  };
+  drawCal(); let anchoCal = $('#tcal').clientWidth;
+  new ResizeObserver(() => { const w = $('#tcal').clientWidth; if (Math.abs(w - anchoCal) > 30) { anchoCal = w; drawCal(); } }).observe($('#tcal'));
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $('#tcal').classList.add('in'); o.disconnect(); } }, { threshold: .3 }).observe($('#tcal'));
   const showT = i => { const t = T[i]; $$('#tcal .dot').forEach(d => d.classList.toggle('on', +d.dataset.i === i)); $('#tinfo').innerHTML = `<b style="color:#fff">${esc(t.autor)}</b> · ${esc(t.t)}<br><span class="mono" style="color:#AEB6A2">${t.estado === 'leida' ? S.read : S.expected} ${esc(t.fecha)} · ${S.dir}: ${esc(t.dir)} · ${esc(t.prog)}${t.url ? ` · <a href="${esc(t.url)}" style="color:#E4D58C">${S.fullText} ↗</a>` : ''}</span>`; };
   $('#tcal').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) showT(+d.dataset.i); });

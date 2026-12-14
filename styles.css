@@ -24,7 +24,7 @@ h3{font-size:19px;line-height:1.25;font-weight:650;font-stretch:106%}
 p{margin:0 0 1em;max-width:68ch}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:0}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.band{padding:clamp(40px,5vw,68px) max(5vw,18px)}
 .band.tight{padding-top:clamp(28px,4vw,48px)}
 .tint{background:var(--tint)}
 .dark{background:var(--ink);color:#E9ECE1}.dark a{color:var(--leaf)}
@@ -274,7 +274,7 @@ p{margin:0 0 1em;max-width:68ch}
 .cols3>div{padding:20px 24px 20px 0;border-bottom:1px solid var(--rule)}
 
 /* ---------- pie ---------- */
-footer{background:var(--ink);color:#C9CFBD;padding:clamp(48px,6vw,80px) max(5vw,18px) 28px}
+footer{background:var(--ink);color:#C9CFBD;padding:clamp(40px,5vw,64px) max(5vw,18px) 28px}
 footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px;max-width:1240px;margin:0 auto}
 footer h4,footer .fh{margin:0 0 8px;color:#fff;font-size:15px;font-weight:700;letter-spacing:0}
 footer a{color:var(--leaf);text-decoration:none}footer a:hover{text-decoration:underline}
