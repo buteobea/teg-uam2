@@ -64,7 +64,7 @@ Cada una es un archivo en `.github/workflows/` que ejecuta un script de `herrami
 | Qué | Cuándo | Fuente | Resultado |
 |---|---|---|---|
 | Publicaciones, citas e índice h | días 1 y 15 | OpenAlex | `datos-auto.js`, `datos-citas.js` |
-| Acceso abierto, cuartil y resumen de cada publicación | días 2 y 16 | OpenAlex + SCImago | `datos-extra.js`, `resumenes.json` |
+| Acceso abierto, cuartil y resumen de cada publicación | días 2 y 16 | OpenAlex + tabla de SCImago guardada en `herramientas/sjr-cuartiles.json` (se amplía una vez al año con `herramientas/actualizar-sjr.mjs`) | `datos-extra.js`, `resumenes.json` |
 | Miembros: despacho, teléfono, correo y foto | día 2 | Directorio del Departamento de Ecología (UAM) | `datos.js` + aviso `revisar-miembros` con posibles altas y bajas; **al marcar una casilla se aplica sola** (`confirmar-miembros.yml`) |
 | Tesis leídas | día 2 | Repositorio de la UAM (Biblos-e) | `TESIS` en `datos.js` (pasa de «en curso» a «leída» y añade el enlace) |
 | Datos y código publicados | día 2 | DataCite (Zenodo, GBIF, Dryad, Figshare…) por ORCID | `datos-abiertos.js` (sección en Publicaciones y en cada ficha) |

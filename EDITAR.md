@@ -70,13 +70,14 @@ Las noticias van **de más reciente a más antigua**: pega la nueva **la primera
 ### Añadir una persona → `MIEMBROS`
 
 ```js
-  { "nombre": "Nombre Apellido Apellido", "email": "nombre.apellido", "lineas": "vertebrados agraria",
+  { "nombre": "Nombre Apellido Apellido", "corto": "Nombre Apellido", "email": "nombre.apellido", "lineas": "vertebrados agraria",
     "puesto": "Investigadora predoctoral", "firma": "Apellido, N|N. Apellido",
     "orcid": "0000-0000-0000-0000", "foto": "img/personas/nombre-apellido.jpg",
     "bio": "Dos o tres frases.", "bio_en": "Two or three sentences." },
 ```
 
 - **Obligatorios:** `nombre`, `lineas`.
+- `corto`: cómo apareces en las listas rápidas (líneas, ruta de navegación…), p. ej. `Juan E. Malo` o `Julia Gómez-Catasús`. Si no lo pones, se usan las dos primeras palabras del nombre, que falla con los nombres compuestos.
 - `email`: solo lo que va antes de `@uam.es`.
 - `lineas`: una o varias de estas, separadas por un espacio: `vertebrados`, `agraria`, `pastizales`, `evaluacion`, `biogeografia`.
 - `firma`: cómo aparece tu apellido en las autorías de los artículos. Con esto, tus publicaciones, proyectos y tesis salen solos en tu ficha. Si firmas de varias formas, sepáralas con `|`.

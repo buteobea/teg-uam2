@@ -175,6 +175,7 @@ const lName = id => tr(lineById(id), 'nombre') || '', lShort = id => tr(lineById
 const mLines = m => (m.lineas || '').split(/\s+/).filter(Boolean);
 const active = p => p.fin >= NOWY;
 const email = m => m.email ? (m.email.includes('@') ? m.email : m.email + '@uam.es') : '';
+const nCorto = m => m.corto || m.nombre.split(' ').slice(0, 2).join(' ');
 const initials = n => n.split(' ').filter(w => w.length > 2 && w[0] === w[0].toUpperCase()).slice(0, 2).map(w => w[0]).join('');
 const firmas = m => (m.firma || '').split('|').map(s => s.trim()).filter(Boolean);
 const signs = (m, txt) => firmas(m).some(f => String(txt || '').includes(f));
@@ -378,7 +379,7 @@ lineas() {
     return `<section class="line rv" id="${l.id}"><div class="plate">${plateOrImg(l, i + 1)}</div><div>
       <span class="mono mute">${S.lineOf(i + 1, L.length)}</span><h2 style="margin-top:8px">${esc(tr(l, 'nombre'))}</h2><p class="lede">${esc(tr(l, 'texto'))}</p>
       <div class="tags">${(tr(l, 'claves') || []).map(k => `<span class="tag">${esc(k)}</span>`).join('')}</div>
-      <h3>${S.who} (${ppl.length})</h3><div class="ppl">${ppl.map(p => `<a class="tag" href="miembro.html?id=${p.id}">${esc(p.m.nombre.split(' ').slice(0, 2).join(' '))}</a>`).join('')}</div>
+      <h3>${S.who} (${ppl.length})</h3><div class="ppl">${ppl.map(p => `<a class="tag" href="miembro.html?id=${p.id}">${esc(nCorto(p.m))}</a>`).join('')}</div>
       ${pr.length ? `<h3>${S.activeP} (${pr.length})</h3><ul class="plist">${pr.map(p => `<li><a href="proyecto.html?id=${pid(p)}">${esc(tr(p, 't'))}</a><small>${p.ini}–${p.fin} · ${esc(p.fin_)}</small></li>`).join('')}</ul>` : ''}
       ${pubs.length ? `<h3>${S.recentPubs(pubs.length)}</h3><ul class="plist">${pubs.slice(0, 4).map(b => `<li><a href="${esc(pubHref(b))}">${esc(b.t)}</a><small>${b.a} · ${esc(b.r)}</small></li>`).join('')}</ul>` : ''}
       ${where.length ? `<p class="note" style="margin-top:16px">${S.workIn} ${esc([...new Set(where.map(g => pais(g.pais)))].join(', '))} · <a href="mapa.html?linea=${l.id}">${S.onMap}</a></p>` : ''}
@@ -422,7 +423,7 @@ miembro() {
   if (!m) { $('#mname').textContent = S.notFound; $('#mbody').innerHTML = `<p><a class="btn" href="equipo.html">${S.backTeam}</a></p>`; return; }
   const ls = mLines(m); document.title = m.nombre + ' · TEG-UAM';
   pageArt(ls[0] || 'biogeografia', hash(m.nombre) & 31);
-  $('#mname').textContent = m.nombre; $('#crumbname').textContent = m.nombre.split(' ').slice(0, 2).join(' ');
+  $('#mname').textContent = m.nombre; $('#crumbname').textContent = nCorto(m);
   $('#mrole').textContent = m.antiguo ? S.formerTag : (puesto(m) || S.member);
   $('#mav').innerHTML = m.foto ? `<img src="${esc(asset(m.foto))}" alt="${esc(m.nombre)}" onerror="this.replaceWith('${esc(initials(m.nombre))}')">` : esc(initials(m.nombre));
   const pubs = B.map((b, i) => ({ b, i })).filter(x => signs(m, x.b.au)).sort((a, b) => b.b.a - a.b.a);
@@ -441,7 +442,7 @@ miembro() {
       ${links.length ? `<div class="tags">${links.map(l => `<a class="tag" href="${esc(l[0])}">${l[1]} ↗</a>`).join('')}</div>` : ''}
       ${own.length ? `<h2 class="h3" style="margin-top:24px">${S.ownTh}</h2><ul class="plist">${own.map(thItem).join('')}</ul>` : ''}
       ${pr.length ? `<h2 class="h3" style="margin-top:24px">${S.projects}</h2><ul class="plist">${pr.map(x => `<li><a href="proyecto.html?id=${pid(x)}">${esc(tr(x, 't'))}</a><small>${x.ini}–${x.fin} · ${esc(x.fin_)}${active(x) ? ' · ' + S.ongoing : ''}</small></li>`).join('')}</ul>` : ''}
-      ${(() => { const mo = OV.filter(o => signs(m, o.dirige) || norm(o.dirige || '').includes(norm(m.nombre.split(' ').slice(0, 2).join(' ')))); return mo.length ? `<h2 class="h3" style="margin-top:24px">${S.ofMine(mo.length)}</h2><ul class="plist">${mo.map(o => `<li><a href="contacto.html#ofertas">${esc(tr(o, 't'))}</a><small>${esc(otipo(o))}${o.plazo ? ' · ' + S.ofDeadline + ' ' + fdate(o.plazo) : ''}</small></li>`).join('')}</ul>` : ''; })()}
+      ${(() => { const mo = OV.filter(o => signs(m, o.dirige) || [nCorto(m), m.nombre.split(' ').slice(0, 2).join(' ')].some(x => norm(o.dirige || '').includes(norm(x)))); return mo.length ? `<h2 class="h3" style="margin-top:24px">${S.ofMine(mo.length)}</h2><ul class="plist">${mo.map(o => `<li><a href="contacto.html#ofertas">${esc(tr(o, 't'))}</a><small>${esc(otipo(o))}${o.plazo ? ' · ' + S.ofDeadline + ' ' + fdate(o.plazo) : ''}</small></li>`).join('')}</ul>` : ''; })()}
       ${(() => { const dm = DA.filter(x => (x.miembros || []).includes(m.nombre)); return dm.length ? `<h2 class="h3" style="margin-top:24px">${S.dataMine(dm.length)}</h2><div class="plist">${dm.map(dataHTML).join('')}</div>` : ''; })()}
       ${th.length ? `<h2 class="h3" style="margin-top:24px">${S.dirTh(th.length)}</h2><ul class="plist">${th.map(thItem).join('')}</ul>` : ''}
     </div>

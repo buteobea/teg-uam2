@@ -29,7 +29,7 @@ export async function main({ cuerpo = process.env.CUERPO || '', pedirFn = pedir,
     const html = await pedirFn(url); const f = html ? leerFicha(html) : {};
     const tesis = (W.TESIS || []).find(t => mismaPersona(t.autor, nombre));
     const lineas = [...new Set(M.filter(x => !x.antiguo && tesis?.dir && x.firma && x.firma.split('|').some(fi => fi.length > 3 && tesis.dir.includes(fi.replace(/,.*$/, '').trim()))).flatMap(x => (x.lineas || '').split(/\s+/)).filter(Boolean))].slice(0, 2).join(' ');
-    const e = { nombre };
+    const pal = nombre.split(' '); const e = { nombre, corto: pal.length > 3 ? `${pal[0]} ${pal[1][0]}. ${pal[2]}` : `${pal[0]} ${pal[1]}` }; // revisable a mano
     if (f.email) e.email = f.email;
     if (lineas) e.lineas = lineas;
     if (f.categoria) e.puesto = puestoDe(f.categoria);
