@@ -30,7 +30,7 @@ const S = {
   doors: { lineas: ['Líneas de investigación', n => `${n} líneas, del individuo al paisaje y de lo local a lo global.`], equipo: ['Equipo', n => `${n} personas ordenadas según lo que investigan, con su ficha individual.`], proyectos: ['Proyectos', n => `${n} proyectos en curso: LIFE, Plan Estatal, internacionales y transferencia.`], mapa: ['Dónde trabajamos', n => `Trabajo de campo y colaboraciones en ${n} países de cuatro continentes.`], publicaciones: ['Publicaciones', (n, y) => `${n} publicaciones desde ${y}: evolución anual, buscador y citas.`], tesis: ['Tesis doctorales', (a, b) => `${a} tesis leídas y ${b} en curso, en un calendario de defensas.`] },
   featured: 'Proyecto destacado', allProj: 'Todos los proyectos', seeProj: 'Ver el proyecto',
   lines: 'líneas', inves: 'investigadores', lineOf: (i, n) => `Línea ${i} de ${n}`, who: 'Quién', activeP: 'Proyectos en curso', recentPubs: n => `Publicaciones recientes (${n} en la web)`, workIn: 'Trabajo en', onMap: 'ver en el mapa',
-  people: 'personas', withOrcid: 'con ORCID enlazado', thInProg: 'tesis en curso', allLines: 'Todas las líneas', tGroupC: y => `Defensa prevista en ${y}`, tGroupL: y => `Leídas en ${y}`, tNoDate: 'En curso, sin fecha prevista', thN: n => `${n} ${n === 1 ? 'tesis' : 'tesis'}`, noThesis: 'No hay tesis con estos filtros.', all: 'Todas', allM: 'Todos', person: n => n === 1 ? '1 persona' : n + ' personas', nobody: 'Nadie coincide con la búsqueda.', seeProfile: 'ver ficha',
+  people: 'personas', withOrcid: 'con ORCID enlazado', thInProg: 'tesis en curso', allLines: 'Todas las líneas', tGroupC: y => `Defensa prevista en ${y}`, tGroupL: y => `Leídas en ${y}`, tNoDate: 'En curso, sin fecha prevista', thN: n => `${n} ${n === 1 ? 'tesis' : 'tesis'}`, noThesis: 'No hay tesis con estos filtros.', pickYear: 'Elige un año para ver sus tesis.', all: 'Todas', allM: 'Todos', person: n => n === 1 ? '1 persona' : n + ' personas', nobody: 'Nadie coincide con la búsqueda.', seeProfile: 'ver ficha',
   axis1: 'eje 1', axis2: 'eje 2', former: 'Antiguos miembros', formerTxt: 'Personas que han formado parte del grupo.', formerTag: 'Antiguo miembro del TEG-UAM', member: 'Miembro del TEG-UAM',
   notFound: 'Persona no encontrada', backTeam: 'Volver al equipo', pubsWeb: 'publicaciones en esta web', projIP: 'proyectos como IP o participante', thDir: 'tesis dirigidas o tutorizadas',
   linesH: 'Líneas', pending: 'Pendiente de asignar', contact: 'Contacto', email: 'Correo', office: 'Despacho', phone: 'Teléfono', noContact: 'Sin datos de contacto públicos.', uamProfile: 'Ficha en la UAM', personalWeb: 'Web personal',
@@ -52,7 +52,7 @@ const S = {
   doors: { lineas: ['Research lines', n => `${n} lines, from individuals to landscapes and from local to global.`], equipo: ['Team', n => `${n} people arranged by what they study, each with a profile page.`], proyectos: ['Projects', n => `${n} ongoing projects: LIFE, national, international and knowledge transfer.`], mapa: ['Where we work', n => `Fieldwork and collaborations in ${n} countries on four continents.`], publicaciones: ['Publications', (n, y) => `${n} publications since ${y}: yearly trend, search and citations.`], tesis: ['PhD theses', (a, b) => `${a} completed and ${b} ongoing theses on a defence calendar.`] },
   featured: 'Featured project', allProj: 'All projects', seeProj: 'See the project',
   lines: 'research lines', inves: 'researchers', lineOf: (i, n) => `Line ${i} of ${n}`, who: 'Who', activeP: 'Ongoing projects', recentPubs: n => `Recent publications (${n} on this site)`, workIn: 'Work in', onMap: 'see on the map',
-  people: 'people', withOrcid: 'with ORCID linked', thInProg: 'ongoing theses', allLines: 'All lines', tGroupC: y => `Expected defence in ${y}`, tGroupL: y => `Defended in ${y}`, tNoDate: 'Ongoing, no expected date', thN: n => `${n} ${n === 1 ? 'thesis' : 'theses'}`, noThesis: 'No theses match these filters.', all: 'All', allM: 'All', person: n => n === 1 ? '1 person' : n + ' people', nobody: 'No one matches your search.', seeProfile: 'open profile',
+  people: 'people', withOrcid: 'with ORCID linked', thInProg: 'ongoing theses', allLines: 'All lines', tGroupC: y => `Expected defence in ${y}`, tGroupL: y => `Defended in ${y}`, tNoDate: 'Ongoing, no expected date', thN: n => `${n} ${n === 1 ? 'thesis' : 'theses'}`, noThesis: 'No theses match these filters.', pickYear: 'Pick a year to see its theses.', all: 'All', allM: 'All', person: n => n === 1 ? '1 person' : n + ' people', nobody: 'No one matches your search.', seeProfile: 'open profile',
   axis1: 'axis 1', axis2: 'axis 2', former: 'Former members', formerTxt: 'People who have been part of the group.', formerTag: 'Former TEG-UAM member', member: 'TEG-UAM member',
   notFound: 'Person not found', backTeam: 'Back to the team', pubsWeb: 'publications on this site', projIP: 'projects as PI or participant', thDir: 'theses supervised',
   linesH: 'Research lines', pending: 'Not yet assigned', contact: 'Contact', email: 'Email', office: 'Office', phone: 'Phone', noContact: 'No public contact details.', uamProfile: 'UAM profile', personalWeb: 'Personal website',
@@ -557,7 +557,7 @@ publicaciones() {
   if (withC.length && $('#impact')) {
     const tot = withC.reduce((s, b) => s + cites(b), 0), top3 = withC.slice().sort((a, b) => cites(b) - cites(a)).slice(0, 3);
     $('#impact').innerHTML = `<div><b>${tot.toLocaleString(EN ? 'en' : 'es')}</b><span>${S.totCit}</span></div><div><b>${hIndex(withC.map(cites))}</b><span>${S.hGroup}</span></div><div><b>${Math.round(withC.filter(b => cites(b) > 0).length / withC.length * 100)} %</b><span>${S.citedPct}</span></div><div class="mc"><span class="mono mute">${S.mostCited}</span>${top3.map(b => `<a href="${esc(pubHref(b))}">${esc(b.t)}</a><small>${esc((b.au || '').length > 70 ? b.au.slice(0, 68).replace(/[,;][^,;]*$/, '') + ' et al.' : b.au)} (${b.a}) · <em>${esc(b.r)}</em> · ${S.nCit(cites(b))}</small>`).join('')}</div>`;
-    $('#impnote').textContent = S.impNote(ciDate());
+    $('#impnote').textContent = S.impNote(ciDate()); $('#impact').appendChild($('#impnote'));
   } else $('#impsec')?.remove();
   if ($('#datos')) { if (DA.length) { let dn = 5; const dd = () => { $('#datos').innerHTML = DA.slice(0, dn).map(dataHTML).join(''); $('#dcount').textContent = S.shownOf(Math.min(dn, DA.length), DA.length); $('#dmore').style.display = DA.length > dn ? '' : 'none'; };
     $('#datosnote').textContent = S.dataTxt(fmtDate((W.DATOS_ABIERTOS || {}).fecha)); $('#dmore').addEventListener('click', () => { dn += 5; dd(); }); dd(); } else $('#datossec')?.closest('section')?.remove(); }
@@ -584,7 +584,7 @@ tesis() {
   T.forEach((t, i) => { const y = tYear(t) ?? '?'; (by[y] = by[y] || []).push(i); });
   let h = '<div class="base"></div>'; for (let y = 2018; y <= 2030; y++) h += `<span class="yr mono" style="left:${tp(y)}%">${y}</span>`;
   Object.entries(by).forEach(([y, ids]) => { if (y === '?') return; ids.forEach((i, k) => h += `<button class="dot ${T[i].estado}" data-i="${i}" style="left:${tp(+y) + ((k % 2) ? .9 : -.9)}%;bottom:${40 + Math.floor(k / 2) * 20}px;transition-delay:${(+y - 2018) * 80 + k * 40}ms" aria-label="${esc(T[i].autor)}"></button>`); });
-  $('#tcal').innerHTML = h;
+  $('#tcal').innerHTML = h; $('#tcal').style.height = (40 + Math.ceil(Math.max(...Object.entries(by).filter(([y]) => y !== '?').map(([, v]) => v.length)) / 2) * 20 + 20) + 'px';
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $('#tcal').classList.add('in'); o.disconnect(); } }, { threshold: .3 }).observe($('#tcal'));
   const showT = i => { const t = T[i]; $$('#tcal .dot').forEach(d => d.classList.toggle('on', +d.dataset.i === i)); $('#tinfo').innerHTML = `<b style="color:#fff">${esc(t.autor)}</b> · ${esc(t.t)}<br><span class="mono" style="color:#AEB6A2">${t.estado === 'leida' ? S.read : S.expected} ${esc(t.fecha)} · ${S.dir}: ${esc(t.dir)} · ${esc(t.prog)}${t.url ? ` · <a href="${esc(t.url)}" style="color:#E4D58C">${S.fullText} ↗</a>` : ''}</span>`; };
   $('#tcal').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) showT(+d.dataset.i); });
@@ -595,7 +595,7 @@ tesis() {
   const dirige = (m, txt) => signs(m, txt) || (() => { const ap = nCorto(m).split(' ').pop(); return ap.length > 4 && !COMUN.test(ap) && norm(txt || '').includes(norm(ap)); })();
   const linesOf = t => [...new Set(MALL.filter(m => dirige(m, t.dir)).flatMap(m => (m.lineas || '').split(/\s+/)).filter(Boolean))];
   T.forEach(t => { t._l = linesOf(t); });
-  let f = '', fl = '';
+  let f = '', fl = '', selL = null;
   $('#tchips').innerHTML = [['', S.all], ['curso', S.progF], ['leida', S.readF], ['uam', S.uam], ['ext', S.otherU]].map(c => `<button class="chip" data-v="${c[0]}" aria-pressed="${c[0] === f}">${c[1]}</button>`).join('');
   $('#tlines').innerHTML = [['', S.allLines]].concat(L.map(l => [l.id, tr(l, 'corto')])).map(c => `<button class="chip" data-l="${c[0]}" aria-pressed="${c[0] === fl}">${esc(c[1])}</button>`).join('');
   const item = t => `<div><b>${esc(t.autor)}</b><span>${esc(t.t)}</span><span class="mono">${t.estado === 'leida' ? S.read : S.expected} ${esc(t.fecha || S.nd)} · ${esc(t.prog)} · ${S.dir}: ${esc(t.dir)}${t.url ? ` · <a href="${esc(t.url)}">${S.fullText} ↗</a>` : ''}</span></div>`;
@@ -607,11 +607,17 @@ tesis() {
     const cur = list.filter(t => t.estado === 'curso'), lei = list.filter(t => t.estado !== 'curso');
     [...new Set(cur.map(tYear))].sort((a, b) => (a ?? 9999) - (b ?? 9999)).forEach(y => add('c' + y, y ? S.tGroupC(y) : S.tNoDate, cur.filter(t => tYear(t) === y)));
     [...new Set(lei.map(tYear))].sort((a, b) => (b ?? 0) - (a ?? 0)).forEach(y => add('l' + y, y ? S.tGroupL(y) : S.tNoDate, lei.filter(t => tYear(t) === y)));
-    let nLeida = 0; // solo se abren los dos primeros grupos (o todos si un filtro deja pocas tesis)
-    $('#tl').innerHTML = G.length ? G.map(g => { const abierto = nLeida++ < 2 || ((f || fl) && list.length <= 12);
-      return `<details class="tgroup"${abierto ? ' open' : ''}><summary><span>${esc(g.tit)}</span><span class="mono mute">${S.thN(g.arr.length)}</span></summary><div class="tl">${g.arr.map(item).join('')}</div></details>`; }).join('') : `<p class="empty">${S.noThesis}</p>`;
+    let nG = 0; // en curso: solo se abren los dos primeros años (o todos si un filtro deja pocas tesis)
+    const gc = G.filter(g => g.k[0] === 'c'), gl = G.filter(g => g.k[0] === 'l');
+    if (!gl.some(g => g.k === selL)) selL = null;
+    $('#tl').innerHTML = (G.length ? '' : `<p class="empty">${S.noThesis}</p>`)
+      + gc.map(g => { const abierto = nG++ < 2 || ((f || fl) && list.length <= 12);
+        return `<details class="tgroup"${abierto ? ' open' : ''}><summary><span>${esc(g.tit)}</span><span class="mono mute">${S.thN(g.arr.length)}</span></summary><div class="tl">${g.arr.map(item).join('')}</div></details>`; }).join('')
+      + (gl.length ? `<div class="tleidas"><h3 class="h3">${S.readF}</h3><div class="ttiles">${gl.map(g => `<button class="ttile" data-k="${g.k}" aria-pressed="${g.k === selL}"><b>${g.k === 'lnull' ? '–' : g.k.slice(1)}</b><span class="mono">${S.thN(g.arr.length)}</span></button>`).join('')}</div>`
+        + (selL ? `<div class="tl" style="margin-top:14px">${gl.find(g => g.k === selL).arr.map(item).join('')}</div>` : `<p class="note" style="margin-top:10px">${S.pickYear}</p>`) + '</div>' : '');
   };
   $('#tchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; f = b.dataset.v; $$('#tchips .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
+  $('#tl').addEventListener('click', e => { const b = e.target.closest('.ttile'); if (!b) return; selL = selL === b.dataset.k ? null : b.dataset.k; draw(); });
   $('#tlines').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; fl = b.dataset.l; $$('#tlines .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
   draw();
 },
