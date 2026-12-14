@@ -376,3 +376,11 @@ h2.h3{font-size:19px;line-height:1.25;font-weight:650;font-stretch:106%}
 .absbtn[aria-expanded=true]{background:var(--ink);color:#E9ECE1;border-color:var(--ink)}
 .pub .abs{margin:10px 0 2px;font-size:14.5px;line-height:1.6;color:var(--text);max-width:80ch;border-left:3px solid var(--leaf);padding-left:12px}
 a.badge.oa{text-decoration:none}
+
+/* tesis agrupadas por año */
+.tgroup{border-top:1.5px solid var(--text)}
+.tgroup summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;cursor:pointer;font-weight:700;font-size:19px;list-style:none}
+.tgroup summary::-webkit-details-marker{display:none}
+.tgroup summary span:first-child::before{content:"▸";display:inline-block;width:1.2em;color:var(--acc);transition:transform .2s}
+.tgroup[open] summary span:first-child::before{transform:rotate(90deg)}
+.tgroup .tl{padding-bottom:18px}

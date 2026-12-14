@@ -30,7 +30,7 @@ const S = {
   doors: { lineas: ['Líneas de investigación', n => `${n} líneas, del individuo al paisaje y de lo local a lo global.`], equipo: ['Equipo', n => `${n} personas ordenadas según lo que investigan, con su ficha individual.`], proyectos: ['Proyectos', n => `${n} proyectos en curso: LIFE, Plan Estatal, internacionales y transferencia.`], mapa: ['Dónde trabajamos', n => `Trabajo de campo y colaboraciones en ${n} países de cuatro continentes.`], publicaciones: ['Publicaciones', (n, y) => `${n} publicaciones desde ${y}: evolución anual, buscador y citas.`], tesis: ['Tesis doctorales', (a, b) => `${a} tesis leídas y ${b} en curso, en un calendario de defensas.`] },
   featured: 'Proyecto destacado', allProj: 'Todos los proyectos', seeProj: 'Ver el proyecto',
   lines: 'líneas', inves: 'investigadores', lineOf: (i, n) => `Línea ${i} de ${n}`, who: 'Quién', activeP: 'Proyectos en curso', recentPubs: n => `Publicaciones recientes (${n} en la web)`, workIn: 'Trabajo en', onMap: 'ver en el mapa',
-  people: 'personas', withOrcid: 'con ORCID enlazado', thInProg: 'tesis en curso', all: 'Todas', allM: 'Todos', person: n => n === 1 ? '1 persona' : n + ' personas', nobody: 'Nadie coincide con la búsqueda.', seeProfile: 'ver ficha',
+  people: 'personas', withOrcid: 'con ORCID enlazado', thInProg: 'tesis en curso', allLines: 'Todas las líneas', tGroupC: y => `Defensa prevista en ${y}`, tGroupL: y => `Leídas en ${y}`, tNoDate: 'En curso, sin fecha prevista', thN: n => `${n} ${n === 1 ? 'tesis' : 'tesis'}`, noThesis: 'No hay tesis con estos filtros.', all: 'Todas', allM: 'Todos', person: n => n === 1 ? '1 persona' : n + ' personas', nobody: 'Nadie coincide con la búsqueda.', seeProfile: 'ver ficha',
   axis1: 'eje 1', axis2: 'eje 2', former: 'Antiguos miembros', formerTxt: 'Personas que han formado parte del grupo.', formerTag: 'Antiguo miembro del TEG-UAM', member: 'Miembro del TEG-UAM',
   notFound: 'Persona no encontrada', backTeam: 'Volver al equipo', pubsWeb: 'publicaciones en esta web', projIP: 'proyectos como IP o participante', thDir: 'tesis dirigidas o tutorizadas',
   linesH: 'Líneas', pending: 'Pendiente de asignar', contact: 'Contacto', email: 'Correo', office: 'Despacho', phone: 'Teléfono', noContact: 'Sin datos de contacto públicos.', uamProfile: 'Ficha en la UAM', personalWeb: 'Web personal',
@@ -52,7 +52,7 @@ const S = {
   doors: { lineas: ['Research lines', n => `${n} lines, from individuals to landscapes and from local to global.`], equipo: ['Team', n => `${n} people arranged by what they study, each with a profile page.`], proyectos: ['Projects', n => `${n} ongoing projects: LIFE, national, international and knowledge transfer.`], mapa: ['Where we work', n => `Fieldwork and collaborations in ${n} countries on four continents.`], publicaciones: ['Publications', (n, y) => `${n} publications since ${y}: yearly trend, search and citations.`], tesis: ['PhD theses', (a, b) => `${a} completed and ${b} ongoing theses on a defence calendar.`] },
   featured: 'Featured project', allProj: 'All projects', seeProj: 'See the project',
   lines: 'research lines', inves: 'researchers', lineOf: (i, n) => `Line ${i} of ${n}`, who: 'Who', activeP: 'Ongoing projects', recentPubs: n => `Recent publications (${n} on this site)`, workIn: 'Work in', onMap: 'see on the map',
-  people: 'people', withOrcid: 'with ORCID linked', thInProg: 'ongoing theses', all: 'All', allM: 'All', person: n => n === 1 ? '1 person' : n + ' people', nobody: 'No one matches your search.', seeProfile: 'open profile',
+  people: 'people', withOrcid: 'with ORCID linked', thInProg: 'ongoing theses', allLines: 'All lines', tGroupC: y => `Expected defence in ${y}`, tGroupL: y => `Defended in ${y}`, tNoDate: 'Ongoing, no expected date', thN: n => `${n} ${n === 1 ? 'thesis' : 'theses'}`, noThesis: 'No theses match these filters.', all: 'All', allM: 'All', person: n => n === 1 ? '1 person' : n + ' people', nobody: 'No one matches your search.', seeProfile: 'open profile',
   axis1: 'axis 1', axis2: 'axis 2', former: 'Former members', formerTxt: 'People who have been part of the group.', formerTag: 'Former TEG-UAM member', member: 'TEG-UAM member',
   notFound: 'Person not found', backTeam: 'Back to the team', pubsWeb: 'publications on this site', projIP: 'projects as PI or participant', thDir: 'theses supervised',
   linesH: 'Research lines', pending: 'Not yet assigned', contact: 'Contact', email: 'Email', office: 'Office', phone: 'Phone', noContact: 'No public contact details.', uamProfile: 'UAM profile', personalWeb: 'Personal website',
@@ -69,7 +69,7 @@ const S = {
 }[EN ? 'en' : 'es'];
 Object.assign(S, EN ? {
   navRed: 'Network', navGal: 'Gallery', fullText: 'full text', abstract: 'Abstract', noAbstract: 'No abstract available.',
-  dataH: 'Data and code', dataTxt: d => `Datasets and software published by group members in open repositories (Zenodo, Dryad, GBIF, e-cienciaDatos…), found automatically through DataCite by their ORCID. Updated on ${d}.`, dataSw: 'Software', dataDs: 'Dataset', dataMine: n => `Data and code (${n})`,
+  dataH: 'Data and code', shownOf: (a, b) => `${a} of ${b}`, dataTxt: d => `Datasets and software published by group members in open repositories (Zenodo, Dryad, GBIF, e-cienciaDatos…), found automatically through DataCite by their ORCID. Updated on ${d}.`, dataSw: 'Software', dataDs: 'Dataset', dataMine: n => `Data and code (${n})`,
   citT: 'Citations according to OpenAlex', nCit: n => n === 1 ? '1 citation' : n + ' citations', sortNew: 'Newest first', sortCit: 'Most cited', sortL: 'Sort',
   impact: 'Impact', totCit: 'citations in total', hGroup: 'group h-index', citedPct: 'of publications cited', mostCited: 'Most cited',
   impNote: d => `Citations according to OpenAlex for the publications listed on this site (matched by DOI or title), updated on ${d}. The group h-index is the largest number h of publications with at least h citations each. Citation counts differ between databases (Web of Science, Scopus or Google Scholar give different figures).`,
@@ -84,7 +84,7 @@ Object.assign(S, EN ? {
   galEmpty: 'There are no photos in the gallery yet.', galEmptyTxt: 'Group members can add them by following the editing guide.', close: 'Close', prev: 'Previous', next: 'Next', photoBy: 'Photo'
 } : {
   navRed: 'Red', navGal: 'Galería', fullText: 'texto completo', abstract: 'Resumen', noAbstract: 'No hay resumen disponible.',
-  dataH: 'Datos y código', dataTxt: d => `Conjuntos de datos y programas publicados por miembros del grupo en repositorios abiertos (Zenodo, Dryad, GBIF, e-cienciaDatos…), localizados automáticamente en DataCite a partir de su ORCID. Actualizado el ${d}.`, dataSw: 'Software', dataDs: 'Datos', dataMine: n => `Datos y código (${n})`,
+  dataH: 'Datos y código', shownOf: (a, b) => `${a} de ${b}`, dataTxt: d => `Conjuntos de datos y programas publicados por miembros del grupo en repositorios abiertos (Zenodo, Dryad, GBIF, e-cienciaDatos…), localizados automáticamente en DataCite a partir de su ORCID. Actualizado el ${d}.`, dataSw: 'Software', dataDs: 'Datos', dataMine: n => `Datos y código (${n})`,
   citT: 'Citas según OpenAlex', nCit: n => n === 1 ? '1 cita' : n + ' citas', sortNew: 'Más recientes', sortCit: 'Más citadas', sortL: 'Ordenar',
   impact: 'Impacto', totCit: 'citas en total', hGroup: 'índice h del grupo', citedPct: 'de las publicaciones, citadas', mostCited: 'La más citada',
   impNote: d => `Citas según OpenAlex de las publicaciones recogidas en esta web (identificadas por DOI o por título), actualizadas el ${d}. El índice h del grupo es el mayor número h de publicaciones con al menos h citas cada una. Las cifras cambian según la base de datos (Web of Science, Scopus o Google Scholar dan valores distintos).`,
@@ -559,7 +559,8 @@ publicaciones() {
     $('#impact').innerHTML = `<div><b>${tot.toLocaleString(EN ? 'en' : 'es')}</b><span>${S.totCit}</span></div><div><b>${hIndex(withC.map(cites))}</b><span>${S.hGroup}</span></div><div><b>${Math.round(withC.filter(b => cites(b) > 0).length / withC.length * 100)} %</b><span>${S.citedPct}</span></div><div class="mc"><span class="mono mute">${S.mostCited} · ${S.nCit(cites(best))}</span><a href="${esc(pubHref(best))}">${esc(best.t)}</a><small>${esc((best.au || '').length > 70 ? best.au.slice(0, 68).replace(/[,;][^,;]*$/, '') + ' et al.' : best.au)} (${best.a}) · <em>${esc(best.r)}</em></small></div>`;
     $('#impnote').textContent = S.impNote(ciDate());
   } else $('#impsec')?.remove();
-  if ($('#datos')) { if (DA.length) { $('#datos').innerHTML = DA.map(dataHTML).join(''); $('#datosnote').textContent = S.dataTxt(fmtDate((W.DATOS_ABIERTOS || {}).fecha)); } else $('#datossec')?.remove(); }
+  if ($('#datos')) { if (DA.length) { let dn = 5; const dd = () => { $('#datos').innerHTML = DA.slice(0, dn).map(dataHTML).join(''); $('#dcount').textContent = S.shownOf(Math.min(dn, DA.length), DA.length); $('#dmore').style.display = DA.length > dn ? '' : 'none'; };
+    $('#datosnote').textContent = S.dataTxt(fmtDate((W.DATOS_ABIERTOS || {}).fecha)); $('#dmore').addEventListener('click', () => { dn += 5; dd(); }); dd(); } else $('#datossec')?.closest('section')?.remove(); }
   const years = [...new Set(B.map(b => b.a))].sort((a, b) => b - a);
   $('#by').innerHTML = `<option value="">${S.allY}</option>` + years.map(y => `<option>${y}</option>`).join('');
   let shown = 15;
@@ -589,11 +590,29 @@ tesis() {
   $('#tcal').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) showT(+d.dataset.i); });
   $('#tcal').addEventListener('pointerover', e => { const d = e.target.closest('.dot'); if (d) showT(+d.dataset.i); });
   $('#tnote').textContent = (by['?'] || []).length ? S.noDate(by['?'].length) : '';
-  let f = '';
+  // líneas de cada tesis: las de quienes la dirigen (por su firma o su nombre corto)
+  const COMUN = /^(garc[ií]a|g[oó]mez|gonz[aá]lez|p[eé]rez|mart[ií]n|santos|moreno|ruiz|s[aá]ez|l[oó]pez)$/i;
+  const dirige = (m, txt) => signs(m, txt) || (() => { const ap = nCorto(m).split(' ').pop(); return ap.length > 4 && !COMUN.test(ap) && norm(txt || '').includes(norm(ap)); })();
+  const linesOf = t => [...new Set(MALL.filter(m => dirige(m, t.dir)).flatMap(m => (m.lineas || '').split(/\s+/)).filter(Boolean))];
+  T.forEach(t => { t._l = linesOf(t); });
+  let f = '', fl = '';
   $('#tchips').innerHTML = [['', S.all], ['curso', S.progF], ['leida', S.readF], ['uam', S.uam], ['ext', S.otherU]].map(c => `<button class="chip" data-v="${c[0]}" aria-pressed="${c[0] === f}">${c[1]}</button>`).join('');
-  const draw = () => { const list = T.filter(t => !f || (f === 'uam' ? isUAM(t) : f === 'ext' ? !isUAM(t) : t.estado === f)).sort((a, b) => (tYear(b) || 0) - (tYear(a) || 0));
-    $('#tl').innerHTML = list.map(t => `<div><b>${esc(t.autor)}</b><span>${esc(t.t)}</span><span class="mono">${t.estado === 'leida' ? S.read : S.expected} ${esc(t.fecha || S.nd)} · ${esc(t.prog)} · ${S.dir}: ${esc(t.dir)}${t.url ? ` · <a href="${esc(t.url)}">${S.fullText} ↗</a>` : ''}</span></div>`).join(''); };
+  $('#tlines').innerHTML = [['', S.allLines]].concat(L.map(l => [l.id, tr(l, 'corto')])).map(c => `<button class="chip" data-l="${c[0]}" aria-pressed="${c[0] === fl}">${esc(c[1])}</button>`).join('');
+  const item = t => `<div><b>${esc(t.autor)}</b><span>${esc(t.t)}</span><span class="mono">${t.estado === 'leida' ? S.read : S.expected} ${esc(t.fecha || S.nd)} · ${esc(t.prog)} · ${S.dir}: ${esc(t.dir)}${t.url ? ` · <a href="${esc(t.url)}">${S.fullText} ↗</a>` : ''}</span></div>`;
+  const draw = () => {
+    const list = T.filter(t => (!f || (f === 'uam' ? isUAM(t) : f === 'ext' ? !isUAM(t) : t.estado === f)) && (!fl || t._l.includes(fl)));
+    // grupos: en curso por año previsto (primero), luego leídas por año, de la más reciente a la más antigua
+    const G = [];
+    const add = (k, tit, arr) => { if (arr.length) G.push({ k, tit, arr }); };
+    const cur = list.filter(t => t.estado === 'curso'), lei = list.filter(t => t.estado !== 'curso');
+    [...new Set(cur.map(tYear))].sort((a, b) => (a ?? 9999) - (b ?? 9999)).forEach(y => add('c' + y, y ? S.tGroupC(y) : S.tNoDate, cur.filter(t => tYear(t) === y)));
+    [...new Set(lei.map(tYear))].sort((a, b) => (b ?? 0) - (a ?? 0)).forEach(y => add('l' + y, y ? S.tGroupL(y) : S.tNoDate, lei.filter(t => tYear(t) === y)));
+    let nLeida = 0; // solo se abren los dos primeros grupos (o todos si un filtro deja pocas tesis)
+    $('#tl').innerHTML = G.length ? G.map(g => { const abierto = nLeida++ < 2 || ((f || fl) && list.length <= 12);
+      return `<details class="tgroup"${abierto ? ' open' : ''}><summary><span>${esc(g.tit)}</span><span class="mono mute">${S.thN(g.arr.length)}</span></summary><div class="tl">${g.arr.map(item).join('')}</div></details>`; }).join('') : `<p class="empty">${S.noThesis}</p>`;
+  };
   $('#tchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; f = b.dataset.v; $$('#tchips .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
+  $('#tlines').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; fl = b.dataset.l; $$('#tlines .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
   draw();
 },
 
