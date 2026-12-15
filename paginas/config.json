@@ -1,5 +1,5 @@
 {
- "sitio": "https://buteobea.github.io/teg-uam2/",
+ "sitio": "https://teguam.es/",
  "_sitio": "Dirección pública de la web, terminada en /. Cámbiala si la web pasa a un dominio propio (p. ej. https://teg.uam.es/).",
  "imagen_alt": {
   "es": "Espectrograma del canto de la alondra ricotí y logotipo del TEG-UAM",
@@ -13,8 +13,8 @@
   "@type": "ResearchOrganization",
   "name": "TEG-UAM · Grupo de Investigación de Ecología y Conservación de Ecosistemas Terrestres",
   "alternateName": "Terrestrial Ecology Group",
-  "url": "https://buteobea.github.io/teg-uam2/",
-  "logo": "https://buteobea.github.io/teg-uam2/img/logo.png",
+  "url": "https://teguam.es/",
+  "logo": "https://teguam.es/img/logo.png",
   "parentOrganization": {
    "@type": "CollegeOrUniversity",
    "name": "Universidad Autónoma de Madrid",

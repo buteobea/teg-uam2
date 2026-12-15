@@ -25,7 +25,7 @@ Esta guía es para cualquier miembro del grupo. No hace falta saber programar ni
 
 1. Crea una cuenta gratuita en [github.com](https://github.com/signup) (sirve el correo de la UAM).
 2. Pide a quien administra la web que te añada como colaborador/a del repositorio. Te llegará un correo de invitación: acéptalo.
-3. Guarda en favoritos el archivo de datos: **https://github.com/buteobea/teg-uam2/blob/main/datos.js**
+3. Guarda en favoritos el archivo de datos: **https://github.com/teg-uam/teg-uam/blob/main/datos.js**
 
 ## 2. Cómo se edita, paso a paso
 
@@ -147,7 +147,7 @@ Normalmente **no hace falta**: se añaden solas cada dos semanas. Úsalo para li
 
 **Lo más fácil: el formulario.** No hace falta tocar `datos.js`.
 
-1. En el repositorio, abre la pestaña **Issues → New issue → «📢 Nueva oferta»** (o entra directamente en [este enlace](https://github.com/buteobea/teg-uam2/issues/new?template=oferta.yml); también está en la web, al final de «Ofertas abiertas»).
+1. En el repositorio, abre la pestaña **Issues → New issue → «📢 Nueva oferta»** (o entra directamente en [este enlace](https://github.com/teg-uam/teg-uam/issues/new?template=oferta.yml); también está en la web, al final de «Ofertas abiertas»).
 2. Rellena los campos: tipo, título, descripción, una o dos líneas de investigación, quién dirige, correo, fecha límite (AAAA-MM-DD), inicio, duración, si es remunerada y un enlace a la convocatoria. Los campos en inglés son opcionales.
 3. Pulsa **Submit new issue**. En un par de minutos la oferta aparece en la web (Contacto → Ofertas abiertas, aviso en la portada y en la ficha de quien la dirige) y GitHub te deja un comentario confirmándolo. Si falta algo o la fecha está mal escrita, el comentario te dice qué corregir.
 

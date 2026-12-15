@@ -101,7 +101,7 @@ Object.assign(S, EN ? {
 /* ---------- ofertas ---------- */
 const hoy = new Date().toISOString().slice(0, 10);
 const OV = (W.OFERTAS || []).filter(o => !o.plazo || o.plazo >= hoy);
-const REPO = CFG.repo || 'buteobea/teg-uam2';
+const REPO = CFG.repo || 'teg-uam/teg-uam';
 const fdate = d => { const x = new Date(d + 'T12:00'); return isNaN(x) ? d : x.toLocaleDateString(EN ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'short', year: 'numeric' }); };
 const TIPO_EN = { 'TFG': 'BSc thesis', 'TFM': 'MSc thesis', 'Tesis doctoral': 'PhD', 'Prácticas externas': 'Internship', 'Erasmus+ / estancia': 'Erasmus+ / visit', 'Contrato': 'Contract', 'Otro': 'Other' };
 const otipo = o => EN ? (TIPO_EN[o.tipo] || o.tipo) : o.tipo;

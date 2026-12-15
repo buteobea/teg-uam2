@@ -3,7 +3,7 @@
    Uso: node herramientas/sitemap.mjs [https://dirección-de-la-web/]  */
 import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = (process.argv[2] || process.env.SITE || 'https://buteobea.github.io/teg-uam2/').replace(/\/?$/, '/');
+const SITE = (process.argv[2] || process.env.SITE || 'https://teguam.es/').replace(/\/?$/, '/');
 const c = { window: {} }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(RAIZ, 'datos.js'), 'utf8'), c); const W = c.window;
 const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);

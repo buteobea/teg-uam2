@@ -10,7 +10,7 @@
    goatcounter: código de la cuenta de GoatCounter (p. ej. "teg-uam") para las estadísticas de visitas.
    estadisticas_publicas: true si el panel de GoatCounter es público (se enlaza desde el pie).
    repo: repositorio de GitHub de la web (usuario/nombre); cámbialo si se traslada a otra cuenta u organización. */
-window.CONFIG = { goatcounter: "", estadisticas_publicas: false, repo: "buteobea/teg-uam2" };
+window.CONFIG = { goatcounter: "", estadisticas_publicas: false, repo: "teg-uam/teg-uam" };
 
 /* LÍNEAS: id corto (se usa en miembros, proyectos y lugares).
    img: foto opcional de alta calidad (si está vacía se dibuja una lámina).

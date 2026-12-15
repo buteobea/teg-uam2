@@ -61,7 +61,7 @@ export async function pedir(url, { json = false, intentos = 3, cabeceras = {} } 
   for (let i = 0; i < intentos; i++) {
     try {
       const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 30000);
-      const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'TEG-UAM web (+https://github.com/buteobea/teg-uam2)', ...cabeceras } });
+      const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'TEG-UAM web (+https://github.com/teg-uam/teg-uam)', ...cabeceras } });
       clearTimeout(t);
       if (r.status === 404) return null;
       if (!r.ok) { const e = new Error(`${r.status} ${url.replace(/api_key=[^&]+/, 'api_key=***')}`); if (esCuota(r.status, url)) { e.cuota = true; throw e; } throw e; }
