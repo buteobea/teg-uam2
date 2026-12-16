@@ -7,7 +7,7 @@
      · resumen (abstract), que la web muestra al pulsar «Resumen»;
      · cuartil de la revista según SCImago (SJR) en el año de publicación,
        solo si en datos.js no se ha puesto ya a mano. Los cuartiles salen de
-       herramientas/sjr-cuartiles.json (todas las revistas, desde 2017): SCImago
+       herramientas/sjr-cuartiles.json (todas las revistas, desde 1999): SCImago
        no deja descargar desde los servidores de GitHub, así que esa tabla se
        añade a mano una vez al año con herramientas/actualizar-sjr.mjs.
    Escribe datos-extra.js (acceso abierto y cuartil) y resumenes.json
@@ -37,12 +37,13 @@ export function tablaSJR() {
   try { const t = JSON.parse(fs.readFileSync(ruta('herramientas/sjr-cuartiles.json'), 'utf8')); t.n = Object.values(t.issn)[0]?.length || 0; return t; }
   catch (e) { return { desde: 2017, n: 0, issn: {} }; }
 }
-/** Mejor cuartil de la revista en el año de publicación (o el año más cercano con dato, si la revista no estaba ese año). */
+/** Mejor cuartil de la revista en el año de publicación. Si ese año no consta, vale el más cercano hasta 2 años de distancia:
+    más lejos no se pone, porque la revista no estaba en SCImago cuando salió el artículo. */
 export function cuartil(T, issns, anio) {
   if (!T.n) return null; const ult = T.desde + T.n - 1;
   const y = Math.min(Math.max(+anio || ult, T.desde), ult);
   for (const issn of issns) { const s = T.issn[issn]; if (!s) continue;
-    for (let k = 0; k < T.n; k++) for (const yy of [y - k, y + k]) { if (yy < T.desde || yy > ult) continue; const c = s[yy - T.desde]; if (/[1-4]/.test(c)) return { q: 'Q' + c, anio: yy }; } }
+    for (let k = 0; k <= 2; k++) for (const yy of [y - k, y + k]) { if (yy < T.desde || yy > ult) continue; const c = s[yy - T.desde]; if (/[1-4]/.test(c)) return { q: 'Q' + c, anio: yy }; } }
   return null;
 }
 
