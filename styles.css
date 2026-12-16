@@ -192,6 +192,7 @@ p{margin:0 0 1em;max-width:68ch}
 .g-row.open .g-more{display:block}
 .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--mute)}
 .legend i{display:inline-block;width:22px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.pfin{margin-top:22px}.pfin .gantt{margin-top:18px}.pfin[hidden],.pfin .gantt[hidden],.pfin .btn[hidden]{display:none}
 @media(max-width:700px){.g-axis,.g-row>button{grid-template-columns:1fr;gap:6px}.g-axis .lab{display:none}}
 
 /* ---------- mapa ---------- */

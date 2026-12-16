@@ -14,7 +14,7 @@ Los **textos fijos** de cada página (títulos, párrafos de la portada, contact
 | `lineas.html` | Las cinco líneas, con su equipo, proyectos en curso y publicaciones recientes |
 | `equipo.html` | Diagrama de ordenación del equipo y listado con buscador |
 | `miembro.html?id=…` | Ficha individual (se genera sola: publicaciones, proyectos y tesis de cada persona) |
-| `proyectos.html` | Diagrama de Gantt de proyectos con filtros |
+| `proyectos.html` | Diagrama de Gantt de proyectos con filtros; los finalizados quedan plegados tras un botón |
 | `proyecto.html?id=…` | Ficha de cada proyecto: resumen, financiación, IP, equipo y enlace a la web oficial |
 | `mapa.html` | Mapa mundial y de España con las zonas de trabajo y colaboraciones |
 | `publicaciones.html` | Evolución anual, impacto (citas e índice h), buscador y botón «Copiar cita» |

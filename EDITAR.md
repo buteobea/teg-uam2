@@ -108,6 +108,7 @@ Busca tu nombre con Ctrl + F y cambia el campo. Para añadir un campo que no tie
 - **Obligatorios:** `t`, `ini`, `fin`, `tipo`.
 - `tipo`: `life`, `nacional`, `internacional` o `contrato` (decide el color en el diagrama).
 - `fin_`: el financiador. `ini`/`fin`: años de inicio y fin (sin comillas).
+- Cuando pasa el año de `fin`, el proyecto se pliega solo en «Ver los proyectos finalizados».
 - Cada proyecto tiene su propia página, que se crea sola. `resumen` y `web` aparecen en ella.
 
 ### Añadir una publicación a mano → `PUBLICACIONES`

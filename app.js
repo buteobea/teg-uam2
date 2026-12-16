@@ -37,12 +37,12 @@ const S = {
   ownTh: 'Su tesis doctoral', projects: 'Proyectos', dirTh: n => `Tesis dirigidas o tutorizadas (${n})`, pubs: n => `Publicaciones (${n})`, noPubs: 'Aún no hay publicaciones suyas en la web.', seeAll: n => `Ver las ${n}`, autoLink: 'Se enlazan automáticamente buscando su firma en las autorías de las publicaciones recogidas en la web.',
   read: 'Leída', inProg: 'En curso', expected: 'prevista', dir: 'Dir.', nd: 's. f.', ongoing: 'en curso',
   types: { life: 'LIFE', nacional: 'Nacionales', internacional: 'Internacionales', contrato: 'Contratos' }, type1: { life: 'Proyecto LIFE', nacional: 'Proyecto nacional', internacional: 'Proyecto internacional', contrato: 'Contrato de transferencia' },
-  inCourse: 'en curso', lifeP: 'proyectos LIFE', intlA: 'internacionales en curso', contrA: 'contratos en curso', onGoing: 'En curso', nProj: n => `${n} proyectos`, noProj: 'Ningún proyecto coincide.',
+  inCourse: 'en curso', lifeP: 'proyectos LIFE', intlA: 'internacionales en curso', contrA: 'contratos en curso', onGoing: 'En curso', nProj: n => `${n} proyectos`, noProj: 'Ningún proyecto en curso coincide.', showFin: n => n === 1 ? 'Ver 1 proyecto finalizado' : `Ver los ${n} proyectos finalizados`, hideFin: () => 'Ocultar los proyectos finalizados',
   ref: 'Referencia', ip: 'IP', budget: 'Presupuesto', line: 'Línea', funder: 'Financiación', period: 'Vigencia', kind: 'Tipo', fullCard: 'Ficha completa del proyecto →', officialWeb: 'Web oficial del proyecto', teamP: 'Personas del grupo', otherLine: 'Otros proyectos de la línea', places: 'Dónde se trabaja en esta línea', autoSummary: p => `Proyecto ${p.fin >= NOWY ? 'en curso' : 'finalizado'} (${p.ini}–${p.fin}) financiado por ${p.fin_}.`, projNF: 'Proyecto no encontrado', backProj: 'Volver a los proyectos', status: ['En curso', 'Finalizado'],
   countriesK: 'países', placesES: 'lugares en España', placesOut: 'lugares fuera de España', fieldK: 'zonas de trabajo de campo', everything: 'Todo', field: 'Trabajo de campo', collab: 'Colaboraciones', canarias: 'Canarias', mapFail: 'No se pudo cargar la base cartográfica. Los lugares aparecen en la lista inferior.',
-  pubNote: (y, miss) => `Artículos en revistas científicas recogidos en las memorias anuales del grupo; en oscuro, los publicados en revistas Q1 (cuando consta el cuartil). ${y} es el año en curso.${miss.length ? ' Años sin datos: ' + miss.join(', ') + '.' : ''}`, noData: 'sin datos', inQ1: 'en revistas Q1', inOA: 'en acceso abierto', press: 'tribunas y artículos de prensa', allY: 'Todos los años', nPubs: n => n === 1 ? '1 publicación' : n + ' publicaciones', noPub: 'Ninguna publicación coincide con la búsqueda.', autoAdded: 'añadida automáticamente',
+  pubNote: (y, miss) => `Artículos en revistas científicas recogidos en las memorias anuales del grupo y, hasta 2020, en su web anterior; en oscuro, los publicados en revistas Q1 (cuando consta el cuartil). ${y} es el año en curso.${miss.length ? ' Años sin datos: ' + miss.join(', ') + '.' : ''}`, noData: 'sin datos', inQ1: 'en revistas Q1', inOA: 'en acceso abierto', press: 'tribunas y artículos de prensa', allY: 'Todos los años', nPubs: n => n === 1 ? '1 publicación' : n + ' publicaciones', noPub: 'Ninguna publicación coincide con la búsqueda.', autoAdded: 'añadida automáticamente',
   tipoPub: { art: 'Artículo', cap: 'Libro/capítulo', div: 'Divulgación', nota: 'Editorial/carta/nota', prensa: 'Prensa' },
-  thReadK: 'tesis leídas recogidas', otherUni: 'en otras universidades', noDate: n => `${n} tesis en curso no tienen fecha prevista y no aparecen en el calendario.`, uam: 'UAM', otherU: 'Otras universidades', readF: 'Leídas', progF: 'En curso',
+  thReadK: 'tesis leídas recogidas', thOld: (n, y) => `${n} tesis leídas antes de ${y} aparecen solo en el listado.`, otherUni: 'en otras universidades', noDate: n => `${n} tesis en curso no tienen fecha prevista y no aparecen en el calendario.`, uam: 'UAM', otherU: 'Otras universidades', readF: 'Leídas', progF: 'En curso',
   noNews: 'Todavía no hay novedades.', offer: '¿Quieres hacer tu TFG, TFM o tesis con nosotros?', offerTxt: 'Ahora mismo no hay ofertas publicadas. Escribe a la coordinación o a quien trabaje en la línea que te interese: consulta el <a href="equipo.html">equipo</a> y las <a href="lineas.html">líneas</a>.' },
  en: { nav: ['Research', 'Team', 'Projects', 'Where we work', 'Publications', 'Theses', 'News', 'Contact'], menu: 'Menu', other: 'ES', otherT: 'Versión en español',
   brandSub: 'Terrestrial Ecosystem Ecology and Conservation', explore: 'Explore', where: 'Where we are', staticSite: 'Static website, no cookies', stats: 'Visitor statistics',
@@ -59,12 +59,12 @@ const S = {
   ownTh: 'PhD thesis', projects: 'Projects', dirTh: n => `Theses supervised (${n})`, pubs: n => `Publications (${n})`, noPubs: 'No publications on this site yet.', seeAll: n => `Show all ${n}`, autoLink: 'Linked automatically by matching their name in the author lists of the publications on this site.',
   read: 'Completed', inProg: 'Ongoing', expected: 'expected', dir: 'Supervisors', nd: 'n.d.', ongoing: 'ongoing',
   types: { life: 'LIFE', nacional: 'National', internacional: 'International', contrato: 'Contracts' }, type1: { life: 'LIFE project', nacional: 'National project', internacional: 'International project', contrato: 'Knowledge-transfer contract' },
-  inCourse: 'ongoing', lifeP: 'LIFE projects', intlA: 'ongoing international', contrA: 'ongoing contracts', onGoing: 'Ongoing', nProj: n => `${n} projects`, noProj: 'No project matches.',
+  inCourse: 'ongoing', lifeP: 'LIFE projects', intlA: 'ongoing international', contrA: 'ongoing contracts', onGoing: 'Ongoing', nProj: n => `${n} projects`, noProj: 'No ongoing projects match.', showFin: n => n === 1 ? 'Show 1 completed project' : `Show the ${n} completed projects`, hideFin: () => 'Hide completed projects',
   ref: 'Reference', ip: 'PI', budget: 'Budget', line: 'Research line', funder: 'Funding', period: 'Period', kind: 'Type', fullCard: 'Project page →', officialWeb: 'Official project website', teamP: 'Group members involved', otherLine: 'Other projects in this line', places: 'Where this line works', autoSummary: p => `${p.fin >= NOWY ? 'Ongoing' : 'Completed'} project (${p.ini}–${p.fin}) funded by ${p.fin_}.`, projNF: 'Project not found', backProj: 'Back to projects', status: ['Ongoing', 'Completed'],
   countriesK: 'countries', placesES: 'sites in Spain', placesOut: 'sites outside Spain', fieldK: 'fieldwork areas', everything: 'All', field: 'Fieldwork', collab: 'Collaborations', canarias: 'Canary Islands', mapFail: 'The base map could not be loaded. The sites are listed below.',
-  pubNote: (y, miss) => `Journal papers listed in the group's annual reports; darker bars show papers in Q1 journals (where the quartile is known). ${y} is the current year.${miss.length ? ' Years without data: ' + miss.join(', ') + '.' : ''}`, noData: 'no data', inQ1: 'in Q1 journals', inOA: 'open access', press: 'opinion and press articles', allY: 'All years', nPubs: n => n === 1 ? '1 publication' : n + ' publications', noPub: 'No publication matches your search.', autoAdded: 'added automatically',
+  pubNote: (y, miss) => `Journal papers listed in the group's annual reports and, up to 2020, on its previous website; darker bars show papers in Q1 journals (where the quartile is known). ${y} is the current year.${miss.length ? ' Years without data: ' + miss.join(', ') + '.' : ''}`, noData: 'no data', inQ1: 'in Q1 journals', inOA: 'open access', press: 'opinion and press articles', allY: 'All years', nPubs: n => n === 1 ? '1 publication' : n + ' publications', noPub: 'No publication matches your search.', autoAdded: 'added automatically',
   tipoPub: { art: 'Paper', cap: 'Book/chapter', div: 'Outreach', nota: 'Editorial/letter/note', prensa: 'Press' },
-  thReadK: 'completed theses listed', otherUni: 'at other universities', noDate: n => `${n} ongoing theses have no expected date and are not shown on the calendar.`, uam: 'UAM', otherU: 'Other universities', readF: 'Completed', progF: 'Ongoing',
+  thReadK: 'completed theses listed', thOld: (n, y) => `${n} theses defended before ${y} appear only in the list.`, otherUni: 'at other universities', noDate: n => `${n} ongoing theses have no expected date and are not shown on the calendar.`, uam: 'UAM', otherU: 'Other universities', readF: 'Completed', progF: 'Ongoing',
   noNews: 'No news yet.', offer: 'Would you like to do your BSc, MSc or PhD with us?', offerTxt: 'There are no open calls right now. Write to the coordinators or to whoever works in the line you are interested in: see the <a href="equipo.html">team</a> and the <a href="lineas.html">research lines</a>.' }
 }[EN ? 'en' : 'es'];
 Object.assign(S, EN ? {
@@ -242,10 +242,10 @@ const yearSeries = () => {
 };
 
 /* ---------- Gantt ---------- */
-function gantt(el, list) {
-  const Y0 = 2013, Y1 = 2032, pct = y => (y - Y0) / (Y1 - Y0) * 100;
-  const yrs = [2014, 2017, 2020, 2023, 2026, 2029, 2032].map(y => `<span style="left:${pct(y)}%">${y}</span>`).join('');
-  el.innerHTML = `<div class="g-axis mono"><span class="lab">${S.nProj(list.length)}</span><div class="g-years">${yrs}</div></div>` + (list.length ? list.map((p, i) => `<div class="g-row"><button aria-expanded="false"><span class="g-t">${esc(tr(p, 't'))}<small>${p.ini === p.fin ? p.ini : p.ini + '–' + p.fin} · ${esc(p.fin_)}</small></span><span class="track"><i class="bar ${esc(p.tipo)}" style="left:${pct(p.ini)}%;width:${Math.max(1.2, pct(p.fin + 1) - pct(p.ini))}%;transition-delay:${Math.min(i, 20) * 40}ms"></i><i class="today" style="left:${pct(NOW)}%"></i></span></button><div class="g-more">${p.ref ? `<b>${S.ref}:</b> ${esc(p.ref)} · ` : ''}${p.ip ? `<b>${S.ip}:</b> ${esc(p.ip)} · ` : ''}${p.eur ? `<b>${S.budget}:</b> ${esc(p.eur)} · ` : ''}<b>${S.line}:</b> ${esc(lName(p.linea))}<br><a href="proyecto.html?id=${pid(p)}">${S.fullCard}</a></div></div>`).join('') : `<p class="empty">${S.noProj}</p>`);
+function gantt(el, list, Y0 = 2013, Y1 = 2032, paso = 3) {
+  const pct = y => (y - Y0) / (Y1 - Y0) * 100;
+  const yrs = Array.from({ length: Math.floor((Y1 - Y0 - 1) / paso) + 1 }, (_, i) => Y0 + 1 + i * paso).map(y => `<span style="left:${pct(y)}%">${y}</span>`).join('');
+  el.innerHTML = `<div class="g-axis mono"><span class="lab">${S.nProj(list.length)}</span><div class="g-years">${yrs}</div></div>` + (list.length ? list.map((p, i) => `<div class="g-row"><button aria-expanded="false"><span class="g-t">${esc(tr(p, 't'))}<small>${p.ini === p.fin ? p.ini : p.ini + '–' + p.fin} · ${esc(p.fin_)}</small></span><span class="track"><i class="bar ${esc(p.tipo)}" style="left:${pct(p.ini)}%;width:${Math.max(1.2, pct(p.fin + 1) - pct(p.ini))}%;transition-delay:${Math.min(i, 20) * 40}ms"></i>${NOW <= Y1 ? `<i class="today" style="left:${pct(NOW)}%"></i>` : ''}</span></button><div class="g-more">${p.ref ? `<b>${S.ref}:</b> ${esc(p.ref)} · ` : ''}${p.ip ? `<b>${S.ip}:</b> ${esc(p.ip)} · ` : ''}${p.eur ? `<b>${S.budget}:</b> ${esc(p.eur)} · ` : ''}<b>${S.line}:</b> ${esc(lName(p.linea))}<br><a href="proyecto.html?id=${pid(p)}">${S.fullCard}</a></div></div>`).join('') : `<p class="empty">${S.noProj}</p>`);
   el.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
 }
 document.addEventListener('click', e => { const b = e.target.closest('.g-row>button'); if (!b) return; const r = b.parentElement; r.classList.toggle('open'); b.setAttribute('aria-expanded', r.classList.contains('open')); });
@@ -311,8 +311,8 @@ inicio() {
   let grat = ''; for (let la = -60; la <= 60; la += 30) grat += `<line x1="10" x2="390" y1="${ey(la)}" y2="${ey(la)}" stroke="var(--rule)"/>`; for (let lo = -150; lo <= 150; lo += 30) grat += `<line y1="5" y2="185" x1="${ex(lo)}" x2="${ex(lo)}" stroke="var(--rule)"/>`;
   const vMap = `<svg ${vb}>${grat}${G.map(g => `<circle cx="${ex(g.lon)}" cy="${ey(g.lat)}" r="${g.tipo === 'sede' ? 5 : 3.5}" fill="${g.tipo === 'sede' ? 'var(--red)' : g.tipo === 'colab' ? 'var(--card)' : 'var(--olive)'}" stroke="var(--olive)" stroke-width="1.2"/>`).join('')}</svg>`;
   const ser = yearSeries(), mx = Math.max(1, ...ser.map(s => s.n || 0)), bw = 360 / ser.length;
-  const vPub = `<svg ${vb}>${ser.map((s, i) => s.n == null ? `<rect x="${20 + i * bw + 3}" y="120" width="${bw - 6}" height="50" fill="none" stroke="var(--mute)" stroke-dasharray="3 3"/>` : `<rect x="${20 + i * bw + 3}" y="${170 - s.n / mx * 150}" width="${bw - 6}" height="${s.n / mx * 150}" fill="var(--leaf)"/><text x="${20 + i * bw + bw / 2}" y="185" text-anchor="middle" font-size="10" fill="var(--mute)">${String(s.y).slice(2)}</text>`).join('')}</svg>`;
-  const tcount = {}, ty = T.map(t => +(String(t.fecha).match(/20\d\d/) || [0])[0]).filter(Boolean);
+  const vPub = `<svg ${vb}>${ser.map((s, i) => s.n == null ? `<rect x="${20 + i * bw + bw * .12}" y="120" width="${bw * .76}" height="50" fill="none" stroke="var(--mute)" stroke-dasharray="3 3"/>` : `<rect x="${20 + i * bw + bw * .12}" y="${170 - s.n / mx * 150}" width="${bw * .76}" height="${s.n / mx * 150}" fill="var(--leaf)"/>${(ser.length - 1 - i) % Math.ceil(18 / bw) ? '' : `<text x="${20 + i * bw + bw / 2}" y="185" text-anchor="middle" font-size="10" fill="var(--mute)">${String(s.y).slice(2)}</text>`}`).join('')}</svg>`;
+  const tcount = {}, ty = T.map(t => +(String(t.fecha).match(/20\d\d/) || [0])[0]).filter(y => y >= 2018);
   const vTes = `<svg ${vb}><line x1="20" x2="380" y1="160" y2="160" stroke="var(--mute)"/>${ty.map(y => { tcount[y] = (tcount[y] || 0) + 1; return `<circle cx="${30 + (y - 2018) / 12 * 340 + (tcount[y] % 2 ? -5 : 5)}" cy="${150 - Math.floor((tcount[y] - 1) / 2) * 12}" r="4.5" fill="var(--leaf)"/>`; }).join('')}</svg>`;
   const D = S.doors, minY = Math.min(...B.map(b => b.a));
   const doors = [['lineas', D.lineas[0], D.lineas[1](L.length), vLines], ['equipo', D.equipo[0], D.equipo[1](M.length), vTeam], ['proyectos', D.proyectos[0], D.proyectos[1](P.filter(active).length), vProj], ['mapa', D.mapa[0], D.mapa[1](nC), vMap], ['publicaciones', D.publicaciones[0], D.publicaciones[1](B.length, minY), vPub], ['tesis', D.tesis[0], D.tesis[1](T.filter(t => t.estado === 'leida').length, T.filter(t => t.estado === 'curso').length), vTes]];
@@ -455,9 +455,19 @@ proyectos() {
   pageArt('evaluacion', 8);
   funders();
   kpis('#kp', [[P.filter(active).length, S.inCourse], [P.filter(p => p.tipo === 'life').length, S.lifeP], [P.filter(p => p.tipo === 'internacional' && active(p)).length, S.intlA], [P.filter(p => p.tipo === 'contrato' && active(p)).length, S.contrA]]);
-  let pF = 'act', q = '';
-  $('#pchips').innerHTML = [['act', S.onGoing], ['all', S.allM]].concat(Object.entries(S.types)).concat(L.map(l => ['l:' + l.id, tr(l, 'corto')])).map(c => `<button class="chip" data-v="${c[0]}" aria-pressed="${c[0] === pF}">${esc(c[1])}</button>`).join('');
-  const draw = () => gantt($('#gantt'), P.filter(p => (pF === 'all' || (pF === 'act' ? active(p) : pF.startsWith('l:') ? p.linea === pF.slice(2) : p.tipo === pF)) && (!q || norm([p.t, p.t_en, p.ref, p.ip, p.fin_].join(' ')).includes(q))).sort((a, b) => (active(b) - active(a)) || b.ini - a.ini || b.fin - a.fin));
+  // los proyectos en curso se ven siempre; los finalizados quedan plegados (se abren con el botón o al buscar)
+  let pF = 'all', q = '', verFin = false;
+  $('#pchips').innerHTML = [['all', S.allM]].concat(Object.entries(S.types)).concat(L.map(l => ['l:' + l.id, tr(l, 'corto')])).map(c => `<button class="chip" data-v="${c[0]}" aria-pressed="${c[0] === pF}">${esc(c[1])}</button>`).join('');
+  $('#gantt').insertAdjacentHTML('afterend', '<div class="pfin"><button class="btn ghost" id="pfinbtn" aria-controls="ganttfin"></button><div class="gantt" id="ganttfin" hidden></div></div>');
+  const draw = () => {
+    const list = P.filter(p => (pF === 'all' || (pF.startsWith('l:') ? p.linea === pF.slice(2) : p.tipo === pF)) && (!q || norm([p.t, p.t_en, p.ref, p.ip, p.fin_].join(' ')).includes(q))).sort((a, b) => b.ini - a.ini || b.fin - a.fin);
+    const cur = list.filter(active), old = list.filter(p => !active(p)), abierto = old.length > 0 && (verFin || !!q);
+    gantt($('#gantt'), cur);
+    const b = $('#pfinbtn'), g = $('#ganttfin');
+    b.parentElement.hidden = !old.length; b.hidden = !!q; b.textContent = (abierto ? S.hideFin : S.showFin)(old.length); b.setAttribute('aria-expanded', abierto); g.hidden = !abierto;
+    if (abierto) gantt(g, old.sort((x, y) => y.fin - x.fin || y.ini - x.ini), Math.min(...P.map(p => p.ini)) - 1, NOWY + 1, 5); else g.innerHTML = '';
+  };
+  $('#pfinbtn').addEventListener('click', () => { verFin = !verFin; draw(); });
   $('#pchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; pF = b.dataset.v; $$('#pchips .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); draw(); });
   $('#pq').addEventListener('input', e => { q = norm(e.target.value); draw(); });
   draw();
@@ -545,8 +555,8 @@ publicaciones() {
     ser.forEach((d, i) => { const x = pad.l + i * bw + bw * .18, w = bw * .64;
       if (d.n == null) s += `<rect x="${x}" y="${y(mx * .35)}" width="${w}" height="${y(0) - y(mx * .35)}" fill="none" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${x + w / 2}" y="${y(mx * .35) - 8}" text-anchor="middle" font-size="11" fill="var(--mute)">${S.noData}</text>`;
       else { const h = y(0) - y(d.n), hq = y(0) - y(d.q1), trn = anim ? `style="transform-origin:${x}px ${y(0)}px;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.7,.2,1) ${i * 90}ms"` : '';
-        s += `<g class="gb" ${trn}><rect x="${x}" y="${y(d.n)}" width="${w}" height="${h}" fill="var(--leaf)" rx="2"/>${d.qk ? `<rect x="${x}" y="${y(d.q1)}" width="${w}" height="${hq}" fill="var(--olive)" rx="2"/>` : ''}</g><text x="${x + w / 2}" y="${y(d.n) - 8}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">${d.n}</text>`; }
-      s += `<text x="${x + w / 2}" y="${H - 12}" text-anchor="middle" font-size="12" fill="var(--mute)" class="mono">${d.y}${d.y === NOWY ? '*' : ''}</text>`; });
+        s += `<g class="gb" ${trn}><rect x="${x}" y="${y(d.n)}" width="${w}" height="${h}" fill="var(--leaf)" rx="2"/>${d.qk ? `<rect x="${x}" y="${y(d.q1)}" width="${w}" height="${hq}" fill="var(--olive)" rx="2"/>` : ''}</g><text x="${x + w / 2}" y="${y(d.n) - 8}" text-anchor="middle" font-size="${bw < 24 ? 9 : 13}" font-weight="700" fill="var(--text)">${bw < 14 ? '' : d.n}</text>`; }
+      if ((ser.length - 1 - i) % Math.ceil(42 / bw) === 0) s += `<text x="${x + w / 2}" y="${H - 12}" text-anchor="middle" font-size="12" fill="var(--mute)" class="mono">${d.y}${d.y === NOWY ? '*' : ''}</text>`; });
     svg.innerHTML = s;
     if (anim) requestAnimationFrame(() => requestAnimationFrame(() => svg.querySelectorAll('.gb').forEach(g => g.style.transform = 'scaleY(1)')));
   }
@@ -579,17 +589,17 @@ tesis() {
   const isUAM = t => /UAM|Autónoma de Madrid|^Ecolog[ií]a\.?$/i.test(t.prog);
   const lei = T.filter(t => t.estado === 'leida'), curT = T.filter(t => t.estado === 'curso');
   kpis('#kp', [[curT.length, S.thInProg], [lei.length, S.thReadK], [T.filter(t => !isUAM(t)).length, S.otherUni]]);
-  const tYear = t => { const m = String(t.fecha).match(/20\d\d/); return m ? +m[0] : null; };
+  const tYear = t => { const m = String(t.fecha).match(/(19|20)\d\d/); return m ? +m[0] : null; };
   const by = {}; T.forEach((t, i) => { const y = tYear(t) ?? '?'; (by[y] = by[y] || []).push(i); });
-  // el eje va del primer al último año con tesis (se amplía solo si se añade una prevista para más adelante)
-  const ys = Object.keys(by).filter(y => y !== '?').map(Number), Y0 = Math.min(2018, ...ys), Y1 = Math.max(NOWY + 2, ...ys);
+  // el calendario empieza en 2018 (las anteriores están en el listado, por décadas) y se amplía solo si se añade una prevista para más adelante
+  const Y0 = 2018, ys = Object.keys(by).filter(y => y !== '?' && +y >= Y0).map(Number), Y1 = Math.max(NOWY + 2, ...ys);
   const TY0 = Y0 - .5, TY1 = Y1 + .5, tp = y => (y - TY0) / (TY1 - TY0) * 100;
   const maxN = Math.max(...ys.map(y => by[y].length));
   // en pantallas estrechas: una columna de puntos por año y etiquetas de años cada 2 o 3
   const drawCal = () => {
     const colW = ($('#tcal').clientWidth || 1000) / (Y1 - Y0 + 1), dos = colW >= 44, paso = colW >= 40 ? 1 : colW >= 22 ? 2 : 3, sz = colW < 22 ? 10 : 16, st = sz + 4;
     let h = '<div class="base"></div>'; for (let y = Y0; y <= Y1; y++) if ((y - Y0) % paso === 0) h += `<span class="yr mono" style="left:${tp(y)}%">${y}</span>`;
-    Object.entries(by).forEach(([y, ids]) => { if (y === '?') return; ids.forEach((i, k) => h += `<button class="dot ${T[i].estado}" data-i="${i}" style="width:${sz}px;height:${sz}px;left:calc(${tp(+y)}% ${dos ? ((k % 2) ? '+ 11px' : '- 11px') : '+ 0px'});bottom:${40 + Math.floor(dos ? k / 2 : k) * st}px;transition-delay:${(+y - Y0) * 80 + k * 40}ms" aria-label="${esc(T[i].autor)}"></button>`); });
+    Object.entries(by).forEach(([y, ids]) => { if (y === '?' || +y < Y0) return; ids.forEach((i, k) => h += `<button class="dot ${T[i].estado}" data-i="${i}" style="width:${sz}px;height:${sz}px;left:calc(${tp(+y)}% ${dos ? ((k % 2) ? '+ 11px' : '- 11px') : '+ 0px'});bottom:${40 + Math.floor(dos ? k / 2 : k) * st}px;transition-delay:${(+y - Y0) * 80 + k * 40}ms" aria-label="${esc(T[i].autor)}"></button>`); });
     $('#tcal').innerHTML = h; $('#tcal').style.height = (40 + Math.ceil(dos ? maxN / 2 : maxN) * st + 20) + 'px';
   };
   drawCal(); let anchoCal = $('#tcal').clientWidth;
@@ -598,7 +608,8 @@ tesis() {
   const showT = i => { const t = T[i]; $$('#tcal .dot').forEach(d => d.classList.toggle('on', +d.dataset.i === i)); $('#tinfo').innerHTML = `<b style="color:#fff">${esc(t.autor)}</b> · ${esc(t.t)}<br><span class="mono" style="color:#AEB6A2">${t.estado === 'leida' ? S.read : S.expected} ${esc(t.fecha)} · ${S.dir}: ${esc(t.dir)} · ${esc(t.prog)}${t.url ? ` · <a href="${esc(t.url)}" style="color:#E4D58C">${S.fullText} ↗</a>` : ''}</span>`; };
   $('#tcal').addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) showT(+d.dataset.i); });
   $('#tcal').addEventListener('pointerover', e => { const d = e.target.closest('.dot'); if (d) showT(+d.dataset.i); });
-  $('#tnote').textContent = (by['?'] || []).length ? S.noDate(by['?'].length) : '';
+  const ant = T.filter(t => { const y = tYear(t); return y && y < Y0; }).length;
+  $('#tnote').textContent = [ant && S.thOld(ant, Y0), (by['?'] || []).length && S.noDate(by['?'].length)].filter(Boolean).join(' ');
   // líneas de cada tesis: las de quienes la dirigen (por su firma o su nombre corto)
   const COMUN = /^(garc[ií]a|g[oó]mez|gonz[aá]lez|p[eé]rez|mart[ií]n|santos|moreno|ruiz|s[aá]ez|l[oó]pez)$/i;
   const dirige = (m, txt) => signs(m, txt) || (() => { const ap = nCorto(m).split(' ').pop(); return ap.length > 4 && !COMUN.test(ap) && norm(txt || '').includes(norm(ap)); })();
@@ -615,11 +626,12 @@ tesis() {
     const add = (k, tit, arr) => { if (arr.length) G.push({ k, tit, arr }); };
     const cur = list.filter(t => t.estado === 'curso'), lei = list.filter(t => t.estado !== 'curso');
     [...new Set(cur.map(tYear))].sort((a, b) => (a ?? 9999) - (b ?? 9999)).forEach(y => add('c' + y, y ? S.tGroupC(y) : S.tNoDate, cur.filter(t => tYear(t) === y)));
-    [...new Set(lei.map(tYear))].sort((a, b) => (b ?? 0) - (a ?? 0)).forEach(y => add('l' + y, y ? S.tGroupL(y) : S.tNoDate, lei.filter(t => tYear(t) === y)));
+    const per = t => { const y = tYear(t); return !y || y >= Y0 ? y : y >= 2010 ? `2010–${Y0 - 1}` : `${Math.floor(y / 10) * 10}–${Math.floor(y / 10) * 10 + 9}`; }; // antes de 2018, por décadas
+    [...new Set(lei.map(per))].sort((a, b) => parseInt(b ?? 0) - parseInt(a ?? 0)).forEach(y => add('l' + y, y ? S.tGroupL(y) : S.tNoDate, lei.filter(t => per(t) === y)));
     const gc = G.filter(g => g.k[0] === 'c'), gl = G.filter(g => g.k[0] === 'l');
     if (!G.some(g => g.k === selC)) selC = null; if (!G.some(g => g.k === selL)) selL = null;
     // en curso y leídas: un rectángulo por año; al pulsarlo se abren sus tesis debajo
-    const bloque = (tit, gs, sel) => gs.length ? `<div class="tleidas"><h3 class="h3">${tit}</h3><div class="ttiles">${gs.map(g => `<button class="ttile" data-k="${g.k}" aria-pressed="${g.k === sel}">${/null$/.test(g.k) ? `<b style="font-size:20px;white-space:nowrap;line-height:1.3">${S.noDateShort}</b>` : `<b>${g.k.slice(1)}</b>`}<span class="mono">${S.thN(g.arr.length)}</span></button>`).join('')}</div>`
+    const bloque = (tit, gs, sel) => gs.length ? `<div class="tleidas"><h3 class="h3">${tit}</h3><div class="ttiles">${gs.map(g => `<button class="ttile" data-k="${g.k}" aria-pressed="${g.k === sel}">${/null$/.test(g.k) ? `<b style="font-size:20px;white-space:nowrap;line-height:1.3">${S.noDateShort}</b>` : `<b${g.k.length > 5 ? ' style="font-size:17px;white-space:nowrap;line-height:1.5"' : ''}>${g.k.slice(1)}</b>`}<span class="mono">${S.thN(g.arr.length)}</span></button>`).join('')}</div>`
       + (sel ? `<div class="tl" style="margin-top:14px">${gs.find(g => g.k === sel).arr.map(item).join('')}</div>` : `<p class="note" style="margin-top:10px">${S.pickYear}</p>`) + '</div>' : '';
     $('#tl').innerHTML = (G.length ? '' : `<p class="empty">${S.noThesis}</p>`) + bloque(S.progExp, gc, selC) + bloque(S.readF, gl, selL);
   };
