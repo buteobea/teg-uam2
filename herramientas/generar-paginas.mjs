@@ -47,9 +47,9 @@ export function generar({ escribir = true } = {}) {
       const f = path.join(P, lang, k + '.html');
       if (!fs.existsSync(f)) { errores.push(`Falta paginas/${lang}/${k}.html (cada página necesita su versión en ${lang === 'en' ? 'inglés' : 'español'}).`); continue; }
       let pg; try { pg = leerPagina(fs.readFileSync(f, 'utf8'), `paginas/${lang}/${k}.html`); } catch (e) { errores.push(e.message); continue; }
-      const R = lang === 'es' ? '' : '../', ruta = k === 'index' ? '' : k + '.html', otro = lang === 'es' ? 'en' : 'es';
+      const R = lang === 'es' ? '' : '../', ruta = k === 'index' ? '' : k, otro = lang === 'es' ? 'en' : 'es';
       const vals = {
-        title: pg.titulo, desc: pg.descripcion, page: (cfg.modulo || {})[k] || k, LANG: lang, R, OL: otro, OH: (lang === 'es' ? 'en/' : '../') + k + '.html',
+        title: pg.titulo, desc: pg.descripcion, page: (cfg.modulo || {})[k] || k, LANG: lang, R, OL: otro, OH: (lang === 'es' ? 'en/' : '../') + ruta,
         URL: SITE + (lang === 'es' ? '' : 'en/') + ruta, SITE, LOC: lang === 'es' ? 'es_ES' : 'en_GB', IMGALT: cfg.imagen_alt[lang], LD: k === 'index' ? ld : '',
         extra: pg.scripts.map(s => `<script src="${R}${s}"></script>\n`).join(''), CONTENIDO: pg.cuerpo
       };

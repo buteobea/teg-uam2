@@ -43,7 +43,7 @@ const S = {
   pubNote: (y, miss) => `Artículos en revistas científicas recogidos en las memorias anuales del grupo y, hasta 2020, en su web anterior; en oscuro, los publicados en revistas Q1 (cuando consta el cuartil). ${y} es el año en curso.${miss.length ? ' Años sin datos: ' + miss.join(', ') + '.' : ''}`, noData: 'sin datos', inQ1: 'en revistas Q1', inOA: 'en acceso abierto', press: 'tribunas y artículos de prensa', allY: 'Todos los años', nPubs: n => n === 1 ? '1 publicación' : n + ' publicaciones', noPub: 'Ninguna publicación coincide con la búsqueda.', autoAdded: 'añadida automáticamente',
   tipoPub: { art: 'Artículo', cap: 'Libro/capítulo', div: 'Divulgación', nota: 'Editorial/carta/nota', prensa: 'Prensa' },
   thReadK: 'tesis leídas recogidas', thOld: (n, y) => `${n} tesis leídas antes de ${y} aparecen solo en el listado.`, otherUni: 'en otras universidades', noDate: n => `${n} tesis en curso no tienen fecha prevista y no aparecen en el calendario.`, uam: 'UAM', otherU: 'Otras universidades', readF: 'Leídas', progF: 'En curso',
-  noNews: 'Todavía no hay novedades.', offer: '¿Quieres hacer tu TFG, TFM o tesis con nosotros?', offerTxt: 'Ahora mismo no hay ofertas publicadas. Escribe a la coordinación o a quien trabaje en la línea que te interese: consulta el <a href="equipo.html">equipo</a> y las <a href="lineas.html">líneas</a>.' },
+  noNews: 'Todavía no hay novedades.', offer: '¿Quieres hacer tu TFG, TFM o tesis con nosotros?', offerTxt: 'Ahora mismo no hay ofertas publicadas. Escribe a la coordinación o a quien trabaje en la línea que te interese: consulta el <a href="equipo">equipo</a> y las <a href="lineas">líneas</a>.' },
  en: { nav: ['Research', 'Team', 'Projects', 'Where we work', 'Publications', 'Theses', 'News', 'Contact'], menu: 'Menu', other: 'ES', otherT: 'Versión en español',
   brandSub: 'Terrestrial Ecosystem Ecology and Conservation', explore: 'Explore', where: 'Where we are', staticSite: 'Static website, no cookies', stats: 'Visitor statistics',
   footTxt: 'Terrestrial Ecosystem Ecology and Conservation Research Group. Department of Ecology, Universidad Autónoma de Madrid.',
@@ -65,7 +65,7 @@ const S = {
   pubNote: (y, miss) => `Journal papers listed in the group's annual reports and, up to 2020, on its previous website; darker bars show papers in Q1 journals (where the quartile is known). ${y} is the current year.${miss.length ? ' Years without data: ' + miss.join(', ') + '.' : ''}`, noData: 'no data', inQ1: 'in Q1 journals', inOA: 'open access', press: 'opinion and press articles', allY: 'All years', nPubs: n => n === 1 ? '1 publication' : n + ' publications', noPub: 'No publication matches your search.', autoAdded: 'added automatically',
   tipoPub: { art: 'Paper', cap: 'Book/chapter', div: 'Outreach', nota: 'Editorial/letter/note', prensa: 'Press' },
   thReadK: 'completed theses listed', thOld: (n, y) => `${n} theses defended before ${y} appear only in the list.`, otherUni: 'at other universities', noDate: n => `${n} ongoing theses have no expected date and are not shown on the calendar.`, uam: 'UAM', otherU: 'Other universities', readF: 'Completed', progF: 'Ongoing',
-  noNews: 'No news yet.', offer: 'Would you like to do your BSc, MSc or PhD with us?', offerTxt: 'There are no open calls right now. Write to the coordinators or to whoever works in the line you are interested in: see the <a href="equipo.html">team</a> and the <a href="lineas.html">research lines</a>.' }
+  noNews: 'No news yet.', offer: 'Would you like to do your BSc, MSc or PhD with us?', offerTxt: 'There are no open calls right now. Write to the coordinators or to whoever works in the line you are interested in: see the <a href="equipo">team</a> and the <a href="lineas">research lines</a>.' }
 }[EN ? 'en' : 'es'];
 Object.assign(S, EN ? {
   navRed: 'Network', navGal: 'Gallery', fullText: 'full text', abstract: 'Abstract', noAbstract: 'No abstract available.',
@@ -105,7 +105,7 @@ const REPO = CFG.repo || 'teg-uam/teg-uam';
 const fdate = d => { const x = new Date(d + 'T12:00'); return isNaN(x) ? d : x.toLocaleDateString(EN ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'short', year: 'numeric' }); };
 const TIPO_EN = { 'TFG': 'BSc thesis', 'TFM': 'MSc thesis', 'Tesis doctoral': 'PhD', 'Prácticas externas': 'Internship', 'Erasmus+ / estancia': 'Erasmus+ / visit', 'Contrato': 'Contract', 'Otro': 'Other' };
 const otipo = o => EN ? (TIPO_EN[o.tipo] || o.tipo) : o.tipo;
-const linkPeople = s => String(s || '').split(/\s*,\s*|\s+y\s+|\s+and\s+/).filter(Boolean).map(n => { const m = MALL.find(x => norm(x.nombre).includes(norm(n)) || norm(n).split(' ').every(w => norm(x.nombre).includes(w))); return m ? `<a href="miembro.html?id=${slug(m.nombre)}">${esc(n)}</a>` : esc(n); }).join(', ');
+const linkPeople = s => String(s || '').split(/\s*,\s*|\s+y\s+|\s+and\s+/).filter(Boolean).map(n => { const m = MALL.find(x => norm(x.nombre).includes(norm(n)) || norm(n).split(' ').every(w => norm(x.nombre).includes(w))); return m ? `<a href="miembro?id=${slug(m.nombre)}">${esc(n)}</a>` : esc(n); }).join(', ');
 // markdown mínimo (negrita, cursiva, listas y párrafos) para los textos de las ofertas
 const mdLite = s => { const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<em>$2</em>').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1">$1</a>');
   const out = []; let list = null;
@@ -119,7 +119,7 @@ function offerCard(o) {
   const rem = EN ? ({ 'Sí': 'Yes', 'No': 'No', 'Depende de la convocatoria': 'Depends on the call' }[o.remunerada] || o.remunerada) : o.remunerada;
   const rows = [[S.ofReq, o.requisitos && mdLite(o.requisitos)], [S.ofDir, o.dirige && linkPeople(o.dirige)], [S.ofStart, o.inicio && esc(o.inicio)], [S.ofDur, o.duracion && esc(o.duracion)], [S.ofPaid, rem && esc(rem)]].filter(r => r[1]);
   const subj = encodeURIComponent((EN ? 'Position: ' : 'Oferta: ') + tr(o, 't'));
-  return `<article class="offer"><div class="otop"><span class="otag">${esc(otipo(o))}</span>${[...String(o.lineas || '').split(/\s+/), o.linea].filter(Boolean).map(id => `<a class="tag" href="lineas.html#${esc(id)}">${esc(lShort(id))}</a>`).join('')}${o.plazo ? `<span class="oplazo${days <= 14 ? ' soon' : ''}">${S.ofDeadline} ${fdate(o.plazo)}${days != null && days <= 60 ? ' · ' + S.ofLeft(days) : ''}</span>` : `<span class="oplazo">${S.ofOpen}</span>`}</div>
+  return `<article class="offer"><div class="otop"><span class="otag">${esc(otipo(o))}</span>${[...String(o.lineas || '').split(/\s+/), o.linea].filter(Boolean).map(id => `<a class="tag" href="lineas#${esc(id)}">${esc(lShort(id))}</a>`).join('')}${o.plazo ? `<span class="oplazo${days <= 14 ? ' soon' : ''}">${S.ofDeadline} ${fdate(o.plazo)}${days != null && days <= 60 ? ' · ' + S.ofLeft(days) : ''}</span>` : `<span class="oplazo">${S.ofOpen}</span>`}</div>
     <h3>${esc(tr(o, 't'))}</h3><div class="otxt">${mdLite(tr(o, 'txt'))}</div>
     ${rows.length ? `<dl class="ficha">${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>` : ''}
     <div class="btns">${o.contacto ? `<a class="btn" href="mailto:${esc(o.contacto)}?subject=${subj}">${S.ofWrite}</a>` : ''}${o.enlace ? `<a class="btn ghost" href="${esc(o.enlace)}">${S.ofCall} ↗</a>` : ''}</div></article>`;
@@ -188,18 +188,18 @@ const FILES = ['lineas', 'equipo', 'proyectos', 'mapa', 'publicaciones', 'tesis'
 const NAV = FILES.map((f, i) => [f, S.nav[i]]);
 NAV.splice(5, 0, ['red', S.navRed]); if ((W.GALERIA || []).length) NAV.splice(8, 0, ['galeria', S.navGal]);
 const cur = { miembro: 'equipo', proyecto: 'proyectos' }[PAGE] || PAGE;
-const here = location.pathname.split('/').pop() || 'index.html';
+const here = location.pathname.split('/').pop().replace(/(^index)?\.html$/, '');
 const otherHref = (EN ? '../' : 'en/') + here + location.search + location.hash;
 document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">${EN ? 'Skip to content' : 'Saltar al contenido'}</a><header class="nav over" id="nav"><div class="wrap">
-  <a class="brand" href="index.html"><span class="lg"><img src="${ROOT}img/logo.png" alt=""></span><span><b>TEG · UAM</b><small>${S.brandSub}</small></span></a>
+  <a class="brand" href="./"><span class="lg"><img src="${ROOT}img/logo.png" alt=""></span><span><b>TEG · UAM</b><small>${S.brandSub}</small></span></a>
   <button id="mbtn" aria-expanded="false" aria-controls="menu">${S.menu}</button>
-  <ul id="menu">${NAV.map(([f, t]) => `<li><a href="${f}.html"${f === cur ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}<li><a class="lang" href="${otherHref}" hreflang="${EN ? 'es' : 'en'}" title="${S.otherT}">${S.other}</a></li></ul>
+  <ul id="menu">${NAV.map(([f, t]) => `<li><a href="${f}"${f === cur ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}<li><a class="lang" href="${otherHref}" hreflang="${EN ? 'es' : 'en'}" title="${S.otherT}">${S.other}</a></li></ul>
 </div><i class="prog" id="prog"></i></header>`);
 $('main')?.setAttribute('id', 'main');
 document.body.insertAdjacentHTML('beforeend', `<footer><div class="cols">
   <div><div class="flogo"><img src="${ROOT}img/logo.png" alt="TEG · Terrestrial Ecology Group, Universidad Autónoma de Madrid"></div><p>${S.footTxt}</p></div>
-  <div><h2 class="fh">${S.explore}</h2><p>${NAV.slice(0, 5).map(([f, t]) => `<a href="${f}.html">${t}</a>`).join('<br>')}</p></div>
-  <div><p class="fh" aria-hidden="true">&nbsp;</p><p>${NAV.slice(5).map(([f, t]) => `<a href="${f}.html">${t}</a>`).join('<br>')}<br><a href="${otherHref}">${S.otherT}</a></p></div>
+  <div><h2 class="fh">${S.explore}</h2><p>${NAV.slice(0, 5).map(([f, t]) => `<a href="${f}">${t}</a>`).join('<br>')}</p></div>
+  <div><p class="fh" aria-hidden="true">&nbsp;</p><p>${NAV.slice(5).map(([f, t]) => `<a href="${f}">${t}</a>`).join('<br>')}<br><a href="${otherHref}">${S.otherT}</a></p></div>
   <div><h2 class="fh">${S.where}</h2><p>${EN ? 'Biology Building, C/ Darwin 2<br>Cantoblanco Campus, 28049 Madrid, Spain' : 'Edificio de Biología, C/ Darwin 2<br>Campus de Cantoblanco, 28049 Madrid'}</p><p class="mono coords">40.545° N · 3.692° W</p></div>
 </div><div class="base2"><span>© ${NOWY} TEG-UAM · Universidad Autónoma de Madrid</span><span>${S.staticSite}${CFG.goatcounter && CFG.estadisticas_publicas ? ` · <a href="https://${esc(CFG.goatcounter)}.goatcounter.com">${S.stats}</a>` : ''}</span></div></footer><div class="toast" id="toast" role="status"></div>`);
 if (CFG.goatcounter) { const g = document.createElement('script'); g.async = true; g.src = 'https://gc.zgo.at/count.js'; g.dataset.goatcounter = `https://${CFG.goatcounter}.goatcounter.com/count`; document.head.appendChild(g); }
@@ -210,6 +210,9 @@ $('#mbtn').addEventListener('click', () => { const o = $('#menu').classList.togg
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#menu').classList.contains('open')) { $('#mbtn').click(); $('#mbtn').focus(); } });
 const rvo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvo.unobserve(e.target); } }), { threshold: .12 });
 const reveal = () => $$('.rv:not(.in)').forEach(el => rvo.observe(el));
+/* las direcciones van sin .html (GitHub Pages las resuelve); al abrir los archivos en el ordenador sí hace falta y se añade aquí */
+if (location.protocol === 'file:') document.addEventListener('click', e => { const l = e.target.closest('a[href]'); if (!l || l.protocol !== 'file:') return; const u = new URL(l.href);
+  if (u.pathname.endsWith('/')) u.pathname += 'index.html'; else if (!/\.[a-z0-9]+$/i.test(u.pathname)) u.pathname += '.html'; l.href = u.href; }, true);
 const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
 const countUp = (el, n, d = 1300) => { if (RM) { el.textContent = n; return; } const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
 const kpis = (sel, arr) => { const el = $(sel); if (!el) return; el.innerHTML = arr.map(s => `<div><b data-n="${s[0]}">${RM ? s[0] : 0}</b><span>${esc(s[1])}</span></div>`).join(''); $$(sel + ' b').forEach((b, i) => setTimeout(() => countUp(b, +b.dataset.n), 200 + i * 120)); };
@@ -245,7 +248,7 @@ const yearSeries = () => {
 function gantt(el, list, Y0 = 2013, Y1 = 2032, paso = 3) {
   const pct = y => (y - Y0) / (Y1 - Y0) * 100;
   const yrs = Array.from({ length: Math.floor((Y1 - Y0 - 1) / paso) + 1 }, (_, i) => Y0 + 1 + i * paso).map(y => `<span style="left:${pct(y)}%">${y}</span>`).join('');
-  el.innerHTML = `<div class="g-axis mono"><span class="lab">${S.nProj(list.length)}</span><div class="g-years">${yrs}</div></div>` + (list.length ? list.map((p, i) => `<div class="g-row"><button aria-expanded="false"><span class="g-t">${esc(tr(p, 't'))}<small>${p.ini === p.fin ? p.ini : p.ini + '–' + p.fin} · ${esc(p.fin_)}</small></span><span class="track"><i class="bar ${esc(p.tipo)}" style="left:${pct(p.ini)}%;width:${Math.max(1.2, pct(p.fin + 1) - pct(p.ini))}%;transition-delay:${Math.min(i, 20) * 40}ms"></i>${NOW <= Y1 ? `<i class="today" style="left:${pct(NOW)}%"></i>` : ''}</span></button><div class="g-more">${p.ref ? `<b>${S.ref}:</b> ${esc(p.ref)} · ` : ''}${p.ip ? `<b>${S.ip}:</b> ${esc(p.ip)} · ` : ''}${p.eur ? `<b>${S.budget}:</b> ${esc(p.eur)} · ` : ''}<b>${S.line}:</b> ${esc(lName(p.linea))}<br><a href="proyecto.html?id=${pid(p)}">${S.fullCard}</a></div></div>`).join('') : `<p class="empty">${S.noProj}</p>`);
+  el.innerHTML = `<div class="g-axis mono"><span class="lab">${S.nProj(list.length)}</span><div class="g-years">${yrs}</div></div>` + (list.length ? list.map((p, i) => `<div class="g-row"><button aria-expanded="false"><span class="g-t">${esc(tr(p, 't'))}<small>${p.ini === p.fin ? p.ini : p.ini + '–' + p.fin} · ${esc(p.fin_)}</small></span><span class="track"><i class="bar ${esc(p.tipo)}" style="left:${pct(p.ini)}%;width:${Math.max(1.2, pct(p.fin + 1) - pct(p.ini))}%;transition-delay:${Math.min(i, 20) * 40}ms"></i>${NOW <= Y1 ? `<i class="today" style="left:${pct(NOW)}%"></i>` : ''}</span></button><div class="g-more">${p.ref ? `<b>${S.ref}:</b> ${esc(p.ref)} · ` : ''}${p.ip ? `<b>${S.ip}:</b> ${esc(p.ip)} · ` : ''}${p.eur ? `<b>${S.budget}:</b> ${esc(p.eur)} · ` : ''}<b>${S.line}:</b> ${esc(lName(p.linea))}<br><a href="proyecto?id=${pid(p)}">${S.fullCard}</a></div></div>`).join('') : `<p class="empty">${S.noProj}</p>`);
   el.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
 }
 document.addEventListener('click', e => { const b = e.target.closest('.g-row>button'); if (!b) return; const r = b.parentElement; r.classList.toggle('open'); b.setAttribute('aria-expanded', r.classList.contains('open')); });
@@ -316,12 +319,12 @@ inicio() {
   const vTes = `<svg ${vb}><line x1="20" x2="380" y1="160" y2="160" stroke="var(--mute)"/>${ty.map(y => { tcount[y] = (tcount[y] || 0) + 1; return `<circle cx="${30 + (y - 2018) / 12 * 340 + (tcount[y] % 2 ? -5 : 5)}" cy="${150 - Math.floor((tcount[y] - 1) / 2) * 12}" r="4.5" fill="var(--leaf)"/>`; }).join('')}</svg>`;
   const D = S.doors, minY = Math.min(...B.map(b => b.a));
   const doors = [['lineas', D.lineas[0], D.lineas[1](L.length), vLines], ['equipo', D.equipo[0], D.equipo[1](M.length), vTeam], ['proyectos', D.proyectos[0], D.proyectos[1](P.filter(active).length), vProj], ['mapa', D.mapa[0], D.mapa[1](nC), vMap], ['publicaciones', D.publicaciones[0], D.publicaciones[1](B.length, minY), vPub], ['tesis', D.tesis[0], D.tesis[1](T.filter(t => t.estado === 'leida').length, T.filter(t => t.estado === 'curso').length), vTes]];
-  $('#doors').innerHTML = doors.map(d => `<a class="door rv" href="${d[0]}.html"><div class="viz">${d[3]}</div><div class="in"><h3>${d[1]}</h3><p>${d[2]}</p><span class="go">${S.enter}</span></div></a>`).join('');
+  $('#doors').innerHTML = doors.map(d => `<a class="door rv" href="${d[0]}"><div class="viz">${d[3]}</div><div class="in"><h3>${d[1]}</h3><p>${d[2]}</p><span class="go">${S.enter}</span></div></a>`).join('');
   const f = P.filter(p => p.tipo === 'life' && active(p)).sort((a, b) => b.ini - a.ini)[0];
-  if (f) $('#feat').innerHTML = `<div class="plate">${plate(f.linea, 11)}</div><div><span class="mono mute">${S.featured} · ${f.ini}–${f.fin}</span><h2 style="margin:10px 0 14px">${esc(tr(f, 't'))}</h2><p class="mute">${esc(tr(f, 'resumen') || f.fin_)}</p><div class="btns"><a class="btn" href="proyecto.html?id=${pid(f)}">${S.seeProj}</a><a class="btn ghost" href="proyectos.html">${S.allProj}</a></div></div>`;
+  if (f) $('#feat').innerHTML = `<div class="plate">${plate(f.linea, 11)}</div><div><span class="mono mute">${S.featured} · ${f.ini}–${f.fin}</span><h2 style="margin:10px 0 14px">${esc(tr(f, 't'))}</h2><p class="mute">${esc(tr(f, 'resumen') || f.fin_)}</p><div class="btns"><a class="btn" href="proyecto?id=${pid(f)}">${S.seeProj}</a><a class="btn ghost" href="proyectos">${S.allProj}</a></div></div>`;
   $('#lastnews').innerHTML = N.slice(0, 3).map((n, i) => newsCard(n, i)).join('');
   funders();
-  if (OV.length) $('#feat').closest('section').insertAdjacentHTML('afterend', `<section class="band tight"><div class="wrap offbar"><div><b>${S.ofHome(OV.length)}</b><span>${S.ofHomeTxt} ${[...new Set(OV.map(otipo))].join(' · ')}</span></div><a class="btn" href="contacto.html#ofertas">${S.ofSee} →</a></div></section>`);
+  if (OV.length) $('#feat').closest('section').insertAdjacentHTML('afterend', `<section class="band tight"><div class="wrap offbar"><div><b>${S.ofHome(OV.length)}</b><span>${S.ofHomeTxt} ${[...new Set(OV.map(otipo))].join(' · ')}</span></div><a class="btn" href="contacto#ofertas">${S.ofSee} →</a></div></section>`);
   const nfig = $('#hnet'); if (nfig && window.d3) { const net = buildNet(24); if (net.nInst) { drawNet(nfig, net, { small: true }); $('#hnetk').innerHTML = [[net.nInst, S.netInst], [Object.keys(net.countries).length, S.netCountries], [net.pairs, S.netPairs]].map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join(''); } else nfig.closest('section')?.remove(); }
 },
 
@@ -379,10 +382,10 @@ lineas() {
     return `<section class="line rv" id="${l.id}"><div class="plate">${plateOrImg(l, i + 1)}</div><div>
       <span class="mono mute">${S.lineOf(i + 1, L.length)}</span><h2 style="margin-top:8px">${esc(tr(l, 'nombre'))}</h2><p class="lede">${esc(tr(l, 'texto'))}</p>
       <div class="tags">${(tr(l, 'claves') || []).map(k => `<span class="tag">${esc(k)}</span>`).join('')}</div>
-      <h3>${S.who} (${ppl.length})</h3><div class="ppl">${ppl.map(p => `<a class="tag" href="miembro.html?id=${p.id}">${esc(nCorto(p.m))}</a>`).join('')}</div>
-      ${pr.length ? `<h3>${S.activeP} (${pr.length})</h3><ul class="plist">${pr.map(p => `<li><a href="proyecto.html?id=${pid(p)}">${esc(tr(p, 't'))}</a><small>${p.ini}–${p.fin} · ${esc(p.fin_)}</small></li>`).join('')}</ul>` : ''}
+      <h3>${S.who} (${ppl.length})</h3><div class="ppl">${ppl.map(p => `<a class="tag" href="miembro?id=${p.id}">${esc(nCorto(p.m))}</a>`).join('')}</div>
+      ${pr.length ? `<h3>${S.activeP} (${pr.length})</h3><ul class="plist">${pr.map(p => `<li><a href="proyecto?id=${pid(p)}">${esc(tr(p, 't'))}</a><small>${p.ini}–${p.fin} · ${esc(p.fin_)}</small></li>`).join('')}</ul>` : ''}
       ${pubs.length ? `<h3>${S.recentPubs(pubs.length)}</h3><ul class="plist">${pubs.slice(0, 4).map(b => `<li><a href="${esc(pubHref(b))}">${esc(b.t)}</a><small>${b.a} · ${esc(b.r)}</small></li>`).join('')}</ul>` : ''}
-      ${where.length ? `<p class="note" style="margin-top:16px">${S.workIn} ${esc([...new Set(where.map(g => pais(g.pais)))].join(', '))} · <a href="mapa.html?linea=${l.id}">${S.onMap}</a></p>` : ''}
+      ${where.length ? `<p class="note" style="margin-top:16px">${S.workIn} ${esc([...new Set(where.map(g => pais(g.pais)))].join(', '))} · <a href="mapa?linea=${l.id}">${S.onMap}</a></p>` : ''}
     </div></section>`; }).join('');
 },
 
@@ -405,12 +408,12 @@ equipo() {
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !drawn) { drawn = true; draw(!RM); o.disconnect(); } }, { threshold: .3 }).observe(svg);
   svg.addEventListener('pointermove', e => { const c = e.target.closest('.pt'); if (!c) { tip.style.opacity = 0; return; } const p = PTS[+c.dataset.i], r = svg.getBoundingClientRect(); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.innerHTML = `${esc(p.m.nombre)}<small>${esc(puesto(p.m) || p.ls.map(lShort).join(' · ') || 'TEG-UAM')} · ${S.seeProfile}</small>`; tip.style.opacity = 1; });
   svg.addEventListener('pointerleave', () => tip.style.opacity = 0);
-  svg.addEventListener('click', e => { const t = e.target.closest('[data-line]'); if (t) { setLine(oLine === t.dataset.line ? '' : t.dataset.line); return; } const c = e.target.closest('.pt'); if (c) location.href = 'miembro.html?id=' + PTS[+c.dataset.i].id; });
+  svg.addEventListener('click', e => { const t = e.target.closest('[data-line]'); if (t) { setLine(oLine === t.dataset.line ? '' : t.dataset.line); return; } const c = e.target.closest('.pt'); if (c) location.href = 'miembro?id=' + PTS[+c.dataset.i].id; });
   $('#ochips').innerHTML = [['', S.all]].concat(L.map(l => [l.id, tr(l, 'corto')])).map(c => `<button class="chip" data-v="${c[0]}" aria-pressed="${c[0] === oLine}">${esc(c[1])}</button>`).join('');
   function setLine(v) { oLine = v; $$('#ochips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.v === v)); draw(false); people(); }
   $('#ochips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setLine(b.dataset.v); });
   $('#oq').addEventListener('input', e => { oQ = norm(e.target.value); draw(false); people(); });
-  const card = (p, cls = '') => `<a class="person${p.m.coord ? ' c' : ''}${cls}" href="miembro.html?id=${p.id}"><span class="av">${avatar(p.m)}</span><div><b>${esc(p.m.nombre)}</b><span>${esc((cls ? '' : puesto(p.m)) || p.ls.map(lShort).join(' · ') || 'TEG-UAM')}</span></div></a>`;
+  const card = (p, cls = '') => `<a class="person${p.m.coord ? ' c' : ''}${cls}" href="miembro?id=${p.id}"><span class="av">${avatar(p.m)}</span><div><b>${esc(p.m.nombre)}</b><span>${esc((cls ? '' : puesto(p.m)) || p.ls.map(lShort).join(' · ') || 'TEG-UAM')}</span></div></a>`;
   function people() { const list = PTS.filter(p => (!oLine || p.ls.includes(oLine)) && (!oQ || norm(p.m.nombre).includes(oQ))).sort((a, b) => (b.m.coord ? 1 : 0) - (a.m.coord ? 1 : 0) || a.m.nombre.localeCompare(b.m.nombre, 'es'));
     $('#ocount').textContent = S.person(list.length);
     $('#people').innerHTML = list.map(p => card(p)).join('') || `<p class="empty">${S.nobody}</p>`; }
@@ -420,7 +423,7 @@ equipo() {
 
 miembro() {
   const id = new URLSearchParams(location.search).get('id'), m = MALL.find(x => slug(x.nombre) === id);
-  if (!m) { $('#mname').textContent = S.notFound; $('#mbody').innerHTML = `<p><a class="btn" href="equipo.html">${S.backTeam}</a></p>`; return; }
+  if (!m) { $('#mname').textContent = S.notFound; $('#mbody').innerHTML = `<p><a class="btn" href="equipo">${S.backTeam}</a></p>`; return; }
   const ls = mLines(m); document.title = m.nombre + ' · TEG-UAM';
   pageArt(ls[0] || 'biogeografia', hash(m.nombre) & 31);
   $('#mname').textContent = m.nombre; $('#crumbname').textContent = nCorto(m);
@@ -437,12 +440,12 @@ miembro() {
   const links = [[m.orcid && 'https://orcid.org/' + m.orcid, 'ORCID'], [m.uam, S.uamProfile], [m.scholar, 'Google Scholar'], [m.rg, 'ResearchGate'], [m.web, S.personalWeb]].filter(x => x[0]);
   const thItem = t => `<li>${esc(t.autor)}: ${esc(t.t)}<small>${t.estado === 'leida' ? S.read : S.inProg + ' · ' + S.expected} ${esc(t.fecha || S.nd)} · ${esc(t.prog)} · ${S.dir}: ${esc(t.dir)}</small></li>`;
   $('#mbody').innerHTML = `<div class="cols2">
-    <div><h2 class="h3">${S.linesH}</h2><div class="tags">${ls.map(id => `<a class="tag" href="lineas.html#${id}">${esc(lName(id))}</a>`).join('') || `<span class="mute">${S.pending}</span>`}</div>
+    <div><h2 class="h3">${S.linesH}</h2><div class="tags">${ls.map(id => `<a class="tag" href="lineas#${id}">${esc(lName(id))}</a>`).join('') || `<span class="mute">${S.pending}</span>`}</div>
       ${m.antiguo ? '' : `<h2 class="h3" style="margin-top:24px">${S.contact}</h2><dl class="ficha">${em ? `<dt>${S.email}</dt><dd><a href="mailto:${esc(em)}">${esc(em)}</a></dd>` : ''}${m.despacho ? `<dt>${S.office}</dt><dd>${esc(EN ? m.despacho.replace('Edificio de Biología', 'Biology Building') : m.despacho)}</dd>` : ''}${m.tel ? `<dt>${S.phone}</dt><dd>${esc(m.tel)}</dd>` : ''}${m.orcid ? `<dt>ORCID</dt><dd><a href="https://orcid.org/${esc(m.orcid)}">${esc(m.orcid)}</a></dd>` : ''}</dl>${!em && !m.despacho ? `<p class="mute">${S.noContact}</p>` : ''}`}
       ${links.length ? `<div class="tags">${links.map(l => `<a class="tag" href="${esc(l[0])}">${l[1]} ↗</a>`).join('')}</div>` : ''}
       ${own.length ? `<h2 class="h3" style="margin-top:24px">${S.ownTh}</h2><ul class="plist">${own.map(thItem).join('')}</ul>` : ''}
-      ${pr.length ? `<h2 class="h3" style="margin-top:24px">${S.projects}</h2><ul class="plist">${pr.map(x => `<li><a href="proyecto.html?id=${pid(x)}">${esc(tr(x, 't'))}</a><small>${x.ini}–${x.fin} · ${esc(x.fin_)}${active(x) ? ' · ' + S.ongoing : ''}</small></li>`).join('')}</ul>` : ''}
-      ${(() => { const mo = OV.filter(o => signs(m, o.dirige) || [nCorto(m), m.nombre.split(' ').slice(0, 2).join(' ')].some(x => norm(o.dirige || '').includes(norm(x)))); return mo.length ? `<h2 class="h3" style="margin-top:24px">${S.ofMine(mo.length)}</h2><ul class="plist">${mo.map(o => `<li><a href="contacto.html#ofertas">${esc(tr(o, 't'))}</a><small>${esc(otipo(o))}${o.plazo ? ' · ' + S.ofDeadline + ' ' + fdate(o.plazo) : ''}</small></li>`).join('')}</ul>` : ''; })()}
+      ${pr.length ? `<h2 class="h3" style="margin-top:24px">${S.projects}</h2><ul class="plist">${pr.map(x => `<li><a href="proyecto?id=${pid(x)}">${esc(tr(x, 't'))}</a><small>${x.ini}–${x.fin} · ${esc(x.fin_)}${active(x) ? ' · ' + S.ongoing : ''}</small></li>`).join('')}</ul>` : ''}
+      ${(() => { const mo = OV.filter(o => signs(m, o.dirige) || [nCorto(m), m.nombre.split(' ').slice(0, 2).join(' ')].some(x => norm(o.dirige || '').includes(norm(x)))); return mo.length ? `<h2 class="h3" style="margin-top:24px">${S.ofMine(mo.length)}</h2><ul class="plist">${mo.map(o => `<li><a href="contacto#ofertas">${esc(tr(o, 't'))}</a><small>${esc(otipo(o))}${o.plazo ? ' · ' + S.ofDeadline + ' ' + fdate(o.plazo) : ''}</small></li>`).join('')}</ul>` : ''; })()}
       ${(() => { const dm = DA.filter(x => (x.miembros || []).includes(m.nombre)); return dm.length ? `<h2 class="h3" style="margin-top:24px">${S.dataMine(dm.length)}</h2><div class="plist">${dm.map(dataHTML).join('')}</div>` : ''; })()}
       ${th.length ? `<h2 class="h3" style="margin-top:24px">${S.dirTh(th.length)}</h2><ul class="plist">${th.map(thItem).join('')}</ul>` : ''}
     </div>
@@ -477,7 +480,7 @@ proyectos() {
 
 proyecto() {
   const id = new URLSearchParams(location.search).get('id'), p = P.find(x => pid(x) === id);
-  if (!p) { $('#ptitle').textContent = S.projNF; $('#pbody').innerHTML = `<p><a class="btn" href="proyectos.html">${S.backProj}</a></p>`; return; }
+  if (!p) { $('#ptitle').textContent = S.projNF; $('#pbody').innerHTML = `<p><a class="btn" href="proyectos">${S.backProj}</a></p>`; return; }
   document.title = tr(p, 't').split(':')[0] + ' · TEG-UAM';
   pageArt(p.linea || 'vertebrados', hash(p.t) & 31);
   $('#ptitle').textContent = tr(p, 't'); $('#crumbname').textContent = tr(p, 't').split(':')[0].slice(0, 40);
@@ -488,11 +491,11 @@ proyecto() {
     <div><p class="lede">${esc(tr(p, 'resumen') || S.autoSummary(p))}</p>
       ${p.web ? `<div class="btns"><a class="btn" href="${esc(p.web)}">${S.officialWeb} ↗</a></div>` : ''}
       <div class="ptime" aria-hidden="true"><div class="track" style="height:26px;background:var(--tint);border-radius:6px"><i class="bar ${esc(p.tipo)}" style="left:${pc(p.ini)}%;width:${pc(p.fin + 1) - pc(p.ini)}%;transform:none"></i><i class="today" style="left:${pc(NOW)}%"></i></div><div class="mono mute" style="display:flex;justify-content:space-between;margin-top:6px"><span>${Y0}</span><span>${Y1}</span></div></div>
-      ${team.length ? `<h3 style="margin-top:32px">${S.teamP}</h3><div class="people" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${team.map(m => `<a class="person${m.coord ? ' c' : ''}" href="miembro.html?id=${slug(m.nombre)}"><span class="av">${avatar(m)}</span><div><b>${esc(m.nombre)}</b><span>${esc(puesto(m))}</span></div></a>`).join('')}</div>` : ''}
+      ${team.length ? `<h3 style="margin-top:32px">${S.teamP}</h3><div class="people" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${team.map(m => `<a class="person${m.coord ? ' c' : ''}" href="miembro?id=${slug(m.nombre)}"><span class="av">${avatar(m)}</span><div><b>${esc(m.nombre)}</b><span>${esc(puesto(m))}</span></div></a>`).join('')}</div>` : ''}
     </div>
-    <div><dl class="ficha big">${p.ref ? `<dt>${S.ref}</dt><dd>${esc(p.ref)}</dd>` : ''}<dt>${S.funder}</dt><dd>${esc(p.fin_)}</dd><dt>${S.period}</dt><dd>${p.ini}–${p.fin}</dd>${p.ip ? `<dt>${S.ip}</dt><dd>${esc(p.ip)}</dd>` : ''}${p.eur ? `<dt>${S.budget}</dt><dd>${esc(p.eur)}</dd>` : ''}<dt>${S.line}</dt><dd><a href="lineas.html#${esc(p.linea)}">${esc(lName(p.linea))}</a></dd><dt>${S.kind}</dt><dd>${S.type1[p.tipo] || ''}</dd></dl>
+    <div><dl class="ficha big">${p.ref ? `<dt>${S.ref}</dt><dd>${esc(p.ref)}</dd>` : ''}<dt>${S.funder}</dt><dd>${esc(p.fin_)}</dd><dt>${S.period}</dt><dd>${p.ini}–${p.fin}</dd>${p.ip ? `<dt>${S.ip}</dt><dd>${esc(p.ip)}</dd>` : ''}${p.eur ? `<dt>${S.budget}</dt><dd>${esc(p.eur)}</dd>` : ''}<dt>${S.line}</dt><dd><a href="lineas#${esc(p.linea)}">${esc(lName(p.linea))}</a></dd><dt>${S.kind}</dt><dd>${S.type1[p.tipo] || ''}</dd></dl>
       ${where.length ? `<h3 style="margin-top:28px">${S.places}</h3><ul class="plist">${where.slice(0, 6).map(g => `<li>${esc(tr(g, 'n'))} · ${esc(pais(g.pais))}<small>${esc(tr(g, 'txt'))}</small></li>`).join('')}</ul>` : ''}
-      ${other.length ? `<h3 style="margin-top:28px">${S.otherLine}</h3><ul class="plist">${other.map(x => `<li><a href="proyecto.html?id=${pid(x)}">${esc(tr(x, 't'))}</a><small>${x.ini}–${x.fin}</small></li>`).join('')}</ul>` : ''}
+      ${other.length ? `<h3 style="margin-top:28px">${S.otherLine}</h3><ul class="plist">${other.map(x => `<li><a href="proyecto?id=${pid(x)}">${esc(tr(x, 't'))}</a><small>${x.ini}–${x.fin}</small></li>`).join('')}</ul>` : ''}
     </div></div>`;
 },
 
@@ -651,7 +654,7 @@ novedades() {
 
 contacto() {
   pageArt('evaluacion', 20);
-  $('#coord').innerHTML = M.filter(m => m.coord).map(m => `<a class="person c" href="miembro.html?id=${slug(m.nombre)}"><span class="av">${avatar(m)}</span><div><b>${esc(m.nombre)}</b><span>${esc(email(m))}</span></div></a>`).join('');
+  $('#coord').innerHTML = M.filter(m => m.coord).map(m => `<a class="person c" href="miembro?id=${slug(m.nombre)}"><span class="av">${avatar(m)}</span><div><b>${esc(m.nombre)}</b><span>${esc(email(m))}</span></div></a>`).join('');
   $('#estancias').innerHTML = (W.ESTANCIAS || []).map(e => `<li><b>${esc(e.quien)}</b> · ${esc(tr(e, 'prog'))}<small>${esc(e.origen)} · ${esc(e.fecha)} · ${esc(tr(e, 'tema'))}</small></li>`).join('');
   const of = $('#ofertas');
   if (of) { let ft = ''; const tipos = [...new Set(OV.map(o => o.tipo))];
@@ -678,7 +681,7 @@ function funders() {
   const C = W.COLABORADORES || [], cl = $('#collabs');
   if (cl) cl.innerHTML = C.map(c => { const inner = `<b>${esc(tr(c, 'n'))}</b><span class="mono">${esc(pais(c.pais || ''))}</span>`; return c.url ? `<a class="fund col" href="${esc(c.url)}">${inner}</a>` : `<div class="fund col">${inner}</div>`; }).join('');
   const net = buildNet(), nc = Object.keys(net.countries).length;
-  if ($('#collabtxt') && net.nInst) $('#collabtxt').innerHTML = `${S.collabsTxt(net.nInst, nc)} <a href="red.html">${S.seeNet} →</a>`;
+  if ($('#collabtxt') && net.nInst) $('#collabtxt').innerHTML = `${S.collabsTxt(net.nInst, nc)} <a href="red">${S.seeNet} →</a>`;
 }
 /* ---------- dibujo de la red (d3) ---------- */
 function drawNet(fig, net, opts = {}) {
@@ -709,7 +712,7 @@ function drawNet(fig, net, opts = {}) {
   const isM = n => n.kind === 'mem' || n.kind === 'old';
   const N2 = gn.selectAll('g').data(nodes).join(enter => { const g = enter.append('g').attr('class', 'nn');
     g.each(function (n) { const s = d3.select(this);
-      const a = isM(n) ? s.append('a').attr('href', 'miembro.html?id=' + n.id).attr('aria-label', `${n.m.nombre}: ${S.pubsN(n.pubs)}`) : s.append('g').attr('tabindex', 0).attr('role', 'img').attr('aria-label', `${n.name} (${ctry(n.c)}): ${S.works(n.pubs)}`);
+      const a = isM(n) ? s.append('a').attr('href', 'miembro?id=' + n.id).attr('aria-label', `${n.m.nombre}: ${S.pubsN(n.pubs)}`) : s.append('g').attr('tabindex', 0).attr('role', 'img').attr('aria-label', `${n.name} (${ctry(n.c)}): ${S.works(n.pubs)}`);
       if (isM(n)) a.append('circle').attr('r', r(n)).attr('fill', col(n)).attr('stroke', 'var(--paper)').attr('stroke-width', 1.5);
       else a.append('rect').attr('x', -r(n)).attr('y', -r(n)).attr('width', r(n) * 2).attr('height', r(n) * 2).attr('rx', 2).attr('transform', 'rotate(45)').attr('fill', col(n)).attr('stroke', 'var(--olive)').attr('stroke-width', 1);
       const lab = isM(n) ? (!opts.small && n.pubs >= 14 ? n.m.nombre[0] + '. ' + ((n.m.firma || '').split('|')[0].split(',')[0].trim() || n.m.nombre.split(' ')[1]) : '') : (topI.has(n.id) ? (n.name.length > 30 ? n.name.slice(0, 29) + '…' : n.name) : '');

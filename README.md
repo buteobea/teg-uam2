@@ -26,6 +26,8 @@ Los **textos fijos** de cada página (títulos, párrafos de la portada, contact
 
 Todas las páginas existen también en inglés en `en/` (botón **EN/ES** del menú). Los textos de `datos.js` se traducen con los campos terminados en `_en` (`bio_en`, `resumen_en`, `t_en`…); si faltan, se muestra el texto en español.
 
+Las direcciones se escriben **sin `.html`** (`teguam.es/equipo`, `href="equipo"`): GitHub Pages las resuelve, y las que llevan `.html` siguen funcionando. `404.html` es la página de error y redirige las direcciones de la web anterior (lista `ANTIGUAS`); es el único `.html` de la raíz que se edita a mano.
+
 ## Cómo actualizar contenidos
 
 👉 **Guía paso a paso para cualquier miembro del grupo: [EDITAR.md](EDITAR.md)** (recetas con ejemplos para noticias, miembros, proyectos, tesis, fotos, textos en inglés y qué hacer si algo falla).
