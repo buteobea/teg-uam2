@@ -11,7 +11,7 @@ Los **textos fijos** de cada página (títulos, párrafos de la portada, contact
 | Página | Contenido |
 |---|---|
 | `index.html` | Portada: espectrograma real (sin sonido), cifras clave, acceso a todas las secciones, red de colaboraciones, financiadores y colaboradores |
-| `lineas.html` | Las cinco líneas, con su equipo, proyectos en curso y publicaciones recientes |
+| `lineas.html` | Cinco tarjetas, una por línea; al elegir una se ve solo esa línea (`lineas#agraria`), con su equipo, proyectos en curso y publicaciones recientes |
 | `equipo.html` | Diagrama de ordenación del equipo y listado con buscador |
 | `miembro.html?id=…` | Ficha individual (se genera sola: publicaciones, proyectos y tesis de cada persona) |
 | `proyectos.html` | Diagrama de Gantt de proyectos con filtros; los finalizados quedan plegados tras un botón |

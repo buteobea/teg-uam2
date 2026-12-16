@@ -29,7 +29,7 @@ const S = {
   spReal: 'Espectrograma real', spRec: 'grabación', kHz: 'kHz', enter: 'Entrar →',
   doors: { lineas: ['Líneas de investigación', n => `${n} líneas, del individuo al paisaje y de lo local a lo global.`], equipo: ['Equipo', n => `${n} personas ordenadas según lo que investigan, con su ficha individual.`], proyectos: ['Proyectos', n => `${n} proyectos en curso: LIFE, Plan Estatal, internacionales y transferencia.`], mapa: ['Dónde trabajamos', n => `Trabajo de campo y colaboraciones en ${n} países de cuatro continentes.`], publicaciones: ['Publicaciones', (n, y) => `${n} publicaciones desde ${y}: evolución anual, buscador y citas.`], tesis: ['Tesis doctorales', (a, b) => `${a} tesis leídas y ${b} en curso, en un calendario de defensas.`] },
   featured: 'Proyecto destacado', allProj: 'Todos los proyectos', seeProj: 'Ver el proyecto',
-  lines: 'líneas', inves: 'investigadores', lineOf: (i, n) => `Línea ${i} de ${n}`, who: 'Quién', activeP: 'Proyectos en curso', recentPubs: n => `Publicaciones recientes (${n} en la web)`, workIn: 'Trabajo en', onMap: 'ver en el mapa',
+  lines: 'líneas', inves: 'investigadores', lineOf: (i, n) => `Línea ${i} de ${n}`, allLines: 'Todas las líneas', seeLine: 'Ver la línea', nPpl: n => n === 1 ? '1 persona' : n + ' personas', nProjA: n => n === 1 ? '1 proyecto en curso' : n + ' proyectos en curso', moreProj: n => n === 1 ? 'Ver 1 proyecto más' : `Ver ${n} proyectos más`, who: 'Quién', activeP: 'Proyectos en curso', recentPubs: n => `Publicaciones recientes (${n} en la web)`, workIn: 'Trabajo en', onMap: 'ver en el mapa',
   people: 'personas', withOrcid: 'con ORCID enlazado', thInProg: 'tesis en curso', allLines: 'Todas las líneas', tGroupC: y => `Defensa prevista en ${y}`, tGroupL: y => `Leídas en ${y}`, tNoDate: 'En curso, sin fecha prevista', thN: n => `${n} ${n === 1 ? 'tesis' : 'tesis'}`, noThesis: 'No hay tesis con estos filtros.', pickYear: 'Elige un año para ver sus tesis.', progExp: 'En curso · año previsto de defensa', noDateShort: 'Sin fecha', all: 'Todas', allM: 'Todos', person: n => n === 1 ? '1 persona' : n + ' personas', nobody: 'Nadie coincide con la búsqueda.', seeProfile: 'ver ficha',
   axis1: 'eje 1', axis2: 'eje 2', former: 'Antiguos miembros', formerTxt: 'Personas que han formado parte del grupo.', formerTag: 'Antiguo miembro del TEG-UAM', member: 'Miembro del TEG-UAM',
   notFound: 'Persona no encontrada', backTeam: 'Volver al equipo', pubsWeb: 'publicaciones en esta web', projIP: 'proyectos como IP o participante', thDir: 'tesis dirigidas o tutorizadas',
@@ -51,7 +51,7 @@ const S = {
   spReal: 'Real spectrogram', spRec: 'recording', kHz: 'kHz', enter: 'Enter →',
   doors: { lineas: ['Research lines', n => `${n} lines, from individuals to landscapes and from local to global.`], equipo: ['Team', n => `${n} people arranged by what they study, each with a profile page.`], proyectos: ['Projects', n => `${n} ongoing projects: LIFE, national, international and knowledge transfer.`], mapa: ['Where we work', n => `Fieldwork and collaborations in ${n} countries on four continents.`], publicaciones: ['Publications', (n, y) => `${n} publications since ${y}: yearly trend, search and citations.`], tesis: ['PhD theses', (a, b) => `${a} completed and ${b} ongoing theses on a defence calendar.`] },
   featured: 'Featured project', allProj: 'All projects', seeProj: 'See the project',
-  lines: 'research lines', inves: 'researchers', lineOf: (i, n) => `Line ${i} of ${n}`, who: 'Who', activeP: 'Ongoing projects', recentPubs: n => `Recent publications (${n} on this site)`, workIn: 'Work in', onMap: 'see on the map',
+  lines: 'research lines', inves: 'researchers', lineOf: (i, n) => `Line ${i} of ${n}`, allLines: 'All lines', seeLine: 'See this line', nPpl: n => n === 1 ? '1 person' : n + ' people', nProjA: n => n === 1 ? '1 ongoing project' : n + ' ongoing projects', moreProj: n => n === 1 ? 'See 1 more project' : `See ${n} more projects`, who: 'Who', activeP: 'Ongoing projects', recentPubs: n => `Recent publications (${n} on this site)`, workIn: 'Work in', onMap: 'see on the map',
   people: 'people', withOrcid: 'with ORCID linked', thInProg: 'ongoing theses', allLines: 'All lines', tGroupC: y => `Expected defence in ${y}`, tGroupL: y => `Defended in ${y}`, tNoDate: 'Ongoing, no expected date', thN: n => `${n} ${n === 1 ? 'thesis' : 'theses'}`, noThesis: 'No theses match these filters.', pickYear: 'Pick a year to see its theses.', progExp: 'Ongoing · expected defence year', noDateShort: 'No date', all: 'All', allM: 'All', person: n => n === 1 ? '1 person' : n + ' people', nobody: 'No one matches your search.', seeProfile: 'open profile',
   axis1: 'axis 1', axis2: 'axis 2', former: 'Former members', formerTxt: 'People who have been part of the group.', formerTag: 'Former TEG-UAM member', member: 'TEG-UAM member',
   notFound: 'Person not found', backTeam: 'Back to the team', pubsWeb: 'publications on this site', projIP: 'projects as PI or participant', thDir: 'theses supervised',
@@ -193,13 +193,13 @@ const otherHref = (EN ? '../' : 'en/') + here + location.search + location.hash;
 document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">${EN ? 'Skip to content' : 'Saltar al contenido'}</a><header class="nav over" id="nav"><div class="wrap">
   <a class="brand" href="./"><span class="lg"><img src="${ROOT}img/logo.png" alt=""></span><span><b>TEG · UAM</b><small>${S.brandSub}</small></span></a>
   <button id="mbtn" aria-expanded="false" aria-controls="menu">${S.menu}</button>
-  <ul id="menu">${NAV.map(([f, t]) => `<li><a href="${f}"${f === cur ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}<li><a class="lang" href="${otherHref}" hreflang="${EN ? 'es' : 'en'}" title="${S.otherT}">${S.other}</a></li></ul>
+  <ul id="menu">${NAV.map(([f, t]) => `<li><a href="${f}"${f === cur ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}<li><a class="lang" data-otro href="${otherHref}" hreflang="${EN ? 'es' : 'en'}" title="${S.otherT}">${S.other}</a></li></ul>
 </div><i class="prog" id="prog"></i></header>`);
 $('main')?.setAttribute('id', 'main');
 document.body.insertAdjacentHTML('beforeend', `<footer><div class="cols">
   <div><div class="flogo"><img src="${ROOT}img/logo.png" alt="TEG · Terrestrial Ecology Group, Universidad Autónoma de Madrid"></div><p>${S.footTxt}</p></div>
   <div><h2 class="fh">${S.explore}</h2><p>${NAV.slice(0, 5).map(([f, t]) => `<a href="${f}">${t}</a>`).join('<br>')}</p></div>
-  <div><p class="fh" aria-hidden="true">&nbsp;</p><p>${NAV.slice(5).map(([f, t]) => `<a href="${f}">${t}</a>`).join('<br>')}<br><a href="${otherHref}">${S.otherT}</a></p></div>
+  <div><p class="fh" aria-hidden="true">&nbsp;</p><p>${NAV.slice(5).map(([f, t]) => `<a href="${f}">${t}</a>`).join('<br>')}<br><a data-otro href="${otherHref}">${S.otherT}</a></p></div>
   <div><h2 class="fh">${S.where}</h2><p>${EN ? 'Biology Building, C/ Darwin 2<br>Cantoblanco Campus, 28049 Madrid, Spain' : 'Edificio de Biología, C/ Darwin 2<br>Campus de Cantoblanco, 28049 Madrid'}</p><p class="mono coords">40.545° N · 3.692° W</p></div>
 </div><div class="base2"><span>© ${NOWY} TEG-UAM · Universidad Autónoma de Madrid</span><span>${S.staticSite}${CFG.goatcounter && CFG.estadisticas_publicas ? ` · <a href="https://${esc(CFG.goatcounter)}.goatcounter.com">${S.stats}</a>` : ''}</span></div></footer><div class="toast" id="toast" role="status"></div>`);
 if (CFG.goatcounter) { const g = document.createElement('script'); g.async = true; g.src = 'https://gc.zgo.at/count.js'; g.dataset.goatcounter = `https://${CFG.goatcounter}.goatcounter.com/count`; document.head.appendChild(g); }
@@ -374,19 +374,32 @@ galeria() {
 lineas() {
   pageArt('agraria', 4);
   kpis('#kp', [[L.length, S.lines], [P.filter(active).length, S.activeProj], [M.length, S.inves]]);
-  $('#lnav').innerHTML = L.map(l => `<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#${l.id}">${esc(tr(l, 'corto'))}</a>`).join('');
-  $('#lines').innerHTML = L.map((l, i) => {
-    const ppl = PTS.filter(p => p.ls.includes(l.id)), pr = P.filter(p => p.linea === l.id && active(p));
-    const pubs = B.filter(b => b.tipo === 'art' && ppl.some(p => signs(p.m, b.au))).sort((a, b) => b.a - a.a);
-    const where = G.filter(g => g.linea === l.id);
-    return `<section class="line rv" id="${l.id}"><div class="plate">${plateOrImg(l, i + 1)}</div><div>
-      <span class="mono mute">${S.lineOf(i + 1, L.length)}</span><h2 style="margin-top:8px">${esc(tr(l, 'nombre'))}</h2><p class="lede">${esc(tr(l, 'texto'))}</p>
+  const data = L.map((l, i) => {
+    const ppl = PTS.filter(p => p.ls.includes(l.id));
+    return { l, i, ppl, pr: P.filter(p => p.linea === l.id && active(p)).sort((a, b) => b.ini - a.ini), where: G.filter(g => g.linea === l.id),
+      pubs: B.filter(b => b.tipo === 'art' && ppl.some(p => signs(p.m, b.au))).sort((a, b) => b.a - a.a) };
+  });
+  /* sin elegir: cinco tarjetas; con #linea en la dirección: solo esa línea */
+  $('#lcards').innerHTML = data.map(({ l, i, ppl, pr }) => `<a class="lcard rv" href="#${l.id}"><div class="plate" aria-hidden="true">${plateOrImg(l, i + 1)}</div><div class="in"><h2>${esc(tr(l, 'nombre'))}</h2><p>${(tr(l, 'claves') || []).slice(0, 4).map(esc).join(', ')}</p><span class="n">${S.nPpl(ppl.length)} · ${S.nProjA(pr.length)}</span><span class="go">${S.seeLine} →</span></div></a>`).join('');
+  const li = p => `<li><a href="proyecto?id=${pid(p)}">${esc(tr(p, 't'))}</a><small>${p.ini}–${p.fin} · ${esc(p.fin_)}</small></li>`;
+  const detail = ({ l, i, ppl, pr, pubs, where }) => `<section class="line"><div class="plate">${plateOrImg(l, i + 1)}</div><div>
+      <span class="mono mute">${S.lineOf(i + 1, L.length)}</span><h2 style="margin-top:8px" tabindex="-1">${esc(tr(l, 'nombre'))}</h2><p class="lede">${esc(tr(l, 'texto'))}</p>
       <div class="tags">${(tr(l, 'claves') || []).map(k => `<span class="tag">${esc(k)}</span>`).join('')}</div>
       <h3>${S.who} (${ppl.length})</h3><div class="ppl">${ppl.map(p => `<a class="tag" href="miembro?id=${p.id}">${esc(nCorto(p.m))}</a>`).join('')}</div>
-      ${pr.length ? `<h3>${S.activeP} (${pr.length})</h3><ul class="plist">${pr.map(p => `<li><a href="proyecto?id=${pid(p)}">${esc(tr(p, 't'))}</a><small>${p.ini}–${p.fin} · ${esc(p.fin_)}</small></li>`).join('')}</ul>` : ''}
+      ${pr.length ? `<h3>${S.activeP} (${pr.length})</h3><ul class="plist">${pr.slice(0, 5).map(li).join('')}</ul>${pr.length > 5 ? `<details class="more"><summary>${S.moreProj(pr.length - 5)}</summary><ul class="plist">${pr.slice(5).map(li).join('')}</ul></details>` : ''}` : ''}
       ${pubs.length ? `<h3>${S.recentPubs(pubs.length)}</h3><ul class="plist">${pubs.slice(0, 4).map(b => `<li><a href="${esc(pubHref(b))}">${esc(b.t)}</a><small>${b.a} · ${esc(b.r)}</small></li>`).join('')}</ul>` : ''}
       ${where.length ? `<p class="note" style="margin-top:16px">${S.workIn} ${esc([...new Set(where.map(g => pais(g.pais)))].join(', '))} · <a href="mapa?linea=${l.id}">${S.onMap}</a></p>` : ''}
-    </div></section>`; }).join('');
+    </div></section>`;
+  const title = document.title, show = first => {
+    const d = data.find(x => '#' + x.l.id === location.hash);
+    $('#lcards').hidden = !!d; $('#lnav').hidden = !d;
+    $('#lnav').innerHTML = d ? `<a class="chip back" href="#todas">← ${S.allLines}</a>` + L.map(l => `<a class="chip" href="#${l.id}"${l === d.l ? ' aria-current="true"' : ''}>${esc(tr(l, 'corto'))}</a>`).join('') : '';
+    $('#lines').innerHTML = d ? detail(d) : '';
+    document.title = d ? tr(d.l, 'nombre') + ' · TEG-UAM' : title;
+    $$('a[data-otro]').forEach(a => { a.href = a.href.split('#')[0] + (d ? location.hash : ''); });
+    if (d || !first) { scrollTo({ top: $('#main .band').getBoundingClientRect().top + scrollY - 60, behavior: 'instant' }); (d ? $('#lines h2') : $('#lcards a'))?.focus({ preventScroll: true }); }
+  };
+  addEventListener('hashchange', () => show(false)); show(true);
 },
 
 equipo() {
