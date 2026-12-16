@@ -397,7 +397,7 @@ lineas() {
     $('#lines').innerHTML = d ? detail(d) : '';
     document.title = d ? tr(d.l, 'nombre') + ' · TEG-UAM' : title;
     $$('a[data-otro]').forEach(a => { a.href = a.href.split('#')[0] + (d ? location.hash : ''); });
-    if (d || !first) { scrollTo({ top: $('#main .band').getBoundingClientRect().top + scrollY - 60, behavior: 'instant' }); (d ? $('#lines h2') : $('#lcards a'))?.focus({ preventScroll: true }); }
+    if (d || !first) { scrollTo({ top: $('#main .band').getBoundingClientRect().top + scrollY - 64, behavior: 'instant' }); (d ? $('#lines h2') : $('#lcards a'))?.focus({ preventScroll: true }); }
   };
   addEventListener('hashchange', () => show(false)); show(true);
 },
