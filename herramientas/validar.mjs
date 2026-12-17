@@ -32,7 +32,7 @@ const warn = (ref, msg) => avisos.push({ f: 'datos.js', line: lineaDe(ref), msg 
 
 if (!errores.length) {
   const W = D.win;
-  const listas = ['LINEAS', 'MIEMBROS', 'PROYECTOS', 'PUBLICACIONES', 'TESIS', 'LUGARES', 'NOVEDADES', 'OFERTAS', 'PREMIOS', 'ACTIVIDADES', 'ESTANCIAS', 'FINANCIADORES', 'COLABORADORES', 'GALERIA'];
+  const listas = ['LINEAS', 'MIEMBROS', 'PROYECTOS', 'PUBLICACIONES', 'TESIS', 'LUGARES', 'NOVEDADES', 'OFERTAS', 'PREMIOS', 'ACTIVIDADES', 'FINANCIADORES', 'COLABORADORES', 'GALERIA'];
   for (const k of listas) if (W[k] !== undefined && !Array.isArray(W[k])) err(`window.${k}`, `${k} debe ser una lista entre corchetes [ ... ].`);
   for (const k of ['LINEAS', 'MIEMBROS', 'PROYECTOS', 'PUBLICACIONES']) if (!Array.isArray(W[k])) err('', `Falta la lista ${k}: no se puede borrar la línea «window.${k} = [».`);
   const L = new Set((W.LINEAS || []).map(l => l.id));

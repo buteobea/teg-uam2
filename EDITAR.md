@@ -168,13 +168,6 @@ window.OFERTAS = [
 ];
 ```
 
-### Añadir un estudiante visitante o Erasmus → `ESTANCIAS`
-
-```js
-  { "quien": "Nombre Apellido", "origen": "Universidad (País)", "prog": "Erasmus+",
-    "fecha": "feb.–jun. 2027", "tema": "Tema de la estancia", "tema_en": "Topic" },
-```
-
 ### Añadir un lugar al mapa → `LUGARES`
 
 ```js

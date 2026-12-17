@@ -365,7 +365,7 @@ red() {
   if (!net.nInst) { $('#rnote').textContent = S.netEmpty; inst = false; }
   else $('#rnote').textContent = S.netNote(d);
   redraw(); let t, ancho = fig.clientWidth; new ResizeObserver(() => { if (fig.clientWidth === ancho) return; ancho = fig.clientWidth; clearTimeout(t); t = setTimeout(redraw, 200); }).observe(fig);
-  const top = Object.keys(net.iw).map(Number).sort((a, b) => net.iw[b] - net.iw[a]).slice(0, 15);
+  const top = Object.keys(net.iw).map(Number).sort((a, b) => net.iw[b] - net.iw[a]).slice(0, 25);
   $('#ilist').innerHTML = top.map(j => { const [n, c] = CI.instituciones[j]; return `<li><span>${esc(n)}</span><small>${flag(c)} ${esc(ctry(c))} · ${S.works(net.iw[j])}</small></li>`; }).join('');
   const cs = Object.entries(net.countries).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...cs.map(c => c[1]));
   $('#countries').innerHTML = cs.map(([c, n]) => `<div><span>${flag(c)} ${esc(ctry(c))}</span><i style="width:${Math.max(2, n / mx * 100)}%"></i><b>${n}</b></div>`).join('');
@@ -432,7 +432,7 @@ equipo() {
   function draw(anim) {
     const Wd = svg.clientWidth, H = svg.clientHeight; if (!Wd) return; const small = Wd < 520, cx = Wd / 2, cy = H / 2 + 6, R = Math.min(Wd, H) * (small ? .33 : .4);
     let s = `<g stroke="var(--rule)"><line x1="${cx - R * 1.15}" y1="${cy}" x2="${cx + R * 1.15}" y2="${cy}"/><line x1="${cx}" y1="${cy - R * 1.15}" x2="${cx}" y2="${cy + R * 1.15}"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke-dasharray="2 5"/></g>`;
-    if (!small) s += `<text x="${cx + R * 1.15}" y="${cy - 8}" text-anchor="end" class="mono" fill="var(--mute)" font-size="11">${S.axis1}</text><text x="${cx - 8}" y="${cy + R * 1.15}" text-anchor="end" class="mono" fill="var(--mute)" font-size="11">${S.axis2}</text>`;
+    if (!small) s += `<text x="${cx + R * 1.15}" y="${cy - 8}" text-anchor="end" class="mono" fill="var(--mute)" font-size="11">${S.axis1}</text><text x="${cx - 8}" y="${cy - R * 1.15 + 10}" text-anchor="end" class="mono" fill="var(--mute)" font-size="11">${S.axis2}</text>`;
     L.forEach((l, i) => { const x = cx + Math.cos(ang(i)) * R, y = cy + Math.sin(ang(i)) * R, on = !oLine || oLine === l.id, lx = cx + Math.cos(ang(i)) * (R + 14), ly = cy + Math.sin(ang(i)) * (R + 14), anc = Math.cos(ang(i)) > .3 ? 'start' : Math.cos(ang(i)) < -.3 ? 'end' : 'middle';
       s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${on ? 'var(--acc)' : 'var(--rule)'}" stroke-width="${oLine === l.id ? 2.2 : 1.3}" marker-end="url(#ar)"/><text x="${lx}" y="${ly + (Math.sin(ang(i)) > .3 ? 12 : Math.sin(ang(i)) < -.3 ? -4 : 4)}" text-anchor="${anc}" font-size="${small ? 11 : 13}" font-weight="650" fill="${on ? 'var(--text)' : 'var(--mute)'}" style="cursor:pointer" data-line="${l.id}">${esc(tr(l, 'corto'))}</text>`; });
     PTS.forEach(p => { const x = cx + p.x * R, y = cy + p.y * R, hit = (!oLine || p.ls.includes(oLine)) && (!oQ || norm(p.m.nombre).includes(oQ)), r = p.m.coord ? 7.5 : 5.5;
@@ -696,7 +696,6 @@ contacto() {
 
 ofertas() {
   pageArt('pastizales', 23);
-  $('#estancias').innerHTML = (W.ESTANCIAS || []).map(e => `<li><b>${esc(e.quien)}</b> · ${esc(tr(e, 'prog'))}<small>${esc(e.origen)} · ${esc(e.fecha)} · ${esc(tr(e, 'tema'))}</small></li>`).join('');
   const of = $('#ofertas');
   if (of) { let ft = ''; const tipos = [...new Set(OV.map(o => o.tipo))];
     const draw = () => { const l = OV.filter(o => !ft || o.tipo === ft); of.innerHTML = l.length ? l.map(offerCard).join('') : `<div class="offer empty"><h3>${S.offer}</h3><p class="mute" style="margin:6px 0 0">${S.offerTxt}</p></div>`; };
