@@ -63,6 +63,11 @@ jobs:
       - name: Generar las páginas desde paginas/
         if: steps.modo.outputs.modo == 'workflow'
         run: node herramientas/generar-paginas.mjs
+      - name: Una página por ficha (persona/ e investigacion/) e imagen para compartirla
+        if: steps.modo.outputs.modo == 'workflow'
+        run: |
+          pip install --quiet pillow fonttools brotli && python3 herramientas/tarjetas.py || echo "::warning::No se han podido crear las imágenes para compartir; se usa la general."
+          node herramientas/fichas.mjs
       - name: Mapa del sitio
         if: steps.modo.outputs.modo == 'workflow'
         run: node herramientas/sitemap.mjs "${{ steps.pages.outputs.base_url }}/"
@@ -70,7 +75,7 @@ jobs:
         if: steps.modo.outputs.modo == 'workflow'
         run: |
           mkdir _site
-          cp -r *.html *.js *.css *.xml resumenes.json robots.txt img lib en _site/ 2>/dev/null || true
+          cp -r *.html *.js *.css *.xml resumenes.json robots.txt img lib en persona investigacion _site/ 2>/dev/null || true
           [ -f CNAME ] && cp CNAME _site/ || true
           # Versión en los .js y .css para que los navegadores no usen una copia antigua tras cada cambio
           V=$(echo "${{ github.sha }}" | cut -c1-8)

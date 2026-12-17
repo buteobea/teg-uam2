@@ -116,6 +116,12 @@ Para que la comprobación bloquee la publicación hay que elegir, una sola vez, 
 Cada página lleva etiquetas Open Graph y Twitter: al pegar el enlace en WhatsApp, LinkedIn, X, Slack, etc. aparece una tarjeta con la imagen `img/compartir.jpg`, el título y la descripción. La dirección de la web está en `sitio` de `paginas/config.json`; si la web cambia de dominio, basta con cambiarla ahí.
 Para usar el dominio `teguam.es`: *Settings → Pages → Custom domain* y crear en el proveedor del dominio los registros DNS que indica GitHub.
 
+## Fichas de personas y proyectos
+
+Cada persona y cada proyecto tiene su propia página: `persona/nombre-apellido` e `investigacion/titulo-del-proyecto` (y las mismas en `en/`). No están en el repositorio: las crea `herramientas/fichas.mjs` al publicar, a partir de `datos.js`, y `herramientas/tarjetas.py` dibuja la imagen que sale al compartirlas. Las direcciones antiguas (`miembro?id=…`, `proyecto?id=…`) siguen funcionando. Para probarlas en local: `python3 herramientas/tarjetas.py && node herramientas/fichas.mjs`.
+
+En Equipo, el grupo (profesorado, posdoctorales…) sale del campo `puesto`. Si alguien queda en el que no es, añade `"grupo"` a su línea de `MIEMBROS`: 0 coordinación, 1 profesorado, 2 posdoctorales, 3 contratados, 4 predoctorales, 5 otros.
+
 ## Dependencias
 
 - D3 (`lib/d3-teg.min.js`, solo los módulos selection, force, drag y geo), contornos de países simplificados (`lib/mapa.json`, de `world-atlas@2.0.2`) y tipografías (Archivo e IBM Plex Mono): están en `lib/`, la web no pide nada a servidores de fuera.

@@ -432,3 +432,4 @@ a.badge.oa{text-decoration:none;min-height:24px;line-height:22px}
 .kpis:empty{min-height:62px}.chips:empty{min-height:40px}#chartnote:empty{min-height:3.2em}
 @media(max-width:560px){#mchips:empty{min-height:184px}#rchips:empty{min-height:136px}}
 #ofchips:empty{display:none}
+#people section+section{margin-top:34px}#people h2.h3{margin:14px 0 0;font-size:19px}#people h2 span{font-weight:500;font-size:15px;margin-left:4px}
