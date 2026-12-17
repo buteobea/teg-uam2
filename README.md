@@ -22,7 +22,8 @@ Los **textos fijos** de cada página (títulos, párrafos de la portada, contact
 | `galeria.html` | Galería de fotos de campo (aparece en el menú cuando hay fotos) |
 | `tesis.html` | Calendario de defensas y listado de tesis |
 | `novedades.html` | Novedades y presencia en medios |
-| `contacto.html` | Contacto, formación y ofertas de TFG/TFM/tesis |
+| `ofertas.html` | Ofertas abiertas (contratos, TFG, TFM, tesis, prácticas), formas de entrar en el grupo, formación y estancias |
+| `contacto.html` | Dirección, cómo llegar y coordinación |
 
 Todas las páginas existen también en inglés en `en/` (botón **EN/ES** del menú). Los textos de `datos.js` se traducen con los campos terminados en `_en` (`bio_en`, `resumen_en`, `t_en`…); si faltan, se muestra el texto en español.
 
@@ -105,6 +106,10 @@ Para que la comprobación bloquee la publicación hay que elegir, una sola vez, 
 ### Ofertas con formulario
 
 `.github/ISSUE_TEMPLATE/oferta.yml` es un formulario estandarizado (pestaña *Issues → New issue → Nueva oferta*). Al enviarlo, `.github/workflows/ofertas.yml` comprueba que quien lo envía tiene acceso al repositorio, convierte la oferta en una entrada de `OFERTAS` en `datos.js` (`herramientas/oferta-desde-issue.mjs`), la valida, la publica y responde en la issue. Editar la issue actualiza la oferta; cerrarla la retira. Las ofertas con fecha límite se ocultan solas al pasar el plazo.
+
+### Plazas de la UAM
+
+`.github/workflows/auto-ofertas-uam.yml` ejecuta `herramientas/auto-ofertas-uam.mjs` todos los lunes: lee las convocatorias abiertas de [empleo de la UAM](https://www.uam.es/uam/investigacion/ofertas-empleo), busca en los anexos las plazas cuyo investigador principal es miembro actual y las añade a `OFERTAS` con `"auto": "uam"`. Es semanal porque los plazos suelen durar unos 15 días. Si alguien del grupo aparece en un anexo pero no se puede leer la plaza, no se publica: se abre el aviso «Ofertas de la UAM: plazas del grupo por revisar».
 
 ### Vista previa al compartir
 

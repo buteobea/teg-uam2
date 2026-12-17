@@ -150,11 +150,13 @@ Normalmente **no hace falta**: se añaden solas cada dos semanas. Úsalo para li
 
 1. En el repositorio, abre la pestaña **Issues → New issue → «📢 Nueva oferta»** (o entra directamente en [este enlace](https://github.com/teg-uam/teg-uam/issues/new?template=oferta.yml); también está en la web, al final de «Ofertas abiertas»).
 2. Rellena los campos: tipo, título, descripción, una o dos líneas de investigación, quién dirige, correo, fecha límite (AAAA-MM-DD), inicio, duración, si es remunerada y un enlace a la convocatoria. Los campos en inglés son opcionales.
-3. Pulsa **Submit new issue**. En un par de minutos la oferta aparece en la web (Contacto → Ofertas abiertas, aviso en la portada y en la ficha de quien la dirige) y GitHub te deja un comentario confirmándolo. Si falta algo o la fecha está mal escrita, el comentario te dice qué corregir.
+3. Pulsa **Submit new issue**. En un par de minutos la oferta aparece en la web (página «Ofertas», aviso en la portada y en la ficha de quien la dirige) y GitHub te deja un comentario confirmándolo. Si falta algo o la fecha está mal escrita, el comentario te dice qué corregir.
 
 - **Corregirla:** en la issue, menú **···** → **Edit**, cambia lo que sea y guarda. La web se actualiza sola.
 - **Retirarla** (plaza cubierta): pulsa **Close issue**. Si pusiste fecha límite, también se oculta sola al día siguiente.
 - Solo publica automáticamente quien tiene acceso al repositorio. Si otra persona usa el formulario, no se publica nada.
+
+**Los contratos de la UAM salen solos.** Cada lunes se revisan las convocatorias de empleo de la UAM y se publican las plazas de gente del grupo, con su plazo. Se puede corregir el título o el texto en `datos.js`: el cambio se respeta. Para que una plaza no salga, añade su código a `excluir` en `herramientas/ofertas-uam.json`.
 
 **A mano**, si lo prefieres, en `datos.js`:
 

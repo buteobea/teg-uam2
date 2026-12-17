@@ -55,7 +55,7 @@ p{margin:0 0 1em;max-width:68ch}
 .prog{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--leaf)}
 #mbtn{display:none;background:none;border:1.5px solid currentColor;color:inherit;border-radius:999px;min-height:42px;padding:0 18px;font:inherit;font-weight:600;cursor:pointer}
 @media(max-width:1180px){.brand small{display:none}}
-@media(max-width:1240px){#mbtn{display:block}.nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--paper);color:var(--text);padding:10px max(5vw,18px) 18px;box-shadow:0 10px 24px rgba(0,0,0,.14)}.nav ul.open{display:flex}.nav ul a{font-size:17px;padding:12px}}
+@media(max-width:1320px){#mbtn{display:block}.nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--paper);color:var(--text);padding:10px max(5vw,18px) 18px;box-shadow:0 10px 24px rgba(0,0,0,.14)}.nav ul.open{display:flex}.nav ul a{font-size:17px;padding:12px}}
 
 /* ---------- cabecera de página interior ---------- */
 .phead{padding:calc(96px + clamp(28px,4.5vw,60px)) max(5vw,18px) clamp(32px,4vw,52px);background:var(--ink);color:#E9ECE1;position:relative;overflow:hidden}

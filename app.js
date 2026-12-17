@@ -22,7 +22,7 @@ const PAGE = document.body.dataset.page;
 
 /* ---------- textos de la interfaz ---------- */
 const S = {
- es: { nav: ['Líneas', 'Equipo', 'Proyectos', 'Dónde trabajamos', 'Publicaciones', 'Tesis', 'Novedades', 'Contacto'], menu: 'Menú', other: 'EN', otherT: 'English version',
+ es: { nav: ['Líneas', 'Equipo', 'Proyectos', 'Dónde trabajamos', 'Publicaciones', 'Tesis', 'Novedades', 'Ofertas', 'Contacto'], menu: 'Menú', other: 'EN', otherT: 'English version',
   brandSub: 'Ecología y Conservación de Ecosistemas Terrestres', explore: 'Explorar', where: 'Dónde estamos', staticSite: 'Web estática, sin cookies', stats: 'Estadísticas de visitas',
   footTxt: 'Grupo de Investigación de Ecología y Conservación de Ecosistemas Terrestres. Departamento de Ecología, Universidad Autónoma de Madrid.',
   researchers: 'investigadores', activeProj: 'proyectos activos', artsY: y => `artículos en ${y}`, countries: 'países con trabajo', copied: 'Cita copiada', copyFail: 'No se pudo copiar', copy: 'Copiar cita',
@@ -44,7 +44,7 @@ const S = {
   tipoPub: { art: 'Artículo', cap: 'Libro/capítulo', div: 'Divulgación', nota: 'Editorial/carta/nota', prensa: 'Prensa' },
   thReadK: 'tesis leídas recogidas', thOld: (n, y) => `${n} tesis leídas antes de ${y} aparecen solo en el listado.`, otherUni: 'en otras universidades', noDate: n => `${n} tesis en curso no tienen fecha prevista y no aparecen en el calendario.`, uam: 'UAM', otherU: 'Otras universidades', readF: 'Leídas', progF: 'En curso',
   noNews: 'Todavía no hay novedades.', offer: '¿Quieres hacer tu TFG, TFM o tesis con nosotros?', offerTxt: 'Ahora mismo no hay ofertas publicadas. Escribe a la coordinación o a quien trabaje en la línea que te interese: consulta el <a href="equipo">equipo</a> y las <a href="lineas">líneas</a>.' },
- en: { nav: ['Research', 'Team', 'Projects', 'Where we work', 'Publications', 'Theses', 'News', 'Contact'], menu: 'Menu', other: 'ES', otherT: 'Versión en español',
+ en: { nav: ['Research', 'Team', 'Projects', 'Where we work', 'Publications', 'Theses', 'News', 'Openings', 'Contact'], menu: 'Menu', other: 'ES', otherT: 'Versión en español',
   brandSub: 'Terrestrial Ecosystem Ecology and Conservation', explore: 'Explore', where: 'Where we are', staticSite: 'Static website, no cookies', stats: 'Visitor statistics',
   footTxt: 'Terrestrial Ecosystem Ecology and Conservation Research Group. Department of Ecology, Universidad Autónoma de Madrid.',
   researchers: 'researchers', activeProj: 'active projects', artsY: y => `papers in ${y}`, countries: 'countries we work in', copied: 'Citation copied', copyFail: 'Could not copy', copy: 'Copy citation',
@@ -186,7 +186,7 @@ const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0))
 const avatar = m => m.foto ? `<img src="${esc(asset(m.foto))}" alt="" loading="lazy" onerror="this.replaceWith('${esc(initials(m.nombre))}')">` : esc(initials(m.nombre));
 
 /* ---------- navegación y pie ---------- */
-const FILES = ['lineas', 'equipo', 'proyectos', 'mapa', 'publicaciones', 'tesis', 'novedades', 'contacto'];
+const FILES = ['lineas', 'equipo', 'proyectos', 'mapa', 'publicaciones', 'tesis', 'novedades', 'ofertas', 'contacto'];
 const NAV = FILES.map((f, i) => [f, S.nav[i]]);
 NAV.splice(5, 0, ['red', S.navRed]); if ((W.GALERIA || []).length) NAV.splice(8, 0, ['galeria', S.navGal]);
 const cur = { miembro: 'equipo', proyecto: 'proyectos' }[PAGE] || PAGE;
@@ -326,7 +326,7 @@ inicio() {
   if (f) $('#feat').innerHTML = `<div class="plate">${plate(f.linea, 11)}</div><div><span class="mono mute">${S.featured} · ${f.ini}–${f.fin}</span><h2 style="margin:10px 0 14px">${esc(tr(f, 't'))}</h2><p class="mute">${esc(tr(f, 'resumen') || f.fin_)}</p><div class="btns"><a class="btn" href="proyecto?id=${pid(f)}">${S.seeProj}</a><a class="btn ghost" href="proyectos">${S.allProj}</a></div></div>`;
   $('#lastnews').innerHTML = N.slice(0, 3).map((n, i) => newsCard(n, i)).join('');
   funders();
-  if (OV.length) $('#feat').closest('section').insertAdjacentHTML('afterend', `<section class="band tight"><div class="wrap offbar"><div><b>${S.ofHome(OV.length)}</b><span>${S.ofHomeTxt} ${[...new Set(OV.map(otipo))].join(' · ')}</span></div><a class="btn" href="contacto#ofertas">${S.ofSee} →</a></div></section>`);
+  if (OV.length) $('#feat').closest('section').insertAdjacentHTML('afterend', `<section class="band tight"><div class="wrap offbar"><div><b>${S.ofHome(OV.length)}</b><span>${S.ofHomeTxt} ${[...new Set(OV.map(otipo))].join(' · ')}</span></div><a class="btn" href="ofertas">${S.ofSee} →</a></div></section>`);
   const nfig = $('#hnet'); if (nfig && window.d3) { const net = buildNet(24); if (net.nInst) { drawNet(nfig, net, { small: true }); $('#hnetk').innerHTML = [[net.nInst, S.netInst], [Object.keys(net.countries).length, S.netCountries], [net.pairs, S.netPairs]].map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join(''); } else nfig.closest('section')?.remove(); }
 },
 
@@ -460,7 +460,7 @@ miembro() {
       ${links.length ? `<div class="tags">${links.map(l => `<a class="tag" href="${esc(l[0])}">${l[1]} ↗</a>`).join('')}</div>` : ''}
       ${own.length ? `<h2 class="h3" style="margin-top:24px">${S.ownTh}</h2><ul class="plist">${own.map(thItem).join('')}</ul>` : ''}
       ${pr.length ? `<h2 class="h3" style="margin-top:24px">${S.projects}</h2><ul class="plist">${pr.map(x => `<li><a href="proyecto?id=${pid(x)}">${esc(tr(x, 't'))}</a><small>${x.ini}–${x.fin} · ${esc(x.fin_)}${active(x) ? ' · ' + S.ongoing : ''}</small></li>`).join('')}</ul>` : ''}
-      ${(() => { const mo = OV.filter(o => signs(m, o.dirige) || [nCorto(m), m.nombre.split(' ').slice(0, 2).join(' ')].some(x => norm(o.dirige || '').includes(norm(x)))); return mo.length ? `<h2 class="h3" style="margin-top:24px">${S.ofMine(mo.length)}</h2><ul class="plist">${mo.map(o => `<li><a href="contacto#ofertas">${esc(tr(o, 't'))}</a><small>${esc(otipo(o))}${o.plazo ? ' · ' + S.ofDeadline + ' ' + fdate(o.plazo) : ''}</small></li>`).join('')}</ul>` : ''; })()}
+      ${(() => { const mo = OV.filter(o => signs(m, o.dirige) || [nCorto(m), m.nombre.split(' ').slice(0, 2).join(' ')].some(x => norm(o.dirige || '').includes(norm(x)))); return mo.length ? `<h2 class="h3" style="margin-top:24px">${S.ofMine(mo.length)}</h2><ul class="plist">${mo.map(o => `<li><a href="ofertas">${esc(tr(o, 't'))}</a><small>${esc(otipo(o))}${o.plazo ? ' · ' + S.ofDeadline + ' ' + fdate(o.plazo) : ''}</small></li>`).join('')}</ul>` : ''; })()}
       ${(() => { const dm = DA.filter(x => (x.miembros || []).includes(m.nombre)); return dm.length ? `<h2 class="h3" style="margin-top:24px">${S.dataMine(dm.length)}</h2><div class="plist">${dm.map(dataHTML).join('')}</div>` : ''; })()}
       ${th.length ? `<h2 class="h3" style="margin-top:24px">${S.dirTh(th.length)}</h2><ul class="plist">${th.map(thItem).join('')}</ul>` : ''}
     </div>
@@ -668,16 +668,20 @@ novedades() {
 },
 
 contacto() {
+  if (location.hash === '#ofertas') { location.replace('ofertas'); return; } // dirección antigua de las ofertas
   pageArt('evaluacion', 20);
   $('#coord').innerHTML = M.filter(m => m.coord).map(m => `<a class="person c" href="miembro?id=${slug(m.nombre)}"><span class="av">${avatar(m)}</span><div><b>${esc(m.nombre)}</b><span>${esc(email(m))}</span></div></a>`).join('');
+},
+
+ofertas() {
+  pageArt('pastizales', 23);
   $('#estancias').innerHTML = (W.ESTANCIAS || []).map(e => `<li><b>${esc(e.quien)}</b> · ${esc(tr(e, 'prog'))}<small>${esc(e.origen)} · ${esc(e.fecha)} · ${esc(tr(e, 'tema'))}</small></li>`).join('');
   const of = $('#ofertas');
   if (of) { let ft = ''; const tipos = [...new Set(OV.map(o => o.tipo))];
     const draw = () => { const l = OV.filter(o => !ft || o.tipo === ft); of.innerHTML = l.length ? l.map(offerCard).join('') : `<div class="offer empty"><h3>${S.offer}</h3><p class="mute" style="margin:6px 0 0">${S.offerTxt}</p></div>`; };
     if (tipos.length > 1) { $('#ofchips').innerHTML = [['', S.ofAll]].concat(tipos.map(t => [t, otipo({ tipo: t })])).map(c => `<button class="chip" data-t="${esc(c[0])}" aria-pressed="${c[0] === ft}">${esc(c[1])}</button>`).join('');
       $('#ofchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; ft = b.dataset.t; $$('#ofchips .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); }); }
-    draw(); $('#ofpost').innerHTML = S.ofPost(`https://github.com/${REPO}/issues/new?template=oferta.yml`);
-    if (location.hash === '#ofertas') $('#ofertas-sec').scrollIntoView(); }
+    draw(); $('#ofpost').innerHTML = S.ofPost(`https://github.com/${REPO}/issues/new?template=oferta.yml`); }
 }
 };
 

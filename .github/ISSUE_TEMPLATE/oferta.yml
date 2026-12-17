@@ -1,5 +1,5 @@
 name: "📢 Nueva oferta (TFG, TFM, tesis, prácticas, contrato…)"
-description: Rellena este formulario y la oferta aparecerá sola en la web del grupo, en «Contacto → Ofertas abiertas».
+description: Rellena este formulario y la oferta aparecerá sola en la web del grupo, en la página «Ofertas».
 title: "[Oferta] "
 labels: ["oferta"]
 body:

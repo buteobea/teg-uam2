@@ -60,7 +60,7 @@ export function main(env = process.env) {
   const i = lista.findIndex(x => x.issue === n);
   if (i >= 0) lista[i] = o; else lista.unshift(o);
   fs.writeFileSync(F, escribirOfertas(src, lista));
-  return `✅ Oferta ${i >= 0 ? 'actualizada' : 'publicada'}. Aparecerá en la web (Contacto → Ofertas abiertas) en un par de minutos.${o.plazo ? ` Se ocultará sola después del ${o.plazo}.` : ''} Para retirarla antes, cierra esta issue.`;
+  return `✅ Oferta ${i >= 0 ? 'actualizada' : 'publicada'}. Aparecerá en la web (página «Ofertas») en un par de minutos.${o.plazo ? ` Se ocultará sola después del ${o.plazo}.` : ''} Para retirarla antes, cierra esta issue.`;
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   try { console.log(main()); } catch (e) { console.log('ERROR: ' + e.message); process.exitCode = 1; }

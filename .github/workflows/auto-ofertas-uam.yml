@@ -1,0 +1,31 @@
+# Ofertas de contrato de la UAM — todos los lunes. Explicación completa al principio de herramientas/auto-ofertas-uam.mjs.
+# Se puede lanzar a mano: pestaña Actions → «Ofertas de la UAM» → Run workflow.
+name: "Ofertas de la UAM"
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+    env:
+      SALIDA: /tmp/teg-auto
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar el lector de PDF
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils
+      - name: "Ofertas de la UAM"
+        run: node herramientas/auto-ofertas-uam.mjs
+      - name: Comprobar datos.js
+        run: node herramientas/validar.mjs
+      - uses: ./.github/actions/guardar
+        with:
+          mensaje: "Ofertas de la UAM"
+          etiqueta: "revisar-ofertas"
+          titulo: "Ofertas de la UAM: plazas del grupo por revisar"

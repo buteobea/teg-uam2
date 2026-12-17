@@ -18,8 +18,8 @@
     "home": "",
     "contacta": "contacto",
     "find-us": "contacto",
-    "formacion": "contacto",
-    "training": "contacto",
+    "formacion": "ofertas",
+    "training": "ofertas",
     "investigacion": "lineas",
     "research": "lineas",
     "miembros": "equipo",
@@ -99,7 +99,7 @@
     "vias-pecuarias-madrid": "proyecto?id=vias-pecuarias-de-la-comunidad-de-madrid-funcionamiento-ecologico-y-escenarios-f",
     "drove-roads-in-the-madrid-region-ecological-functions-and-future-scenarios": "proyecto?id=vias-pecuarias-de-la-comunidad-de-madrid-funcionamiento-ecologico-y-escenarios-f"
   };
-  var PAGINAS = ["contacto", "equipo", "lineas", "mapa", "miembro", "proyecto", "proyectos", "red", "publicaciones", "tesis", "novedades", "galeria"];
+  var PAGINAS = ["contacto", "ofertas", "equipo", "lineas", "mapa", "miembro", "proyecto", "proyectos", "red", "publicaciones", "tesis", "novedades", "galeria"];
   var partes = location.pathname.toLowerCase().split('/').filter(Boolean);
   var en = partes[0] === 'en' && !!partes.shift() || /^(home-2|find-us|training|research|members|projects|scientific-papers)$/.test(partes[0] || '');
   var fin = partes[partes.length - 1] || '', base = fin.replace(/\.html$/, ''), destino = null;
