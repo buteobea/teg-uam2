@@ -784,7 +784,8 @@ async function drawNet(fig, net, opts = {}) {
   const focus = (n, ev) => { const s = nb(n); N2.classed('dim', d => !s.has(d.id)); L2.classed('dim', l => l.source.id !== n.id && l.target.id !== n.id).classed('hl', l => l.source.id === n.id || l.target.id === n.id);
     const ws = links.filter(l => l.source.id === n.id || l.target.id === n.id).sort((a, b) => b.w - a.w).slice(0, 4).map(l => { const o = l.source.id === n.id ? l.target : l.source; return `${esc(isM(o) ? o.m.nombre : o.name)} · ${l.w}`; });
     tip.innerHTML = `<b>${esc(isM(n) ? n.m.nombre : n.name)}</b><span>${isM(n) ? S.pubsN(n.pubs) : flag(n.c) + ' ' + esc(ctry(n.c)) + ' · ' + S.works(n.pubs)}</span>${ws.length ? `<small>${ws.join('<br>')}</small>` : ''}`;
-    tip.hidden = false; const bx = fig.getBoundingClientRect(); const x = n.x / Wd * bx.width, y = n.y / H * bx.height; tip.style.left = Math.min(bx.width - 250, x + 14) + 'px'; tip.style.top = Math.max(0, y - 10) + 'px'; };
+    tip.hidden = false; const bx = fig.getBoundingClientRect(); const x = n.x / Wd * bx.width, y = n.y / H * bx.height; const tw = tip.offsetWidth, th = tip.offsetHeight, sep = r(n) + 10; /* siempre dentro del recuadro: si no cabe a la derecha, a la izquierda; si no cabe abajo, más arriba */
+    tip.style.left = Math.max(4, x + sep + tw <= bx.width - 4 ? x + sep : x - sep - tw) + 'px'; tip.style.top = Math.max(4, Math.min(bx.height - th - 4, y - 10)) + 'px'; };
   const blur = () => { N2.classed('dim', false); L2.classed('dim', false).classed('hl', false); tip.hidden = true; };
   N2.on('mouseenter focusin', (ev, n) => focus(n, ev)).on('mouseleave focusout', blur);
   if (line) N2.classed('dim', n => !(isM(n) && mLines(n.m).includes(line)));
