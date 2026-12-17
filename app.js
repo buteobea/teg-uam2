@@ -115,7 +115,7 @@ const mdLite = s => { const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</
     if (l) out.push(`<p>${inl(l)}</p>`); }
   if (list) out.push(`</${list.tag}>`); return out.join(''); };
 function offerCard(o) {
-  const days = o.plazo ? Math.ceil((new Date(o.plazo + 'T23:59') - new Date()) / 864e5) : null;
+  const days = o.plazo ? Math.floor((new Date(o.plazo + 'T23:59') - new Date()) / 864e5) : null;
   const rem = EN ? ({ 'Sí': 'Yes', 'No': 'No', 'Depende de la convocatoria': 'Depends on the call' }[o.remunerada] || o.remunerada) : o.remunerada;
   const isoD = d => /^\d{4}-\d{2}-\d{2}$/.test(d) ? fdate(d) : esc(d), jor = EN ? ({ completa: 'full time', parcial: 'part time' }[o.jornada] || o.jornada) : o.jornada && 'jornada ' + o.jornada;
   const rows = [[S.ofReq, o.requisitos && mdLite(tr(o, 'requisitos'))], [o.tipo === 'Contrato' ? S.ofPI : S.ofDir, o.dirige && linkPeople(o.dirige)], [S.ofStart, o.inicio && isoD(o.inicio)], [S.ofEnd, o.fin && isoD(o.fin)], [S.ofDur, o.duracion && esc(o.duracion)], [S.ofSal, o.salario && S.ofEur(o.salario) + (jor ? ' · ' + esc(jor) : '')], [S.ofPaid, rem && esc(rem)], [S.ofCode, o.plaza && esc(o.plaza)]].filter(r => r[1]);
