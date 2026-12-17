@@ -28,6 +28,9 @@ const fichas = [
 ];
 for (const d of ['persona', 'investigacion', 'en/persona', 'en/investigacion']) { fs.rmSync(path.join(RAIZ, d), { recursive: true, force: true }); fs.mkdirSync(path.join(RAIZ, d), { recursive: true }); }
 const cambia = (h, re, v) => { if (!re.test(h)) throw new Error('fichas.mjs: la plantilla ha cambiado y no se encuentra ' + re); return h.replace(re, () => v); };
+// dirección anterior de quien ha cambiado de nombre en la web («antes» en MIEMBROS): lleva a la nueva
+for (const m of W.MIEMBROS || []) if (m.antes) for (const p of ['', 'en/']) { const u = `${SITE}${p}persona/${slug(m.nombre)}`;
+  fs.writeFileSync(path.join(RAIZ, p, 'persona', slug(m.antes) + '.html'), `<!DOCTYPE html><html lang="${p ? 'en' : 'es'}"><head><meta charset="utf-8"><title>${esc(m.nombre)} · TEG-UAM</title><link rel="canonical" href="${u}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${slug(m.nombre)}"></head><body><a href="${slug(m.nombre)}">${esc(m.nombre)}</a></body></html>\n`); }
 const vistas = new Set(); let n = 0;
 for (const f of fichas) {
   const ruta = `${f.dir}/${f.id}`; if (vistas.has(ruta)) continue; vistas.add(ruta);

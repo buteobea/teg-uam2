@@ -122,6 +122,12 @@ Cada persona y cada proyecto tiene su propia página: `persona/nombre-apellido` 
 
 En Equipo, el grupo (profesorado, posdoctorales…) sale del campo `puesto`. Si alguien queda en el que no es, añade `"grupo"` a su línea de `MIEMBROS`: 0 coordinación, 1 profesorado, 2 posdoctorales, 3 contratados, 4 predoctorales, 5 otros.
 
+## Qué se aligera al publicar
+
+`herramientas/optimizar.mjs` prepara la copia que se publica, sin tocar los archivos del repositorio: las páginas que no muestran publicaciones cargan `datos-base.js` (`datos.js` sin ellas), los resúmenes se parten en trozos pequeños, las listas usan miniaturas de las fotos y el código se compacta. Si una página nueva necesita las publicaciones, no la añadas a `SIN_PUB`.
+
+Si alguien cambia de nombre en la web, escribe el nombre nuevo en `"nombre"` y el de antes en `"antes"`: su dirección antigua llevará a la nueva. Cámbialo también en `herramientas/autores-openalex.json`.
+
 ## Dependencias
 
 - D3 (`lib/d3-teg.min.js`, solo los módulos selection, force, drag y geo), contornos de países simplificados (`lib/mapa.json`, de `world-atlas@2.0.2`) y tipografías (Archivo e IBM Plex Mono): están en `lib/`, la web no pide nada a servidores de fuera.

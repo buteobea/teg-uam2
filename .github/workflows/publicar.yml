@@ -77,6 +77,8 @@ jobs:
           mkdir _site
           cp -r *.html *.js *.css *.xml resumenes.json robots.txt img lib en persona investigacion _site/ 2>/dev/null || true
           [ -f CNAME ] && cp CNAME _site/ || true
+          npm install --global --silent esbuild@0.25.0 || true
+          node herramientas/optimizar.mjs _site
           # Versión en los .js y .css para que los navegadores no usen una copia antigua tras cada cambio
           V=$(echo "${{ github.sha }}" | cut -c1-8)
           find _site -name '*.html' -print0 | xargs -0 sed -i -E "s#(src|href)=\"((\.\./)?[a-z-]+\.(js|css))\"#\1=\"\2?v=$V\"#g"

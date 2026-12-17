@@ -1,4 +1,4 @@
-"""Crea la imagen que sale al compartir la ficha de cada persona (1200×630, foto + nombre + puesto), en img/tarjetas/.
+"""Crea la imagen que sale al compartir la ficha de cada persona (1200×630, foto + nombre + puesto), en img/tarjetas/, y las miniaturas de las fotos.
 Se ejecuta sola al publicar. Para probarlo: pip install pillow fonttools brotli && python3 herramientas/tarjetas.py"""
 import io, json, pathlib, subprocess
 from fontTools.ttLib import TTFont
@@ -49,4 +49,9 @@ for p in personas:
         xt = 500 + caja.width + 22
         for k, l in enumerate(lineas(d, pie, letra(22, 600), 1150 - xt)[:2] + ['Universidad Autónoma de Madrid']): d.text((xt, 506 + k * 27), l, font=letra(22, 600 if l != 'Universidad Autónoma de Madrid' else 400), fill='#D6DBCB')
         im.save(SAL / f"{p['id']}{suf}.jpg", quality=84, optimize=True, progressive=True)
+# miniaturas de las fotos para las listas (se ven a 44 px)
+(SAL / 'mini').mkdir(exist_ok=True)
+for p in personas:
+    f = RAIZ / p['foto'] if p['foto'] else None
+    if f and f.exists(): ImageOps.fit(ImageOps.exif_transpose(Image.open(f)).convert('RGB'), (132, 132), Image.LANCZOS).save(SAL / 'mini' / f'{f.stem}.webp', quality=80, method=6)
 print(f'✓ {len(personas) * 2} imágenes para compartir')
