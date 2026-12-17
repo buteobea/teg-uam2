@@ -151,12 +151,13 @@ const ctry = (() => { try { const dn = new Intl.DisplayNames([EN ? 'en' : 'es'],
 const flag = c => /^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c].map(x => 0x1F1E6 + x.charCodeAt(0) - 65)) : '';
 /* red de colaboraciones: miembros (con publicaciones) e instituciones coautoras */
 let QUIEN; /* qué miembros firman cada publicación: se calcula una sola vez por página */
+const SIN_PAIS = new Set(['IL']); /* países que no se muestran en la red de colaboraciones */
 function buildNet(maxInst = 36) {
   QUIEN ||= B.map(b => MALL.flatMap((m, i) => signs(m, b.au) ? [i] : []));
   const mem = MALL.map(m => ({ m, id: slug(m.nombre), pubs: 0, kind: m.antiguo ? 'old' : 'mem' })), pair = {}, mi = {}, iw = {};
   B.forEach((b, i) => { const who = QUIEN[i].map(j => mem[j]); who.forEach(x => x.pubs++);
     for (let a = 0; a < who.length; a++) for (let c = a + 1; c < who.length; c++) { const k = who[a].id + '|' + who[c].id; pair[k] = (pair[k] || 0) + 1; }
-    const o = ciOf(b); if (!o) return; for (const j of o[1]) { iw[j] = (iw[j] || 0) + 1; for (const x of who) { const k = x.id + '|' + j; mi[k] = (mi[k] || 0) + 1; } } });
+    const o = ciOf(b); if (!o) return; for (const j of o[1]) { if (SIN_PAIS.has((CI.instituciones[j] || [])[1])) continue; iw[j] = (iw[j] || 0) + 1; for (const x of who) { const k = x.id + '|' + j; mi[k] = (mi[k] || 0) + 1; } } });
   const nodes = mem.filter(x => x.pubs > 0);
   const top = Object.keys(iw).map(Number).sort((a, b) => iw[b] - iw[a]).slice(0, maxInst).filter(j => iw[j] >= 3);
   const inst = top.map(j => { const [n, c, t] = CI.instituciones[j] || ['?', '', '']; return { j, id: 'i' + j, name: n, c, t, pubs: iw[j], kind: c === 'ES' ? 'es' : 'intl' }; });
@@ -611,13 +612,13 @@ publicaciones() {
     $('#datosnote').textContent = S.dataTxt(fmtDate((W.DATOS_ABIERTOS || {}).fecha)); $('#dmore').addEventListener('click', () => { dn += 5; dd(); }); dd(); } else $('#datossec')?.closest('section')?.remove(); }
   const years = [...new Set(B.map(b => b.a))].sort((a, b) => b - a);
   $('#by').innerHTML = `<option value="">${S.allY}</option>` + years.map(y => `<option>${y}</option>`).join('');
-  let shown = 15;
+  let shown = 10;
   const draw = () => { const q = norm($('#bq').value), y = $('#by').value, t = $('#bt').value, oa = $('#boa').checked;
-    const list = B.map((b, i) => ({ b, i })).filter(({ b }) => (!y || String(b.a) === y) && (!t || b.tipo === t) && (!oa || b.oa) && (!q || norm([b.au, b.t, b.r].join(' ')).includes(q))).sort($('#bs')?.value === 'c' ? (a, b) => (cites(b.b) ?? -1) - (cites(a.b) ?? -1) || b.b.a - a.b.a : (a, b) => b.b.a - a.b.a);
+    const list = B.map((b, i) => ({ b, i })).filter(({ b }) => (!y || String(b.a) === y) && (!t || b.tipo === t) && (!oa || oaOf(b)) && (!q || norm([b.au, b.t, b.r].join(' ')).includes(q))).sort($('#bs')?.value === 'c' ? (a, b) => (cites(b.b) ?? -1) - (cites(a.b) ?? -1) || b.b.a - a.b.a : (a, b) => b.b.a - a.b.a);
     $('#bcount').textContent = S.nPubs(list.length);
     $('#pubs').innerHTML = list.slice(0, shown).map(x => pubHTML(x.b, x.i)).join('') || `<p class="empty">${S.noPub}</p>`;
     $('#bmore').style.display = list.length > shown ? '' : 'none'; };
-  ['#bq', '#by', '#bt', '#boa', '#bs'].forEach(id => $(id)?.addEventListener('input', () => { shown = 15; draw(); }));
+  ['#bq', '#by', '#bt', '#boa', '#bs'].forEach(id => $(id)?.addEventListener('input', () => { shown = 10; draw(); }));
   $('#bmore').addEventListener('click', () => { shown += 20; draw(); });
   draw();
 },
@@ -664,12 +665,12 @@ tesis() {
     const add = (k, tit, arr) => { if (arr.length) G.push({ k, tit, arr }); };
     const cur = list.filter(t => t.estado === 'curso'), lei = list.filter(t => t.estado !== 'curso');
     [...new Set(cur.map(tYear))].sort((a, b) => (a ?? 9999) - (b ?? 9999)).forEach(y => add('c' + y, y ? S.tGroupC(y) : S.tNoDate, cur.filter(t => tYear(t) === y)));
-    const per = t => { const y = tYear(t); return !y || y >= Y0 ? y : y >= 2010 ? `2010–${Y0 - 1}` : `${Math.floor(y / 10) * 10}–${Math.floor(y / 10) * 10 + 9}`; }; // antes de 2018, por décadas
+    const per = t => { const y = tYear(t); const d = Math.floor(y / 10) * 10; return !y || y >= 2020 ? y : `${d}–${d + 9}`; }; // antes de 2020, por décadas
     [...new Set(lei.map(per))].sort((a, b) => parseInt(b ?? 0) - parseInt(a ?? 0)).forEach(y => add('l' + y, y ? S.tGroupL(y) : S.tNoDate, lei.filter(t => per(t) === y)));
     const gc = G.filter(g => g.k[0] === 'c'), gl = G.filter(g => g.k[0] === 'l');
     if (!G.some(g => g.k === selC)) selC = null; if (!G.some(g => g.k === selL)) selL = null;
     // en curso y leídas: un rectángulo por año; al pulsarlo se abren sus tesis debajo
-    const bloque = (tit, gs, sel) => gs.length ? `<div class="tleidas"><h3 class="h3">${tit}</h3><div class="ttiles">${gs.map(g => `<button class="ttile" data-k="${g.k}" aria-pressed="${g.k === sel}">${/null$/.test(g.k) ? `<b style="font-size:20px;white-space:nowrap;line-height:1.3">${S.noDateShort}</b>` : `<b${g.k.length > 5 ? ' style="font-size:17px;white-space:nowrap;line-height:1.5"' : ''}>${g.k.slice(1)}</b>`}<span class="mono">${S.thN(g.arr.length)}</span></button>`).join('')}</div>`
+    const bloque = (tit, gs, sel) => gs.length ? `<div class="tleidas"><h3 class="h3">${tit}</h3>${[gs.filter(g => !/–/.test(g.k)), gs.filter(g => /–/.test(g.k))].filter(a => a.length).map(a => `<div class="ttiles${/–/.test(a[0].k) ? ' dec' : ''}">${a.map(g => `<button class="ttile" data-k="${g.k}" aria-pressed="${g.k === sel}">${/null$/.test(g.k) ? `<b style="font-size:20px;white-space:nowrap;line-height:1.3">${S.noDateShort}</b>` : `<b>${g.k.slice(1)}</b>`}<span class="mono">${S.thN(g.arr.length)}</span></button>`).join('')}</div>`).join('')}`
       + (sel ? `<div class="tl" style="margin-top:14px">${gs.find(g => g.k === sel).arr.map(item).join('')}</div>` : `<p class="note" style="margin-top:10px">${S.pickYear}</p>`) + '</div>' : '';
     $('#tl').innerHTML = (G.length ? '' : `<p class="empty">${S.noThesis}</p>`) + bloque(S.progExp, gc, selC) + bloque(S.readF, gl, selL);
   };
@@ -719,8 +720,9 @@ function funders() {
   el.innerHTML = F.map(tile).join('');
   const C = W.COLABORADORES || [], cl = $('#collabs');
   if (cl) cl.innerHTML = C.map(c => { const inner = `<b>${esc(tr(c, 'n'))}</b><span class="mono">${esc(pais(c.pais || ''))}</span>`; return c.url ? `<a class="fund col" href="${esc(c.url)}">${inner}</a>` : `<div class="fund col">${inner}</div>`; }).join('');
+  if (!$('#collabtxt')) return;
   const net = buildNet(), nc = Object.keys(net.countries).length;
-  if ($('#collabtxt') && net.nInst) $('#collabtxt').innerHTML = `${S.collabsTxt(net.nInst, nc)} <a href="red">${S.seeNet} →</a>`;
+  if (net.nInst) $('#collabtxt').innerHTML = `${S.collabsTxt(net.nInst, nc)} <a href="red">${S.seeNet} →</a>`;
 }
 /* ---------- dibujo de la red (d3) ---------- */
 async function drawNet(fig, net, opts = {}) {
@@ -733,45 +735,61 @@ async function drawNet(fig, net, opts = {}) {
   const links = net.links.filter(l => ids.has(l.source) && ids.has(l.target)).map(l => ({ ...l }));
   const deg = new Set(links.flatMap(l => [l.source, l.target])); nodes = nodes.filter(n => deg.has(n.id));
   const topI = new Set(nodes.filter(n => !(n.kind === 'mem' || n.kind === 'old')).sort((a, b) => b.pubs - a.pubs).slice(0, opts.small ? 0 : 7).map(n => n.id));
-  const r = n => n.kind === 'mem' || n.kind === 'old' ? 4 + Math.sqrt(n.pubs) * 1.7 : 3 + Math.sqrt(n.pubs) * 1.4;
-  const sim = d3.forceSimulation(nodes)
-    .force('link', d3.forceLink(links).id(d => d.id).distance(l => l.kind === 'mm' ? 60 : 130).strength(l => l.kind === 'mm' ? Math.min(.9, .12 + l.w * .06) : .04))
-    .force('charge', d3.forceManyBody().strength(n => n.kind === 'mem' || n.kind === 'old' ? -260 : -110))
-    .force('x', d3.forceX(Wd / 2).strength(.04)).force('y', d3.forceY(H / 2).strength(.06 * Wd / H))
-    .force('collide', d3.forceCollide(n => r(n) + 3)).stop();
+  /* personas dentro, repartidas por todo el hueco; instituciones en un anillo alrededor */
+  const isM = n => n.kind === 'mem' || n.kind === 'old', esc1 = Math.max(.6, Math.min(1, Math.sqrt(Wd * H) / 720));
+  const r = n => (isM(n) ? 4 + Math.sqrt(n.pubs) * 1.35 : 3 + Math.sqrt(n.pubs) * .85) * esc1;
+  const pers = nodes.filter(isM), inst = nodes.filter(n => !isM(n)), lm = links.filter(l => l.kind === 'mm').map(l => ({ ...l }));
+  const cx = Wd / 2, cy = H / 2, RX = Wd / 2 - 20 * esc1, RY = H / 2 - 20 * esc1, hueco = inst.length ? (opts.small ? 34 : 58) * esc1 : 14, rx = RX - hueco, ry = RY - hueco;
+  const sim = d3.forceSimulation(pers)
+    .force('link', d3.forceLink(lm).id(d => d.id).distance(l => 70 + 90 / Math.sqrt(l.w)).strength(l => Math.min(.5, .03 + l.w * .012)))
+    .force('charge', d3.forceManyBody().strength(-420)).force('x', d3.forceX(cx).strength(.05)).force('y', d3.forceY(cy).strength(.05)).stop();
   /* en tramos cortos, para que la página siga respondiendo mientras se calcula */
-  for (let i = 0, t = performance.now(); i < 320; i++) { sim.tick(); if (performance.now() - t > 12) { await new Promise(r => setTimeout(r)); if (fig._turno !== turno) return; t = performance.now(); } }
-  // encajar en el recuadro
-  const q = (a, f) => { const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.max(0, Math.round(f * (s.length - 1))))]; };
-  const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y), x0 = q(xs, .03), x1 = q(xs, .97), y0 = q(ys, .03), y1 = q(ys, .97);
-  const k = Math.min((Wd - 90) / Math.max(1, x1 - x0), (H - 70) / Math.max(1, y1 - y0), 2), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  nodes.forEach(n => { n.x = Math.max(18, Math.min(Wd - 18, Wd / 2 + (n.x - cx) * k)); n.y = Math.max(18, Math.min(H - 18, H / 2 + (n.y - cy) * k)); });
+  const pasos = async (sm, n, tras) => { for (let i = 0, t = performance.now(); i < n; i++) { sm.tick(); tras?.(); if (performance.now() - t > 12) { await new Promise(r => setTimeout(r)); if (fig._turno !== turno) return false; t = performance.now(); } } return true; };
+  if (!await pasos(sim, 260)) return;
+  // se conserva la dirección de cada persona y se reparte la distancia al centro, para que nadie quede amontonado
+  const mx = pers.reduce((a, n) => a + n.x, 0) / (pers.length || 1), my = pers.reduce((a, n) => a + n.y, 0) / (pers.length || 1);
+  pers.map(n => ({ n, d: Math.hypot(n.x - mx, n.y - my), a: Math.atan2(n.y - my, n.x - mx) })).sort((a, b) => a.d - b.d)
+    .forEach(({ n, a }, k, L) => { const d = Math.sqrt((k + .5) / L.length); n.x = cx + Math.cos(a) * d * rx; n.y = cy + Math.sin(a) * d * ry; n.vx = n.vy = 0; });
+  const dentro = () => pers.forEach(n => { const u = (n.x - cx) / rx, v = (n.y - cy) / ry, d = Math.hypot(u, v); if (d > 1) { n.x = cx + u / d * rx; n.y = cy + v / d * ry; } });
+  const sep = d3.forceSimulation(pers).force('collide', d3.forceCollide(n => r(n) + (opts.small ? 7 : 15) * esc1).strength(.7)).force('charge', d3.forceManyBody().strength(-30 * esc1).distanceMax(140)).stop();
+  if (!await pasos(sep, 140, dentro)) return;
+  // cada institución, lo más cerca posible de las personas con las que firma
+  const pid_ = Object.fromEntries(pers.map(n => [n.id, n]));
+  inst.forEach(n => { let x = 0, y = 0, w = 0; links.forEach(l => { if (l.target === n.id && pid_[l.source]) { const p = pid_[l.source]; x += (p.x - cx) / rx * l.w; y += (p.y - cy) / ry * l.w; w += l.w; } }); n._a = Math.atan2(y / (w || 1), x / (w || 1)); });
+  inst.sort((a, b) => a._a - b._a);
+  const paso = 2 * Math.PI / (inst.length || 1), giro = Math.atan2(inst.reduce((a, n, k) => a + Math.sin(n._a - k * paso), 0), inst.reduce((a, n, k) => a + Math.cos(n._a - k * paso), 0));
+  inst.forEach((n, k) => { n.x = cx + Math.cos(giro + k * paso) * RX; n.y = cy + Math.sin(giro + k * paso) * RY; });
+  const por = Object.fromEntries(nodes.map(n => [n.id, n])); links.forEach(l => { l.source = por[l.source]; l.target = por[l.target]; });
   const col = n => ({ mem: 'var(--olive)', old: 'var(--mute)', es: 'var(--straw)', intl: 'var(--red)' }[n.kind]);
   const gl = svg.append('g'), gn = svg.append('g');
   const L2 = gl.selectAll('line').data(links).join('line').attr('stroke', l => l.kind === 'mm' ? 'var(--olive)' : 'var(--ochre)')
-    .attr('stroke-opacity', l => l.kind === 'mm' ? .6 : opts.small ? .09 : .16).attr('stroke-width', l => l.kind === 'mm' ? Math.min(6, .7 + Math.sqrt(l.w) * .9) : Math.min(3, .4 + Math.sqrt(l.w) * .35));
-  const isM = n => n.kind === 'mem' || n.kind === 'old';
+    .attr('stroke-opacity', l => l.kind === 'mm' ? Math.min(.75, .14 + Math.sqrt(l.w) * .075) : opts.small ? .07 : .1).attr('stroke-width', l => l.kind === 'mm' ? Math.min(5, .5 + Math.sqrt(l.w) * .55) : Math.min(2, .4 + Math.sqrt(l.w) * .22));
   const N2 = gn.selectAll('g').data(nodes).join(enter => { const g = enter.append('g').attr('class', 'nn');
     g.each(function (n) { const s = d3.select(this);
       const a = isM(n) ? s.append('a').attr('href', 'miembro?id=' + n.id).attr('aria-label', `${n.m.nombre}: ${S.pubsN(n.pubs)}`) : s.append('g').attr('tabindex', 0).attr('role', 'img').attr('aria-label', `${n.name} (${ctry(n.c)}): ${S.works(n.pubs)}`);
       if (isM(n)) a.append('circle').attr('r', r(n)).attr('fill', col(n)).attr('stroke', 'var(--paper)').attr('stroke-width', 1.5);
       else a.append('rect').attr('x', -r(n)).attr('y', -r(n)).attr('width', r(n) * 2).attr('height', r(n) * 2).attr('rx', 2).attr('transform', 'rotate(45)').attr('fill', col(n)).attr('stroke', 'var(--olive)').attr('stroke-width', 1);
-      const lab = isM(n) ? (!opts.small && n.pubs >= 14 ? n.m.nombre[0] + '. ' + ((n.m.firma || '').split('|')[0].split(',')[0].trim() || n.m.nombre.split(' ')[1]) : '') : (topI.has(n.id) ? (n.name.length > 30 ? n.name.slice(0, 29) + '…' : n.name) : '');
-      if (lab) { const lf = n.x > Wd * .68; a.append('text').text(lab).attr('x', lf ? -(r(n) + 4) : r(n) + 4).attr('y', 4).attr('text-anchor', lf ? 'end' : 'start').attr('class', isM(n) ? 'nl' : 'nl inst'); } });
+      const lab = isM(n) ? (!opts.small && n.pubs >= 14 ? n.m.nombre[0] + '. ' + ((n.m.firma || '').split('|')[0].split(',')[0].trim() || n.m.nombre.split(' ')[1]) : '') : (topI.has(n.id) ? (n.name.length > 24 ? n.name.slice(0, 23) + '…' : n.name) : '');
+      if (lab) a.append('text').text(lab).attr('class', isM(n) ? 'nl' : 'nl inst'); });
     return g; });
   const pos = () => { L2.attr('x1', l => l.source.x).attr('y1', l => l.source.y).attr('x2', l => l.target.x).attr('y2', l => l.target.y); N2.attr('transform', n => `translate(${n.x},${n.y})`); };
   pos();
+  // nombres: a la derecha, izquierda, debajo o encima del punto; si en ningún lado cabe sin pisar a otro, solo sale al pasar el ratón
+  const ocup = nodes.map(n => [n.x - r(n), n.y - r(n), n.x + r(n), n.y + r(n), n]);
+  N2.filter(function () { return this.querySelector('text'); }).nodes().sort((a, b) => b.__data__.pubs * (isM(b.__data__) ? 10 : 1) - a.__data__.pubs * (isM(a.__data__) ? 10 : 1)).forEach(el => {
+    const n = el.__data__, tx = el.querySelector('text'), w = tx.getComputedTextLength() + 4, g = r(n) + 4;
+    const ok = [['start', g, 4, g, -7], ['end', -g, 4, -g - w, -7], ['middle', 0, g + 9, -w / 2, g - 2], ['middle', 0, -g - 1, -w / 2, -g - 12]].find(o => { const b = [n.x + o[3], n.y + o[4], n.x + o[3] + w, n.y + o[4] + 14];
+      if (b[0] < 2 || b[1] < 2 || b[2] > Wd - 2 || b[3] > H - 2 || ocup.some(c => c[4] !== n && b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1])) return false; ocup.push([...b, null]); return true; });
+    if (!ok) return tx.remove(); tx.setAttribute('text-anchor', ok[0]); tx.setAttribute('x', ok[1]); tx.setAttribute('y', ok[2]); });
   const nb = n => new Set([n.id, ...links.filter(l => l.source.id === n.id || l.target.id === n.id).flatMap(l => [l.source.id, l.target.id])]);
-  const focus = (n, ev) => { const s = nb(n); N2.classed('dim', d => !s.has(d.id)); L2.classed('dim', l => l.source.id !== n.id && l.target.id !== n.id);
+  const focus = (n, ev) => { const s = nb(n); N2.classed('dim', d => !s.has(d.id)); L2.classed('dim', l => l.source.id !== n.id && l.target.id !== n.id).classed('hl', l => l.source.id === n.id || l.target.id === n.id);
     const ws = links.filter(l => l.source.id === n.id || l.target.id === n.id).sort((a, b) => b.w - a.w).slice(0, 4).map(l => { const o = l.source.id === n.id ? l.target : l.source; return `${esc(isM(o) ? o.m.nombre : o.name)} · ${l.w}`; });
     tip.innerHTML = `<b>${esc(isM(n) ? n.m.nombre : n.name)}</b><span>${isM(n) ? S.pubsN(n.pubs) : flag(n.c) + ' ' + esc(ctry(n.c)) + ' · ' + S.works(n.pubs)}</span>${ws.length ? `<small>${ws.join('<br>')}</small>` : ''}`;
     tip.hidden = false; const bx = fig.getBoundingClientRect(); const x = n.x / Wd * bx.width, y = n.y / H * bx.height; tip.style.left = Math.min(bx.width - 250, x + 14) + 'px'; tip.style.top = Math.max(0, y - 10) + 'px'; };
-  const blur = () => { N2.classed('dim', false); L2.classed('dim', false); tip.hidden = true; };
+  const blur = () => { N2.classed('dim', false); L2.classed('dim', false).classed('hl', false); tip.hidden = true; };
   N2.on('mouseenter focusin', (ev, n) => focus(n, ev)).on('mouseleave focusout', blur);
   if (line) N2.classed('dim', n => !(isM(n) && mLines(n.m).includes(line)));
-  N2.call(d3.drag().on('start', (ev, n) => { sim.alphaTarget(.2).restart(); n.fx = n.x; n.fy = n.y; }).on('drag', (ev, n) => { n.fx = ev.x; n.fy = ev.y; }).on('end', (ev, n) => { sim.alphaTarget(0); /* el nodo se queda donde se suelta */ }));
-  sim.on('tick', pos);
-  if (!RM) sim.alpha(.05).restart();
+  N2.call(d3.drag().on('drag', (ev, n) => { n.x = Math.max(10, Math.min(Wd - 10, ev.x)); n.y = Math.max(10, Math.min(H - 10, ev.y)); pos(); }));
 }
 
 /* ---------- TopoJSON → GeoJSON (mínimo, para el mapa) ---------- */
