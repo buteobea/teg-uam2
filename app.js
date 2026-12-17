@@ -180,6 +180,13 @@ const email = m => m.email ? (m.email.includes('@') ? m.email : m.email + '@uam.
 const nCorto = m => m.corto || m.nombre.split(' ').slice(0, 2).join(' ');
 const initials = n => n.split(' ').filter(w => w.length > 2 && w[0] === w[0].toUpperCase()).slice(0, 2).map(w => w[0]).join('');
 const firmas = m => (m.firma || '').split('|').map(s => s.trim()).filter(Boolean);
+/* autores de una cita, uno a uno: «Geiger, F.; Peco, B», «Santos, A.M.C., Azcárate, F.M.» o «Ana Santos, Juan Traba» */
+const autores = au => { const t = String(au || '').trim(); if (/;/.test(t)) return t.split(/\s*;\s*|\s+&\s+/).map(x => x.replace(/,\s*$/, '').trim()).filter(Boolean);
+  const ap = t.match(/[^,&]+,\s*(?:[A-ZÁÉÍÓÚÑ]\.?[- ]?)+(?=\s*(?:,|&|$))/g); return (ap && ap.length > 1 || /^[^,&]+,\s*(?:[A-Z]\.?[- ]?)+$/.test(t) ? ap || [t] : t.split(/\s*,\s*|\s+&\s+/)).map(x => x.trim()).filter(Boolean); };
+/* lista corta de autores: los tres primeros y todos los del grupo, estos en negrita */
+const autoresTeg = au => { const L = autores(au), teg = L.map(x => MALL.some(m => signs(m, x + ';') || signs(m, x + ','))), corta = L.length > 6;
+  const out = []; let salto = false; L.forEach((x, i) => { if (corta && i > 2 && !teg[i]) { salto = true; return; } if (salto) out.push('…'); salto = false; out.push(teg[i] ? `<strong>${esc(x)}</strong>` : esc(x)); });
+  return out.join('; ').replace(/…; /g, '… ') + (salto ? ' et al.' : ''); };
 const signs = (m, txt) => firmas(m).some(f => String(txt || '').includes(f));
 const pid = p => slug(p.t);
 const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
@@ -584,7 +591,7 @@ publicaciones() {
   const withC = B.filter(b => cites(b) != null);
   if (withC.length && $('#impact')) {
     const tot = withC.reduce((s, b) => s + cites(b), 0), top3 = withC.slice().sort((a, b) => cites(b) - cites(a)).slice(0, 3);
-    $('#impact').innerHTML = `<div><b>${tot.toLocaleString(EN ? 'en' : 'es')}</b><span>${S.totCit}</span></div><div><b>${hIndex(withC.map(cites))}</b><span>${S.hGroup}</span></div><div><b>${Math.round(withC.filter(b => cites(b) > 0).length / withC.length * 100)} %</b><span>${S.citedPct}</span></div><div class="mc"><span class="mono mute">${S.mostCited}</span>${top3.map(b => `<a href="${esc(pubHref(b))}">${esc(b.t)}</a><small>${esc((b.au || '').length > 70 ? b.au.slice(0, 68).replace(/[,;][^,;]*$/, '') + ' et al.' : b.au)} (${b.a}) · <em>${esc(b.r)}</em> · ${S.nCit(cites(b))}</small>`).join('')}</div>`;
+    $('#impact').innerHTML = `<div><b>${tot.toLocaleString(EN ? 'en' : 'es')}</b><span>${S.totCit}</span></div><div><b>${hIndex(withC.map(cites))}</b><span>${S.hGroup}</span></div><div><b>${Math.round(withC.filter(b => cites(b) > 0).length / withC.length * 100)} %</b><span>${S.citedPct}</span></div><div class="mc"><span class="mono mute">${S.mostCited}</span>${top3.map(b => `<a href="${esc(pubHref(b))}">${esc(b.t)}</a><small>${autoresTeg(b.au)} (${b.a}) · <em>${esc(b.r)}</em> · ${S.nCit(cites(b))}</small>`).join('')}</div>`;
     $('#impnote').textContent = S.impNote(ciDate()); $('#impact').appendChild($('#impnote'));
   } else $('#impsec')?.remove();
   if ($('#datos')) { if (DA.length) { let dn = 5; const dd = () => { $('#datos').innerHTML = DA.slice(0, dn).map(dataHTML).join(''); $('#dcount').textContent = S.shownOf(Math.min(dn, DA.length), DA.length); $('#dmore').style.display = DA.length > dn ? '' : 'none'; };
