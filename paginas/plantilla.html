@@ -1,8 +1,8 @@
 <!-- Plantilla común a todas las páginas. Lo que hay entre {LLAVES} lo rellena herramientas/generar-paginas.mjs:
      {title} título · {desc} descripción · {page} módulo de app.js · {LANG} idioma · {R} ruta a la raíz (vacía en español, ../ en inglés)
-     {OL}/{OH} idioma y dirección de la otra versión · {URL} dirección de la página · {SITE} dirección de la web · {LOC} es_ES/en_GB
+     {UES}/{UEN} dirección de la versión en español y en inglés · {URL} dirección de la página · {SITE} dirección de la web · {LOC} es_ES/en_GB
      {IMGALT} texto alternativo de la imagen para compartir · {LD} datos estructurados (solo portada)
-     {CONTENIDO} el texto de la página · {extra} scripts propios de la página -->
+     {CONTENIDO} el texto de la página · {datos} datos que solo necesitan algunas páginas · {extra} scripts propios de la página -->
 <!DOCTYPE html>
 <html lang="{LANG}">
 <head>
@@ -10,8 +10,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" href="{R}img/logo.png">
-<link rel="alternate" hreflang="{OL}" href="{OH}">
+<link rel="icon" type="image/png" sizes="96x96" href="{R}img/favicon.png">
+<link rel="apple-touch-icon" href="{R}img/apple-touch-icon.png">
+<link rel="alternate" hreflang="es" href="{UES}">
+<link rel="alternate" hreflang="en" href="{UEN}">
+<link rel="alternate" hreflang="x-default" href="{UES}">
 <link rel="canonical" href="{URL}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TEG-UAM">
@@ -24,8 +27,7 @@
 <meta property="og:locale" content="{LOC}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#12170E">{LD}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="{R}lib/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{R}styles.css">
 </head>
 <body data-page="{page}">
@@ -33,10 +35,7 @@
 {CONTENIDO}</main>
 <script src="{R}datos.js"></script>
 <script src="{R}datos-auto.js"></script>
-<script src="{R}datos-citas.js"></script>
-<script src="{R}datos-extra.js"></script>
-<script src="{R}datos-abiertos.js"></script>
-<script src="{R}laminas.js"></script>
+{datos}<script src="{R}laminas.js"></script>
 {extra}<script src="{R}app.js"></script>
 </body>
 </html>

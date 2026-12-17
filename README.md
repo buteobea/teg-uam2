@@ -116,10 +116,8 @@ Para que la comprobación bloquee la publicación hay que elegir, una sola vez, 
 Cada página lleva etiquetas Open Graph y Twitter: al pegar el enlace en WhatsApp, LinkedIn, X, Slack, etc. aparece una tarjeta con la imagen `img/compartir.jpg`, el título y la descripción. La dirección de la web está en `sitio` de `paginas/config.json`; si la web cambia de dominio, basta con cambiarla ahí.
 Para usar el dominio `teguam.es`: *Settings → Pages → Custom domain* y crear en el proveedor del dominio los registros DNS que indica GitHub.
 
-## Dependencias externas
+## Dependencias
 
-- Tipografías de Google Fonts (Archivo, IBM Plex Mono).
-- Contornos de países para el mapa: `world-atlas@2.0.2` desde cdn.jsdelivr.net (si no carga, la página muestra igualmente la lista de lugares).
-- `lib/d3.min.js` (d3 v7.9.0, incluido en el repositorio) para las proyecciones del mapa y la red de colaboraciones.
+- D3 (`lib/d3-teg.min.js`, solo los módulos selection, force, drag y geo), contornos de países simplificados (`lib/mapa.json`, de `world-atlas@2.0.2`) y tipografías (Archivo e IBM Plex Mono): están en `lib/`, la web no pide nada a servidores de fuera.
 - [OpenAlex](https://openalex.org) (API abierta y gratuita) para publicaciones nuevas, citas, índice h e instituciones coautoras.
 

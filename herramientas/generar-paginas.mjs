@@ -11,6 +11,8 @@
      titulo:      lo que sale en la pestaña del navegador y al compartir
      descripcion: el resumen que muestran Google y las redes sociales
      scripts:     (opcional) archivos extra que necesita la página, separados por comas
+     datos:       (opcional) datos automáticos que usa: datos-citas.js (citas y red),
+                  datos-extra.js (acceso abierto y cuartil), datos-abiertos.js (datos y código)
    y debajo va el HTML del contenido. La parte común (menú, pie, estilos,
    etiquetas para compartir) está en paginas/plantilla.html, y la dirección de
    la web en paginas/config.json.
@@ -26,13 +28,14 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const P = path.join(RAIZ, 'paginas');
 
+const lista = s => (s || '').split(',').map(x => x.trim()).filter(Boolean);
 export function leerPagina(texto, archivo = '') {
   const m = texto.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!m) throw new Error(`${archivo}: falta la cabecera entre «---» (titulo, descripcion).`);
   const cab = {}; for (const l of m[1].split(/\r?\n/)) { const i = l.indexOf(':'); if (i > 0) cab[l.slice(0, i).trim()] = l.slice(i + 1).trim(); }
   if (!cab.titulo) throw new Error(`${archivo}: falta «titulo:» en la cabecera.`);
   if (!cab.descripcion) throw new Error(`${archivo}: falta «descripcion:» en la cabecera.`);
-  return { titulo: cab.titulo, descripcion: cab.descripcion, scripts: (cab.scripts || '').split(',').map(s => s.trim()).filter(Boolean), cuerpo: texto.slice(m[0].length) };
+  return { titulo: cab.titulo, descripcion: cab.descripcion, scripts: lista(cab.scripts), datos: lista(cab.datos), cuerpo: texto.slice(m[0].length) };
 }
 
 export function generar({ escribir = true } = {}) {
@@ -47,13 +50,13 @@ export function generar({ escribir = true } = {}) {
       const f = path.join(P, lang, k + '.html');
       if (!fs.existsSync(f)) { errores.push(`Falta paginas/${lang}/${k}.html (cada página necesita su versión en ${lang === 'en' ? 'inglés' : 'español'}).`); continue; }
       let pg; try { pg = leerPagina(fs.readFileSync(f, 'utf8'), `paginas/${lang}/${k}.html`); } catch (e) { errores.push(e.message); continue; }
-      const R = lang === 'es' ? '' : '../', ruta = k === 'index' ? '' : k, otro = lang === 'es' ? 'en' : 'es';
+      const R = lang === 'es' ? '' : '../', ruta = k === 'index' ? '' : k;
       const vals = {
-        title: pg.titulo, desc: pg.descripcion, page: (cfg.modulo || {})[k] || k, LANG: lang, R, OL: otro, OH: (lang === 'es' ? 'en/' : '../') + ruta,
+        title: pg.titulo, desc: pg.descripcion, page: (cfg.modulo || {})[k] || k, LANG: lang, R, UES: SITE + ruta, UEN: SITE + 'en/' + ruta,
         URL: SITE + (lang === 'es' ? '' : 'en/') + ruta, SITE, LOC: lang === 'es' ? 'es_ES' : 'en_GB', IMGALT: cfg.imagen_alt[lang], LD: k === 'index' ? ld : '',
-        extra: pg.scripts.map(s => `<script src="${R}${s}"></script>\n`).join(''), CONTENIDO: pg.cuerpo
+        datos: pg.datos.map(s => `<script src="${R}${s}"></script>\n`).join(''), extra: pg.scripts.map(s => `<script src="${R}${s}"></script>\n`).join(''), CONTENIDO: pg.cuerpo
       };
-      const html = plantilla.replace(/\{(title|desc|page|LANG|R|OL|OH|URL|SITE|LOC|IMGALT|LD|extra|CONTENIDO)\}/g, (_, n) => vals[n]);
+      const html = plantilla.replace(/\{(title|desc|page|LANG|R|UES|UEN|URL|SITE|LOC|IMGALT|LD|datos|extra|CONTENIDO)\}/g, (_, n) => vals[n]);
       const destino = path.join(RAIZ, lang === 'es' ? '' : 'en', k + '.html');
       if (escribir) { fs.mkdirSync(path.dirname(destino), { recursive: true }); if (!fs.existsSync(destino) || fs.readFileSync(destino, 'utf8') !== html) { fs.writeFileSync(destino, html); escritos.push(path.relative(RAIZ, destino)); } }
     }

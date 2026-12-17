@@ -150,9 +150,11 @@ const ciDate = () => CI.fecha ? new Date(CI.fecha + 'T12:00').toLocaleDateString
 const ctry = (() => { try { const dn = new Intl.DisplayNames([EN ? 'en' : 'es'], { type: 'region' }); return c => { try { return dn.of(c); } catch (e) { return c; } }; } catch (e) { return c => c; } })();
 const flag = c => /^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c].map(x => 0x1F1E6 + x.charCodeAt(0) - 65)) : '';
 /* red de colaboraciones: miembros (con publicaciones) e instituciones coautoras */
+let QUIEN; /* qué miembros firman cada publicación: se calcula una sola vez por página */
 function buildNet(maxInst = 36) {
+  QUIEN ||= B.map(b => MALL.flatMap((m, i) => signs(m, b.au) ? [i] : []));
   const mem = MALL.map(m => ({ m, id: slug(m.nombre), pubs: 0, kind: m.antiguo ? 'old' : 'mem' })), pair = {}, mi = {}, iw = {};
-  B.forEach(b => { const who = mem.filter(x => signs(x.m, b.au)); who.forEach(x => x.pubs++);
+  B.forEach((b, i) => { const who = QUIEN[i].map(j => mem[j]); who.forEach(x => x.pubs++);
     for (let a = 0; a < who.length; a++) for (let c = a + 1; c < who.length; c++) { const k = who[a].id + '|' + who[c].id; pair[k] = (pair[k] || 0) + 1; }
     const o = ciOf(b); if (!o) return; for (const j of o[1]) { iw[j] = (iw[j] || 0) + 1; for (const x of who) { const k = x.id + '|' + j; mi[k] = (mi[k] || 0) + 1; } } });
   const nodes = mem.filter(x => x.pubs > 0);
@@ -176,10 +178,11 @@ const lineById = id => L.find(l => l.id === id);
 const lName = id => tr(lineById(id), 'nombre') || '', lShort = id => tr(lineById(id), 'corto') || '';
 const mLines = m => (m.lineas || '').split(/\s+/).filter(Boolean);
 const active = p => p.fin >= NOWY;
+const telHref = t => { const n = String(t).replace(/[^\d+]/g, ''); return 'tel:' + (n.startsWith('+') ? n : '+34' + n); };
 const email = m => m.email ? (m.email.includes('@') ? m.email : m.email + '@uam.es') : '';
 const nCorto = m => m.corto || m.nombre.split(' ').slice(0, 2).join(' ');
 const initials = n => n.split(' ').filter(w => w.length > 2 && w[0] === w[0].toUpperCase()).slice(0, 2).map(w => w[0]).join('');
-const firmas = m => (m.firma || '').split('|').map(s => s.trim()).filter(Boolean);
+const FIRMAS = new Map(), firmas = m => { let f = FIRMAS.get(m); if (!f) FIRMAS.set(m, f = (m.firma || '').split('|').map(s => s.trim()).filter(Boolean)); return f; };
 /* autores de una cita, uno a uno: «Geiger, F.; Peco, B», «Santos, A.M.C., Azcárate, F.M.» o «Ana Santos, Juan Traba» */
 const autores = au => { const t = String(au || '').trim(); if (/;/.test(t)) return t.split(/\s*;\s*|\s+&\s+/).map(x => x.replace(/,\s*$/, '').trim()).filter(Boolean);
   const ap = t.match(/[^,&]+,\s*(?:[A-ZÁÉÍÓÚÑ]\.?[- ]?)+(?=\s*(?:,|&|$))/g); return (ap && ap.length > 1 || /^[^,&]+,\s*(?:[A-Z]\.?[- ]?)+$/.test(t) ? ap || [t] : t.split(/\s*,\s*|\s+&\s+/)).map(x => x.trim()).filter(Boolean); };
@@ -200,13 +203,13 @@ const cur = { miembro: 'equipo', proyecto: 'proyectos' }[PAGE] || PAGE;
 const here = location.pathname.split('/').pop().replace(/(^index)?\.html$/, '');
 const otherHref = (EN ? '../' : 'en/') + here + location.search + location.hash;
 document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">${EN ? 'Skip to content' : 'Saltar al contenido'}</a><header class="nav over" id="nav"><div class="wrap">
-  <a class="brand" href="./"><span class="lg"><img src="${ROOT}img/logo.png" alt=""></span><span><b>TEG · UAM</b><small>${S.brandSub}</small></span></a>
+  <a class="brand" href="./"><span class="lg"><img src="${ROOT}img/logo.png" width="219" height="119" alt=""></span><span><b>TEG · UAM</b><small>${S.brandSub}</small></span></a>
   <button id="mbtn" aria-expanded="false" aria-controls="menu">${S.menu}</button>
   <ul id="menu">${NAV.map(([f, t]) => `<li><a href="${f}"${f === cur ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}<li><a class="lang" data-otro href="${otherHref}" hreflang="${EN ? 'es' : 'en'}" title="${S.otherT}">${S.other}</a></li></ul>
 </div><i class="prog" id="prog"></i></header>`);
 $('main')?.setAttribute('id', 'main');
 document.body.insertAdjacentHTML('beforeend', `<footer><div class="cols">
-  <div><div class="flogo"><img src="${ROOT}img/logo.png" alt="TEG · Terrestrial Ecology Group, Universidad Autónoma de Madrid"></div><p>${S.footTxt}</p></div>
+  <div><div class="flogo"><img src="${ROOT}img/logo.png" width="219" height="119" loading="lazy" alt="TEG · Terrestrial Ecology Group, Universidad Autónoma de Madrid"></div><p>${S.footTxt}</p></div>
   <div><h2 class="fh">${S.explore}</h2><p>${NAV.slice(0, 5).map(([f, t]) => `<a href="${f}">${t}</a>`).join('<br>')}</p></div>
   <div><p class="fh" aria-hidden="true">&nbsp;</p><p>${NAV.slice(5).map(([f, t]) => `<a href="${f}">${t}</a>`).join('<br>')}<br><a data-otro href="${otherHref}">${S.otherT}</a></p></div>
   <div><h2 class="fh">${S.where}</h2><p>${EN ? 'Biology Building, C/ Darwin 2<br>Cantoblanco Campus, 28049 Madrid, Spain' : 'Edificio de Biología, C/ Darwin 2<br>Campus de Cantoblanco, 28049 Madrid'}</p><p class="mono coords">40.545° N · 3.692° W</p></div>
@@ -309,6 +312,16 @@ function realSpectrogram() {
 /* =====================================================================
    PÁGINAS
    ===================================================================== */
+/* fichas (miembro?id=…, proyecto?id=…): cada una con su título, descripción y dirección canónica para Google */
+const ficha = (ruta, titulo, desc) => { const can = $('link[rel=canonical]'), base = can.href.replace(/(en\/)?[^/]*$/, ''), u = base + (EN ? 'en/' : '') + ruta;
+  let d = String(desc || '').replace(/\*\*|\[|\]\([^)]*\)/g, '').replace(/\s+/g, ' ').trim(); if (d.length > 155) d = d.slice(0, 154).replace(/\s+\S*$/, '') + '…';
+  document.title = titulo; can.href = u; const set = (s, v) => $(s)?.setAttribute('content', v);
+  set('meta[property="og:url"]', u); set('meta[property="og:title"]', titulo); if (d) { set('meta[name=description]', d); set('meta[property="og:description"]', d); }
+  $$('link[hreflang]').forEach(l => { l.href = base + (l.hreflang === 'en' ? 'en/' : '') + ruta; }); };
+const noIndex = () => document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex">');
+/* carga un script propio cuando hace falta, y avisa cuando algo está a punto de verse */
+const script = src => new Promise((ok, mal) => { const s = document.createElement('script'); s.src = ROOT + src; s.onload = ok; s.onerror = mal; document.head.append(s); });
+const cerca = (el, fn) => new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: '600px' }).observe(el);
 const PAGE_INIT = {
 inicio() {
   realSpectrogram();
@@ -334,7 +347,7 @@ inicio() {
   $('#lastnews').innerHTML = N.slice(0, 3).map((n, i) => newsCard(n, i)).join('');
   funders();
   if (OV.length) $('#feat').closest('section').insertAdjacentHTML('afterend', `<section class="band tight"><div class="wrap offbar"><div><b>${S.ofHome(OV.length)}</b><span>${S.ofHomeTxt} ${[...new Set(OV.map(otipo))].join(' · ')}</span></div><a class="btn" href="ofertas">${S.ofSee} →</a></div></section>`);
-  const nfig = $('#hnet'); if (nfig && window.d3) { const net = buildNet(24); if (net.nInst) { drawNet(nfig, net, { small: true }); $('#hnetk').innerHTML = [[net.nInst, S.netInst], [Object.keys(net.countries).length, S.netCountries], [net.pairs, S.netPairs]].map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join(''); } else nfig.closest('section')?.remove(); }
+  const nfig = $('#hnet'); if (nfig) cerca(nfig, async () => { try { await script('lib/d3-teg.min.js'); } catch (e) { nfig.closest('section')?.remove(); return; } const net = buildNet(24); if (net.nInst) { drawNet(nfig, net, { small: true }); $('#hnetk').innerHTML = [[net.nInst, S.netInst], [Object.keys(net.countries).length, S.netCountries], [net.pairs, S.netPairs]].map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join(''); } else nfig.closest('section')?.remove(); });
 },
 
 red() {
@@ -350,7 +363,7 @@ red() {
     redraw(); });
   if (!net.nInst) { $('#rnote').textContent = S.netEmpty; inst = false; }
   else $('#rnote').textContent = S.netNote(d);
-  redraw(); let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(redraw, 200); }).observe(fig);
+  redraw(); let t, ancho = fig.clientWidth; new ResizeObserver(() => { if (fig.clientWidth === ancho) return; ancho = fig.clientWidth; clearTimeout(t); t = setTimeout(redraw, 200); }).observe(fig);
   const top = Object.keys(net.iw).map(Number).sort((a, b) => net.iw[b] - net.iw[a]).slice(0, 15);
   $('#ilist').innerHTML = top.map(j => { const [n, c] = CI.instituciones[j]; return `<li><span>${esc(n)}</span><small>${flag(c)} ${esc(ctry(c))} · ${S.works(net.iw[j])}</small></li>`; }).join('');
   const cs = Object.entries(net.countries).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...cs.map(c => c[1]));
@@ -445,8 +458,8 @@ equipo() {
 
 miembro() {
   const id = new URLSearchParams(location.search).get('id'), m = MALL.find(x => slug(x.nombre) === id);
-  if (!m) { $('#mname').textContent = S.notFound; $('#mbody').innerHTML = `<p><a class="btn" href="equipo">${S.backTeam}</a></p>`; return; }
-  const ls = mLines(m); document.title = m.nombre + ' · TEG-UAM';
+  if (!m) { noIndex(); $('#mname').textContent = S.notFound; $('#mbody').innerHTML = `<p><a class="btn" href="equipo">${S.backTeam}</a></p>`; return; }
+  const ls = mLines(m); ficha('miembro?id=' + id, m.nombre + ' · TEG-UAM', [m.nombre, puesto(m), tr(m, 'bio')].filter(Boolean).join('. '));
   pageArt(ls[0] || 'biogeografia', hash(m.nombre) & 31);
   $('#mname').textContent = m.nombre; $('#crumbname').textContent = nCorto(m);
   $('#mrole').textContent = m.antiguo ? S.formerTag : (puesto(m) || S.member);
@@ -463,7 +476,7 @@ miembro() {
   const thItem = t => `<li>${esc(t.autor)}: ${esc(t.t)}<small>${t.estado === 'leida' ? S.read : S.inProg + ' · ' + S.expected} ${esc(t.fecha || S.nd)} · ${esc(t.prog)} · ${S.dir}: ${esc(t.dir)}</small></li>`;
   $('#mbody').innerHTML = `<div class="cols2">
     <div><h2 class="h3">${S.linesH}</h2><div class="tags">${ls.map(id => `<a class="tag" href="lineas#${id}">${esc(lName(id))}</a>`).join('') || `<span class="mute">${S.pending}</span>`}</div>
-      ${m.antiguo ? '' : `<h2 class="h3" style="margin-top:24px">${S.contact}</h2><dl class="ficha">${em ? `<dt>${S.email}</dt><dd><a href="mailto:${esc(em)}">${esc(em)}</a></dd>` : ''}${m.despacho ? `<dt>${S.office}</dt><dd>${esc(EN ? m.despacho.replace('Edificio de Biología', 'Biology Building') : m.despacho)}</dd>` : ''}${m.tel ? `<dt>${S.phone}</dt><dd>${esc(m.tel)}</dd>` : ''}${m.orcid ? `<dt>ORCID</dt><dd><a href="https://orcid.org/${esc(m.orcid)}">${esc(m.orcid)}</a></dd>` : ''}</dl>${!em && !m.despacho ? `<p class="mute">${S.noContact}</p>` : ''}`}
+      ${m.antiguo ? '' : `<h2 class="h3" style="margin-top:24px">${S.contact}</h2><dl class="ficha">${em ? `<dt>${S.email}</dt><dd><a href="mailto:${esc(em)}">${esc(em)}</a></dd>` : ''}${m.despacho ? `<dt>${S.office}</dt><dd>${esc(EN ? m.despacho.replace('Edificio de Biología', 'Biology Building') : m.despacho)}</dd>` : ''}${m.tel ? `<dt>${S.phone}</dt><dd><a href="${telHref(m.tel)}">${esc(m.tel)}</a></dd>` : ''}${m.orcid ? `<dt>ORCID</dt><dd><a href="https://orcid.org/${esc(m.orcid)}">${esc(m.orcid)}</a></dd>` : ''}</dl>${!em && !m.despacho ? `<p class="mute">${S.noContact}</p>` : ''}`}
       ${links.length ? `<div class="tags">${links.map(l => `<a class="tag" href="${esc(l[0])}">${l[1]} ↗</a>`).join('')}</div>` : ''}
       ${own.length ? `<h2 class="h3" style="margin-top:24px">${S.ownTh}</h2><ul class="plist">${own.map(thItem).join('')}</ul>` : ''}
       ${pr.length ? `<h2 class="h3" style="margin-top:24px">${S.projects}</h2><ul class="plist">${pr.map(x => `<li><a href="proyecto?id=${pid(x)}">${esc(tr(x, 't'))}</a><small>${x.ini}–${x.fin} · ${esc(x.fin_)}${active(x) ? ' · ' + S.ongoing : ''}</small></li>`).join('')}</ul>` : ''}
@@ -502,8 +515,8 @@ proyectos() {
 
 proyecto() {
   const id = new URLSearchParams(location.search).get('id'), p = P.find(x => pid(x) === id);
-  if (!p) { $('#ptitle').textContent = S.projNF; $('#pbody').innerHTML = `<p><a class="btn" href="proyectos">${S.backProj}</a></p>`; return; }
-  document.title = tr(p, 't').split(':')[0] + ' · TEG-UAM';
+  if (!p) { noIndex(); $('#ptitle').textContent = S.projNF; $('#pbody').innerHTML = `<p><a class="btn" href="proyectos">${S.backProj}</a></p>`; return; }
+  ficha('proyecto?id=' + id, tr(p, 't').split(':')[0] + ' · TEG-UAM', [tr(p, 't'), tr(p, 'resumen') || p.fin_].filter(Boolean).join('. '));
   pageArt(p.linea || 'vertebrados', hash(p.t) & 31);
   $('#ptitle').textContent = tr(p, 't'); $('#crumbname').textContent = tr(p, 't').split(':')[0].slice(0, 40);
   $('#ptype').textContent = `${S.type1[p.tipo] || ''} · ${active(p) ? S.status[0] : S.status[1]} · ${p.ini}${p.fin !== p.ini ? '–' + p.fin : ''}`;
@@ -547,8 +560,8 @@ mapa() {
         proj2 = d3.geoMercator().fitExtent([[box2[0] + 6, box2[1] + 6], [box2[0] + box2[2] - 6, box2[1] + box2[3] - 6]], { type: 'MultiPoint', coordinates: [[-18.2, 29.4], [-13.4, 27.6]] }); }
       const path = d3.geoPath(proj); let s = '';
       if (k === 'w') s += `<path class="grat" d="${path(d3.geoGraticule10())}"/><path d="${path({ type: 'Sphere' })}" fill="none" stroke="var(--rule)"/>`;
-      s += geo.features.map(f => `<path class="land${hiNames.has(f.properties.name) ? ' hi' : ''}" d="${path(f) || ''}"/>`).join('');
-      if (proj2) { const p2 = d3.geoPath(proj2); s += `<rect x="${box2[0]}" y="${box2[1]}" width="${box2[2]}" height="${box2[3]}" fill="var(--card)" stroke="var(--rule)"/><g clip-path="url(#cc)">${geo.features.filter(f => f.properties.name === 'Spain').map(f => `<path class="land hi" d="${p2(f) || ''}"/>`).join('')}</g><clipPath id="cc"><rect x="${box2[0]}" y="${box2[1]}" width="${box2[2]}" height="${box2[3]}"/></clipPath><text x="${box2[0] + 6}" y="${box2[1] + 14}" class="mono" font-size="10" fill="var(--mute)">${S.canarias}</text>`; }
+      s += geo[k].features.map(f => `<path class="land${hiNames.has(f.properties.name) ? ' hi' : ''}" d="${path(f) || ''}"/>`).join('');
+      if (proj2) { const p2 = d3.geoPath(proj2); s += `<rect x="${box2[0]}" y="${box2[1]}" width="${box2[2]}" height="${box2[3]}" fill="var(--card)" stroke="var(--rule)"/><g clip-path="url(#cc)">${geo.s.features.filter(f => f.properties.name === 'Spain').map(f => `<path class="land hi" d="${p2(f) || ''}"/>`).join('')}</g><clipPath id="cc"><rect x="${box2[0]}" y="${box2[1]}" width="${box2[2]}" height="${box2[3]}"/></clipPath><text x="${box2[0] + 6}" y="${box2[1] + 14}" class="mono" font-size="10" fill="var(--mute)">${S.canarias}</text>`; }
       G.forEach((g, i) => { if (!vis(g)) return; if (k === 's' && g.pais !== 'España') return; const pj = (k === 's' && g.lat < 30) ? proj2 : proj; const xy = pj([g.lon, g.lat]); if (!xy) return;
         const r = g.tipo === 'sede' ? 6.5 : (k === 'w' ? 4.5 : 6);
         if (g.tipo === 'sede') s += `<circle class="pulse" cx="${xy[0]}" cy="${xy[1]}" r="${r}"/>`;
@@ -564,7 +577,7 @@ mapa() {
   list();
   const fail = () => ['#world', '#spain'].forEach(s => $(s).insertAdjacentHTML('beforeend', `<div class="mapfail">${S.mapFail}</div>`));
   if (!d3) { fail(); return; }
-  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json').then(r => r.json()).then(topo => { geo = topoFeatures(topo, 'countries'); draw(); }).catch(fail);
+  fetch(ROOT + 'lib/mapa.json').then(r => r.json()).then(topo => { geo = { w: topoFeatures(topo.mundo, 'countries'), s: topoFeatures(topo.iberia, 'countries') }; draw(); }).catch(fail);
 },
 
 publicaciones() {
@@ -677,7 +690,7 @@ novedades() {
 contacto() {
   if (location.hash === '#ofertas') { location.replace('ofertas'); return; } // dirección antigua de las ofertas
   pageArt('evaluacion', 20);
-  $('#coord').innerHTML = M.filter(m => m.coord).map(m => `<a class="person c" href="miembro?id=${slug(m.nombre)}"><span class="av">${avatar(m)}</span><div><b>${esc(m.nombre)}</b><span>${esc(email(m))}</span></div></a>`).join('');
+  $('#coord').innerHTML = M.filter(m => m.coord).map(m => `<div class="person c"><span class="av">${avatar(m)}</span><div><b><a href="miembro?id=${slug(m.nombre)}">${esc(m.nombre)}</a></b><span><a href="mailto:${esc(email(m))}">${esc(email(m))}</a></span></div></div>`).join('');
 },
 
 ofertas() {
@@ -710,7 +723,8 @@ function funders() {
   if ($('#collabtxt') && net.nInst) $('#collabtxt').innerHTML = `${S.collabsTxt(net.nInst, nc)} <a href="red">${S.seeNet} →</a>`;
 }
 /* ---------- dibujo de la red (d3) ---------- */
-function drawNet(fig, net, opts = {}) {
+async function drawNet(fig, net, opts = {}) {
+  const turno = fig._turno = (fig._turno || 0) + 1;
   const svg = d3.select(fig).select('svg'), tip = fig.querySelector('.nettip');
   const Wd = fig.clientWidth, H = fig.clientHeight;
   svg.attr('viewBox', `0 0 ${Wd} ${H}`).selectAll('*').remove();
@@ -725,7 +739,8 @@ function drawNet(fig, net, opts = {}) {
     .force('charge', d3.forceManyBody().strength(n => n.kind === 'mem' || n.kind === 'old' ? -260 : -110))
     .force('x', d3.forceX(Wd / 2).strength(.04)).force('y', d3.forceY(H / 2).strength(.06 * Wd / H))
     .force('collide', d3.forceCollide(n => r(n) + 3)).stop();
-  for (let i = 0; i < 320; i++) sim.tick();
+  /* en tramos cortos, para que la página siga respondiendo mientras se calcula */
+  for (let i = 0, t = performance.now(); i < 320; i++) { sim.tick(); if (performance.now() - t > 12) { await new Promise(r => setTimeout(r)); if (fig._turno !== turno) return; t = performance.now(); } }
   // encajar en el recuadro
   const q = (a, f) => { const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.max(0, Math.round(f * (s.length - 1))))]; };
   const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y), x0 = q(xs, .03), x1 = q(xs, .97), y0 = q(ys, .03), y1 = q(ys, .97);

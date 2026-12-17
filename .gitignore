@@ -1,0 +1,18 @@
+# entorno y secretos: nunca al repositorio
+.env
+.env.*
+*.pem
+*.key
+
+# temporales
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+
+# exportaciones de publicaciones
+*.bib
+*.ris
+*.xlsx
+*.csv
