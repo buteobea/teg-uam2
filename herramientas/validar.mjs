@@ -59,6 +59,8 @@ if (!errores.length) {
 
   const TIPOS_P = ['life', 'nacional', 'internacional', 'contrato'];
   (W.PROYECTOS || []).forEach((p, i) => { if (!obj(p, 'PROYECTOS')) return; const r = p.t || `PROYECTOS nº ${i + 1}`;
+    if (p.equipo !== undefined && !Array.isArray(p.equipo)) err(r, `«${r}»: "equipo" tiene que ser una lista entre corchetes: ["Nombre", "Nombre"].`);
+    (Array.isArray(p.equipo) ? p.equipo : []).forEach(n => { if (!(W.MIEMBROS || []).some(m => m.nombre === n)) warn(r, `«${r}»: «${n}» no está en MIEMBROS; saldrá como texto, sin ficha.`); });
     if (!txt(p.t)) err(r, `PROYECTOS nº ${i + 1}: falta el título "t".`);
     if (!num(p.ini) || !num(p.fin)) err(r, `Proyecto «${(p.t || '').slice(0, 50)}»: "ini" y "fin" deben ser años sin comillas (p. ej. "ini": 2026).`);
     else if (p.fin < p.ini) err(r, `Proyecto «${p.t.slice(0, 50)}»: el año de fin es anterior al de inicio.`);

@@ -110,6 +110,7 @@ Busca tu nombre con Ctrl + F y cambia el campo. Para añadir un campo que no tie
 - `fin_`: el financiador. `ini`/`fin`: años de inicio y fin (sin comillas).
 - Cuando pasa el año de `fin`, el proyecto se pliega solo en «Ver los proyectos finalizados».
 - Cada proyecto tiene su propia página, que se crea sola. `resumen` y `web` aparecen en ella.
+- `equipo` (opcional): quién más participa, además del IP, con el nombre exacto de `MIEMBROS`, por ejemplo `"equipo": ["Julia Zurdo Jordá", "Israel Hervás Bengochea"]`. Salen con su foto en la página del proyecto, y el proyecto aparece en sus fichas. Los nombres que no están en `MIEMBROS` salen como texto en «También participan».
 
 ### Añadir una publicación a mano → `PUBLICACIONES`
 
