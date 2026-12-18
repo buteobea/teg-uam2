@@ -1415,7 +1415,7 @@ window.FINANCIADORES = [
   {"n": "CNPq (Brasil)", "n_en": "CNPq (Brazil)", "tipo": "internacional", "url": "https://www.gov.br/cnpq", "buscar": "CNPq"},
   {"n": "Fundação para a Ciência e a Tecnologia (Portugal)", "tipo": "internacional", "url": "https://www.fct.pt", "buscar": "FCT"},
   {"n": "National Geographic Society", "tipo": "internacional", "url": "https://www.nationalgeographic.org", "buscar": "National Geographic"},
-  {"n": "TotalEnergies Renovables", "n_en": "TotalEnergies Renewables", "tipo": "empresa", "url": "", "buscar": "Total ?Ener"},
+  {"n": "Cátedra Steppe Forward (UAM)", "n_en": "Steppe Forward Chair (UAM)", "tipo": "publico", "url": "https://steppeforward.eu/", "buscar": "Steppe Forward|Total ?Ener"},
   {"n": "EDP Renovables", "n_en": "EDP Renewables", "tipo": "empresa", "url": "", "buscar": "EDP"},
   {"n": "TRAGSATEC", "tipo": "empresa", "url": "", "buscar": "TRAGSATEC"},
   {"n": "Junta de Andalucía · Agencia de Obra Pública", "n_en": "Regional Government of Andalusia · Public Works Agency", "tipo": "publico", "url": "", "buscar": "Junta de Andalucía"},
