@@ -19,24 +19,28 @@ for (const nombre of Object.keys(W)) {
       if (!enlaces.has(u)) enlaces.set(u, new Set()); enlaces.get(u).add(`${donde} («${k}»)`);
     } });
 }
+/** Una petición con tiempo máximo garantizado (algunas webs aceptan la conexión y no responden nunca). */
+function pedir(u, metodo) {
+  const ctl = new AbortController();
+  return Promise.race([
+    fetch(u, { method: metodo, redirect: 'follow', signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (TEG-UAM; revisión de enlaces; +https://teguam.es)', 'Accept': 'text/html,*/*' } })
+      .then(r => { ctl.abort(); return r.status; }),
+    new Promise(res => setTimeout(() => { ctl.abort(); res('tiempo'); }, 15000))
+  ]).catch(e => 'red');
+}
 async function prueba(u) {
-  for (const metodo of ['HEAD', 'GET']) {
-    try {
-      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 25000);
-      const r = await fetch(u, { method: metodo, redirect: 'follow', signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (TEG-UAM; revisión de enlaces; +https://teguam.es)', 'Accept': 'text/html,*/*' } });
-      clearTimeout(t); try { await r.body?.cancel(); } catch {}
-      if (r.ok || [401, 403, 405, 429, 999].includes(r.status) || r.status >= 500 && metodo === 'HEAD') { if (metodo === 'HEAD' && r.status >= 400) continue; return null; }
-      if (metodo === 'GET') return `${r.status}`;
-    } catch (e) { if (metodo === 'GET') return e.name === 'AbortError' ? 'no responde (tiempo agotado)' : 'no existe el servidor o no responde'; }
-  }
-  return null;
+  let s = await pedir(u, 'HEAD');
+  if (s === 'tiempo' || s === 'red' || s >= 400) s = await pedir(u, 'GET');  // hay servidores que no aceptan HEAD
+  if (typeof s === 'number') return s < 400 || [401, 403, 405, 429, 999].includes(s) || s >= 500 ? null : String(s);
+  return s === 'tiempo' ? 'no responde (tiempo agotado)' : 'no existe el servidor o no responde';
 }
 const lista = [...enlaces.keys()], rotos = [];
-for (let i = 0; i < lista.length; i += 8) {
-  const res = await Promise.all(lista.slice(i, i + 8).map(async u => [u, await prueba(u)]));
-  for (const [u, e] of res) if (e) { await new Promise(r => setTimeout(r, 3000)); const e2 = await prueba(u); if (e2 && !/^5/.test(e2)) rotos.push([u, e2]); }
-}
+const tanda = async us => { const out = []; for (let i = 0; i < us.length; i += 16) out.push(...await Promise.all(us.slice(i, i + 16).map(async u => [u, await prueba(u)]))); return out; };
+const fallan = (await tanda(lista)).filter(([u, e]) => { console.log(e ? '✗' : '✓', u, e || ''); return e; }).map(([u]) => u);
+await new Promise(r => setTimeout(r, 5000));
+for (const [u, e] of await tanda(fallan)) if (e) rotos.push([u, e]);   // solo cuenta lo que falla dos veces
 const aviso = rotos.length ? `Revisión mensual de los enlaces a otras webs que hay en \`datos.js\` (${lista.length} enlaces). Estos no funcionan:\n\n` +
   rotos.map(([u, e]) => `- [ ] ${u} — **${e}**\n  ${[...enlaces.get(u)].join('; ')}`).join('\n') +
   `\n\nPara arreglarlo, busca el enlace en \`datos.js\` y cámbialo por el nuevo o bórralo. Este aviso se actualiza solo cada mes; ciérralo cuando esté revisado.` : '';
 informe({ resumen: [`${lista.length} enlaces revisados, ${rotos.length} rotos.`], aviso });
+process.exit(0); // no esperar a conexiones que se quedan abiertas
