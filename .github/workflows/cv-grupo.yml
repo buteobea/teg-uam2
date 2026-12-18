@@ -1,6 +1,6 @@
 # CV del grupo en Word, para convocatorias e informes. NO se publica en la web.
-# Como el repositorio es público, el Word va dentro de un .zip con contraseña (secreto CV_CLAVE,
-# en Settings → Secrets and variables → Actions). Sin ese secreto no se genera nada. Se guarda 90 días.
+# Como el repositorio es público, el Word va protegido con contraseña (la pide Word al abrirlo; secreto
+# CV_CLAVE, en Settings → Secrets and variables → Actions). Sin ese secreto no se genera nada. Se guarda 90 días.
 # Se genera el día 1 de cada mes. Para uno al momento o con otros años:
 # Actions → «CV del grupo» → Run workflow. Explicación en herramientas/cv-grupo.mjs.
 name: "CV del grupo"
@@ -39,11 +39,12 @@ jobs:
           npm install --no-save --silent docx@9
           f="CV-TEG-UAM-$(date +%Y-%m-%d).docx"
           node herramientas/cv-grupo.mjs "$f"
-          7z a -tzip -mem=AES256 -p"$CLAVE" -bso0 CV-TEG-UAM.zip "$f" && rm "$f"
+          pip install --quiet msoffcrypto-tool
+          mkdir cv && msoffcrypto-tool -e -p "$CLAVE" "$f" "cv/$f" && rm "$f"
           echo "### CV del grupo listo" >> "$GITHUB_STEP_SUMMARY"
-          echo "Descárgalo abajo, en **Artifacts** → **CV-TEG-UAM**. Se abre con la contraseña del grupo (con 7-Zip en Windows; en Mac, con Keka o The Unarchiver)." >> "$GITHUB_STEP_SUMMARY"
+          echo "Descárgalo abajo, en **Artifacts** → **CV-TEG-UAM**. Dentro está el Word: al abrirlo pide la contraseña del grupo." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: CV-TEG-UAM
-          path: CV-TEG-UAM.zip
+          path: cv/
           retention-days: 90

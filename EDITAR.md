@@ -43,7 +43,7 @@ Al enviarlo, en un minuto aparece un comentario con lo que cambiará en la web (
 Cada día 1 de mes se genera un **CV de todo el grupo en Word**: cifras, líneas, miembros, proyectos con financiador e importe, tesis, premios, publicaciones y datos publicados. **No está en la web**; solo puede descargarlo quien tiene acceso al repositorio:
 
 1. Abre la pestaña **Actions** → **CV del grupo** y entra en la ejecución más reciente.
-2. Abajo, en **Artifacts**, pulsa **CV-TEG-UAM**. Se descarga un .zip; dentro hay otro .zip con el Word, **protegido con la contraseña del grupo** (pídesela a la comisión). En Windows se abre con 7-Zip; en Mac, con Keka o The Unarchiver.
+2. Abajo, en **Artifacts**, pulsa **CV-TEG-UAM**. Se descarga un .zip con el Word dentro; al abrirlo, **Word pide la contraseña del grupo** (pídesela a la comisión).
 
 Para uno al momento o con otros años (por defecto, 10 años de proyectos y tesis y 5 de publicaciones): **Run workflow**, cambia los años y pulsa el botón verde. Tarda un minuto. Revisa las cifras antes de enviarlo: salen de lo que hay en la web.
 
