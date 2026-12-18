@@ -1,0 +1,84 @@
+# Formularios de la web (pestaña Issues → New issue): ficha, proyecto, publicación, noticia y fotos.
+# · Al abrir o editar uno: se comprueba y se comenta qué cambiará en la web.
+# · Al marcar «Publicar en la web» (o poner la etiqueta «publicar») alguien con permiso de escritura:
+#   se aplica en datos.js (y se guardan las fotos), se comprueba, se guarda y se cierra el formulario.
+# El trabajo lo hacen herramientas/formulario.mjs y herramientas/foto.py.
+name: "Formularios"
+on:
+  issues:
+    types: [opened, edited, labeled]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: formularios-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  formulario:
+    if: >-
+      github.event.issue.state == 'open' && (
+      contains(github.event.issue.labels.*.name, 'form-ficha') || contains(github.event.issue.labels.*.name, 'form-proyecto') ||
+      contains(github.event.issue.labels.*.name, 'form-publicacion') || contains(github.event.issue.labels.*.name, 'form-noticia') ||
+      contains(github.event.issue.labels.*.name, 'form-foto')) &&
+      (github.event.action != 'labeled' || github.event.label.name == 'publicar')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CUERPO: ${{ github.event.issue.body }}
+      NUMERO: ${{ github.event.issue.number }}
+      QUIEN: ${{ github.event.sender.login }}
+      ETIQUETAS: ${{ join(github.event.issue.labels.*.name, ' ') }}
+      SALIDA: /tmp/teg-auto
+    steps:
+      - name: ¿Comprobar o publicar?
+        id: modo
+        run: |
+          modo=vista
+          if [ "${{ github.event.action }}" = "labeled" ] || { [ "${{ github.event.action }}" = "edited" ] && printf '%s' "$CUERPO" | grep -qF -- '- [x] **Publicar en la web**'; }; then
+            p=$(gh api "repos/${{ github.repository }}/collaborators/$QUIEN/permission" --jq .permission 2>/dev/null || echo none)
+            case "$p" in admin|maintain|write) modo=publicar;;
+              *) gh issue comment "$NUMERO" -R "${{ github.repository }}" --body "Solo la comisión de la web puede marcar **Publicar en la web**. Ya lo verán y lo publicarán."; exit 0;; esac
+          fi
+          for t in $ETIQUETAS; do case "$t" in form-*) echo "tipo=$t" >> "$GITHUB_OUTPUT";; esac; done
+          echo "modo=$modo" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.modo.outputs.modo
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        if: steps.modo.outputs.modo
+        with:
+          node-version: 20
+      - name: Leer el formulario
+        id: leer
+        if: steps.modo.outputs.modo
+        env:
+          TIPO: ${{ steps.modo.outputs.tipo }}
+          MODO: ${{ steps.modo.outputs.modo }}
+        run: |
+          if node herramientas/formulario.mjs; then echo "ok=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Fotos
+        if: steps.leer.outputs.ok == '1' && steps.modo.outputs.modo == 'publicar'
+        run: |
+          if [ "$(cat /tmp/teg-form/fotos.json)" != "[]" ]; then pip install --quiet pillow && python3 herramientas/foto.py; fi
+      - name: Comprobar datos.js
+        id: validar
+        if: steps.leer.outputs.ok == '1' && steps.modo.outputs.modo == 'publicar'
+        run: |
+          if ! node herramientas/validar.mjs > /tmp/validar.txt 2>&1; then
+            cat /tmp/validar.txt
+            { echo "⚠️ **No se ha podido publicar**: el resultado tiene un dato que la web no acepta."; echo; echo '```'; grep -i "error" /tmp/validar.txt | head -5; echo '```'; echo; echo "Corrige el formulario y vuelve a marcar la casilla."; } > /tmp/teg-form/mensaje.md
+            git checkout -- . ; git clean -fdq img; exit 1
+          fi
+      - uses: ./.github/actions/guardar
+        if: steps.leer.outputs.ok == '1' && steps.modo.outputs.modo == 'publicar'
+        with:
+          mensaje: "Formulario #${{ github.event.issue.number }}"
+      - name: Comentar
+        if: always() && steps.modo.outputs.modo
+        run: |
+          f=/tmp/teg-form/mensaje.md
+          if [ "${{ job.status }}" = "success" ] && [ -s /tmp/teg-form/ok.md ]; then f=/tmp/teg-form/ok.md; fi
+          [ -s "$f" ] || { echo "No he podido terminar. Puede ser un fallo puntual (por ejemplo, al descargar una foto): edita el formulario sin cambiar nada y vuelve a marcar la casilla. El detalle está en la pestaña Actions." > "$f"; }
+          gh issue comment "$NUMERO" -R "${{ github.repository }}" --body-file "$f"
+          if [ "$f" = /tmp/teg-form/ok.md ]; then gh issue close "$NUMERO" -R "${{ github.repository }}"; fi

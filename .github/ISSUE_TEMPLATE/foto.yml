@@ -1,0 +1,65 @@
+name: "📷 Enviar fotos a la galería"
+description: "Fotos de campo, especies, paisajes o del grupo."
+title: "[Galería] "
+labels: ["form-foto"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Puedes subir hasta 6 fotos con el mismo pie. Se reducen solas y se les quitan los datos de la cámara (incluida la ubicación GPS).
+        
+        Cuando lo envíes, se comprobará solo y verás un comentario con lo que va a cambiar. Se publica cuando alguien de la comisión de la web marque **Publicar en la web**. Para corregir algo antes, edita el formulario (menú **···** → *Edit*).
+  - type: textarea
+    id: fotos
+    attributes:
+      label: "Foto o fotos"
+      description: "Arrástralas aquí y espera a que terminen de subir."
+    validations:
+      required: true
+  - type: input
+    id: pie
+    attributes:
+      label: "Pie de foto"
+      placeholder: "Macho de alondra ricotí cantando"
+    validations:
+      required: true
+  - type: input
+    id: pie_en
+    attributes:
+      label: "Pie en inglés"
+  - type: input
+    id: autor
+    attributes:
+      label: "Autor/a de la foto"
+      placeholder: "Adrián Barrero (TEG-UAM)"
+    validations:
+      required: true
+  - type: input
+    id: lugar
+    attributes:
+      label: "Lugar"
+      placeholder: "Páramos de Soria"
+  - type: dropdown
+    id: linea
+    attributes:
+      label: "Línea de investigación"
+      options:
+        - Ecología de vertebrados terrestres
+        - Ecología agraria
+        - Pastizales y matorrales mediterráneos
+        - Evaluación y restauración ambiental
+        - Biogeografía, macroecología y paleoecología
+  - type: checkboxes
+    id: permiso
+    attributes:
+      label: Permiso
+      options:
+        - label: La persona autora da permiso para publicar la foto en la web del grupo
+          required: true
+  - type: checkboxes
+    id: revision
+    attributes:
+      label: Revisión
+      description: Lo marca alguien de la comisión de la web cuando esté todo bien. No lo marques tú.
+      options:
+        - label: "**Publicar en la web**"

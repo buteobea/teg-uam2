@@ -1,0 +1,35 @@
+# Retira las ofertas cuyo plazo ha pasado y cierra su formulario — todos los días a primera hora.
+name: "Ofertas caducadas"
+on:
+  schedule:
+    - cron: "13 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: ofertas
+  cancel-in-progress: false
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+    env:
+      SALIDA: /tmp/teg-auto
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Retirar las caducadas
+        run: node herramientas/caducar-ofertas.mjs
+      - name: Comprobar datos.js
+        run: node herramientas/validar.mjs
+      - uses: ./.github/actions/guardar
+        with:
+          mensaje: "Ofertas: retiradas las que han pasado de plazo"
+      - name: Cerrar sus formularios
+        run: |
+          for n in $(cat /tmp/teg-auto/issues.txt); do
+            gh issue close "$n" -R "${{ github.repository }}" --comment "⏰ El plazo de esta oferta ha terminado y se ha retirado de la web. Si sigue abierta, pulsa «Reopen issue» y cambia la fecha límite." || true
+          done

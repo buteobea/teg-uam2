@@ -1,0 +1,29 @@
+# Enlaces rotos — el día 5 de cada mes. Explicación al principio de herramientas/auto-enlaces.mjs.
+# No cambia la web: solo abre o actualiza el aviso «Enlaces rotos». Se puede lanzar a mano: Actions → «Enlaces rotos» → Run workflow.
+name: "Enlaces rotos"
+on:
+  schedule:
+    - cron: "29 6 5 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+    env:
+      SALIDA: /tmp/teg-auto
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Revisar enlaces
+        run: node herramientas/auto-enlaces.mjs
+      - name: Avisar
+        run: |
+          f=/tmp/teg-auto/aviso.md; [ -s "$f" ] || { echo "Ningún enlace roto."; exit 0; }
+          n=$(gh issue list -R "${{ github.repository }}" --label enlaces-rotos --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue edit "$n" -R "${{ github.repository }}" --body-file "$f"
+          else gh label create enlaces-rotos -R "${{ github.repository }}" --color d93f0b 2>/dev/null || true; gh issue create -R "${{ github.repository }}" --title "Enlaces rotos en la web" --label enlaces-rotos --body-file "$f"; fi

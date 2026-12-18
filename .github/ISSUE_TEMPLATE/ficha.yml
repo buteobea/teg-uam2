@@ -1,0 +1,92 @@
+name: "👤 Actualizar mi ficha"
+description: "Cambia tu foto, puesto, biografía, líneas, ORCID, despacho…"
+title: "[Ficha] "
+labels: ["form-ficha"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Rellena **solo lo que quieras cambiar**; lo que dejes vacío se queda como está. Para borrar un dato, escribe un guion (-).
+        
+        Cuando lo envíes, se comprobará solo y verás un comentario con lo que va a cambiar. Se publica cuando alguien de la comisión de la web marque **Publicar en la web**. Para corregir algo antes, edita el formulario (menú **···** → *Edit*).
+  - type: input
+    id: nombre
+    attributes:
+      label: "Tu nombre, tal como aparece en la web"
+      placeholder: "Beatriz Cortés Caballero"
+    validations:
+      required: true
+  - type: input
+    id: puesto
+    attributes:
+      label: "Puesto"
+      placeholder: "Investigadora predoctoral (contrato FPI)"
+  - type: input
+    id: puesto_en
+    attributes:
+      label: "Puesto en inglés"
+      placeholder: "PhD researcher (FPI contract)"
+  - type: textarea
+    id: bio
+    attributes:
+      label: "Biografía breve"
+      description: "Dos o tres frases: formación, qué investigas y con qué."
+  - type: textarea
+    id: bio_en
+    attributes:
+      label: "Biografía en inglés"
+  - type: dropdown
+    id: lineas
+    attributes:
+      label: "Líneas de investigación"
+      description: "Elige una o varias. Si no eliges ninguna, se quedan las que tienes."
+      multiple: true
+      options:
+        - Ecología de vertebrados terrestres
+        - Ecología agraria
+        - Pastizales y matorrales mediterráneos
+        - Evaluación y restauración ambiental
+        - Biogeografía, macroecología y paleoecología
+  - type: input
+    id: orcid
+    attributes:
+      label: "ORCID"
+      placeholder: "0000-0002-1825-0097"
+  - type: input
+    id: web
+    attributes:
+      label: "Web personal"
+      placeholder: "https://…"
+  - type: input
+    id: rg
+    attributes:
+      label: "ResearchGate"
+      placeholder: "https://www.researchgate.net/profile/…"
+  - type: input
+    id: despacho
+    attributes:
+      label: "Despacho"
+      placeholder: "C-115 · Edificio de Biología"
+  - type: input
+    id: tel
+    attributes:
+      label: "Teléfono"
+      placeholder: "914 978 271"
+  - type: input
+    id: firma
+    attributes:
+      label: "Cómo firmas tus artículos"
+      description: "Formas en que sale tu apellido en las autorías, separadas por comas. Sirve para enlazar tus publicaciones."
+      placeholder: "Cortés-Caballero, B. Cortés"
+  - type: textarea
+    id: foto
+    attributes:
+      label: "Foto"
+      description: "Arrastra aquí una foto tuya (de cara, con buena luz). Se recorta cuadrada."
+  - type: checkboxes
+    id: revision
+    attributes:
+      label: Revisión
+      description: Lo marca alguien de la comisión de la web cuando esté todo bien. No lo marques tú.
+      options:
+        - label: "**Publicar en la web**"

@@ -8,6 +8,7 @@ Esta guía es para cualquier miembro del grupo. No hace falta saber programar ni
 
 ## Índice
 
+0. [La forma fácil: formularios](#0-la-forma-fácil-formularios)
 1. [Antes de empezar (solo la primera vez)](#1-antes-de-empezar-solo-la-primera-vez)
 2. [Cómo se edita, paso a paso](#2-cómo-se-edita-paso-a-paso)
 3. [Las 5 reglas para no romper nada](#3-las-5-reglas-para-no-romper-nada)
@@ -20,6 +21,22 @@ Esta guía es para cualquier miembro del grupo. No hace falta saber programar ni
 9. [Preguntas frecuentes](#9-preguntas-frecuentes)
 
 ---
+
+## 0. La forma fácil: formularios
+
+Para lo más habitual no hace falta tocar `datos.js`: rellena un formulario. Solo necesitas una cuenta de GitHub (no hace falta ser colaborador/a).
+
+| Para… | Formulario |
+|---|---|
+| Cambiar tu foto, puesto, biografía, líneas, ORCID, despacho… | [👤 Actualizar mi ficha](https://github.com/teg-uam/teg-uam/issues/new?template=ficha.yml) |
+| Añadir un proyecto o el equipo que participa | [🔬 Añadir o actualizar un proyecto](https://github.com/teg-uam/teg-uam/issues/new?template=proyecto.yml) |
+| Añadir un libro, capítulo o divulgación | [📄 Añadir una publicación](https://github.com/teg-uam/teg-uam/issues/new?template=publicacion.yml) |
+| Proponer una noticia | [📰 Proponer una noticia](https://github.com/teg-uam/teg-uam/issues/new?template=noticia.yml) |
+| Enviar fotos a la galería | [📷 Enviar fotos a la galería](https://github.com/teg-uam/teg-uam/issues/new?template=foto.yml) |
+| Publicar una oferta (TFG, TFM, tesis, contrato) | [📢 Nueva oferta](https://github.com/teg-uam/teg-uam/issues/new?template=oferta.yml) |
+| Avisar de un error | [🐞 Avisar de un error](https://github.com/teg-uam/teg-uam/issues/new?template=error.yml) |
+
+Al enviarlo, en un minuto aparece un comentario con lo que cambiará en la web (o con lo que falta corregir). **Se publica cuando alguien de la comisión marca la casilla «Publicar en la web»** del formulario; entonces se aplica, se comprueba y el formulario se cierra solo. Las fotos se reducen y se les quitan los datos de la cámara (también el GPS). Las ofertas de miembros colaboradores se publican sin esperar, como hasta ahora.
 
 ## 1. Antes de empezar (solo la primera vez)
 
@@ -258,6 +275,8 @@ Los textos que no son datos (la presentación de la portada, «Formación», «C
 - **Datos y código publicados** (Zenodo, GBIF, Dryad…): una vez al mes, por el ORCID de cada miembro.
 - **Proyectos:** una vez al mes se abre un aviso **«Proyectos sugeridos»** con las ayudas que aparecen en los artículos y no están en la web. Para añadirlos, sigue la receta de `PROYECTOS`.
 - **Noticias:** una vez al mes, cada noticia que menciona al grupo o a sus miembros se abre como aviso **«Noticia: …»**. Para publicarla, ábrela y **marca la casilla «Publicar en la web»** (antes puedes corregir el texto con ··· → Edit); también vale ponerle la etiqueta **`publicar`** o copiarla a mano en `NOVEDADES`. Si no interesa, ciérrala.
+- **Enlaces rotos:** el día 5 de cada mes se revisan los enlaces a otras webs y, si alguno falla, se abre o actualiza el aviso **«Enlaces rotos en la web»** con dónde está cada uno. No cambia nada solo.
+- **Ofertas caducadas:** cada noche se retiran las ofertas cuyo plazo ha terminado y se cierra su formulario.
 - **Espectrograma de la portada:** cambia cada mes a otra grabación real de Xeno-canto (licencia CC BY-NC-SA 4.0, sin sonido). Para añadir grabaciones, ver el `README.md`.
 
 ## 8. Si algo sale mal

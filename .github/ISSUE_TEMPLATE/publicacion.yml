@@ -1,0 +1,82 @@
+name: "📄 Añadir una publicación"
+description: "Libros, capítulos, divulgación o artículos que no han aparecido solos."
+title: "[Publicación] "
+labels: ["form-publicacion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Los artículos con DOI se añaden solos cada dos semanas. Usa esto para lo que no aparezca.
+        
+        Cuando lo envíes, se comprobará solo y verás un comentario con lo que va a cambiar. Se publica cuando alguien de la comisión de la web marque **Publicar en la web**. Para corregir algo antes, edita el formulario (menú **···** → *Edit*).
+  - type: input
+    id: a
+    attributes:
+      label: "Año"
+      placeholder: "2026"
+    validations:
+      required: true
+  - type: input
+    id: au
+    attributes:
+      label: "Autores"
+      description: "Como en la publicación."
+      placeholder: "Cortés-Caballero, B.; Barrero, A.; Traba, J."
+    validations:
+      required: true
+  - type: input
+    id: t
+    attributes:
+      label: "Título"
+    validations:
+      required: true
+  - type: input
+    id: r
+    attributes:
+      label: "Revista, libro o medio"
+      description: "Para un capítulo: editores y título del libro."
+      placeholder: "Ardeola"
+    validations:
+      required: true
+  - type: input
+    id: v
+    attributes:
+      label: "Volumen y páginas"
+      placeholder: "73(1): 45-67"
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: "Tipo"
+      options:
+        - Artículo
+        - Libro o capítulo
+        - Divulgación
+        - Nota, editorial o carta
+        - Prensa
+    validations:
+      required: true
+  - type: input
+    id: doi
+    attributes:
+      label: "DOI"
+      placeholder: "10.13157/arla.73.1.2026.ra3"
+  - type: input
+    id: url
+    attributes:
+      label: "Enlace (si no tiene DOI)"
+      placeholder: "https://…"
+  - type: dropdown
+    id: oa
+    attributes:
+      label: "¿Está en acceso abierto?"
+      options:
+        - Sí
+        - No
+        - No lo sé
+  - type: checkboxes
+    id: revision
+    attributes:
+      label: Revisión
+      description: Lo marca alguien de la comisión de la web cuando esté todo bien. No lo marques tú.
+      options:
+        - label: "**Publicar en la web**"

@@ -1,0 +1,28 @@
+name: "🐞 Avisar de un error en la web"
+description: "Un dato mal, un enlace roto, algo que se ve raro…"
+title: "[Error] "
+labels: ["error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por avisar. Quien mantiene la web lo revisará.
+  - type: input
+    id: pagina
+    attributes:
+      label: "Página"
+      description: "Copia la dirección de la página donde está el error."
+      placeholder: "https://teguam.es/equipo"
+    validations:
+      required: true
+  - type: textarea
+    id: que
+    attributes:
+      label: "Qué está mal y cómo debería ser"
+    validations:
+      required: true
+  - type: textarea
+    id: captura
+    attributes:
+      label: "Captura de pantalla (opcional)"
+      description: "Arrástrala aquí."

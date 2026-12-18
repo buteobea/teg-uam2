@@ -1,0 +1,111 @@
+name: "🔬 Añadir o actualizar un proyecto"
+description: "Proyectos de investigación, LIFE, contratos y convenios del grupo."
+title: "[Proyecto] "
+labels: ["form-proyecto"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Si el proyecto ya está en la web (mismo título o referencia), se actualiza con lo que rellenes.
+        
+        Cuando lo envíes, se comprobará solo y verás un comentario con lo que va a cambiar. Se publica cuando alguien de la comisión de la web marque **Publicar en la web**. Para corregir algo antes, edita el formulario (menú **···** → *Edit*).
+  - type: input
+    id: t
+    attributes:
+      label: "Título del proyecto"
+      placeholder: "DUNGPOOL: pool de especies y ensamblaje de escarabajos coprófagos"
+    validations:
+      required: true
+  - type: input
+    id: t_en
+    attributes:
+      label: "Título en inglés"
+  - type: input
+    id: ref
+    attributes:
+      label: "Referencia"
+      placeholder: "PID2026-000000OB-I00"
+  - type: input
+    id: fin_
+    attributes:
+      label: "Financiador"
+      placeholder: "Agencia Estatal de Investigación"
+    validations:
+      required: true
+  - type: input
+    id: ini
+    attributes:
+      label: "Año de inicio"
+      placeholder: "2026"
+    validations:
+      required: true
+  - type: input
+    id: fin
+    attributes:
+      label: "Año de fin"
+      placeholder: "2029"
+    validations:
+      required: true
+  - type: input
+    id: ip
+    attributes:
+      label: "Investigador/a principal (IP)"
+      description: "Si hay dos, sepáralos con una coma."
+      placeholder: "Juan Traba"
+    validations:
+      required: true
+  - type: textarea
+    id: equipo
+    attributes:
+      label: "Equipo del TEG que participa"
+      description: "Nombre y apellido de cada persona, separados por comas. Si es alguien de fuera del grupo, sale como texto."
+      placeholder: "Julia Zurdo, Israel Hervás"
+  - type: dropdown
+    id: linea
+    attributes:
+      label: "Línea de investigación"
+      options:
+        - Ecología de vertebrados terrestres
+        - Ecología agraria
+        - Pastizales y matorrales mediterráneos
+        - Evaluación y restauración ambiental
+        - Biogeografía, macroecología y paleoecología
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: "Tipo de proyecto"
+      options:
+        - LIFE
+        - Plan Estatal u otro nacional o autonómico
+        - Internacional
+        - Contrato o convenio
+    validations:
+      required: true
+  - type: input
+    id: eur
+    attributes:
+      label: "Presupuesto"
+      placeholder: "150.000 €"
+  - type: input
+    id: web
+    attributes:
+      label: "Web del proyecto"
+      placeholder: "https://…"
+  - type: textarea
+    id: resumen
+    attributes:
+      label: "Resumen"
+      description: "Qué estudia el proyecto, en 2-4 frases."
+  - type: textarea
+    id: resumen_en
+    attributes:
+      label: "Resumen en inglés"
+  - type: checkboxes
+    id: revision
+    attributes:
+      label: Revisión
+      description: Lo marca alguien de la comisión de la web cuando esté todo bien. No lo marques tú.
+      options:
+        - label: "**Publicar en la web**"
