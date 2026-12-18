@@ -1,0 +1,42 @@
+# CV del grupo en Word, para convocatorias e informes. NO se publica en la web:
+# queda para descargar aquí, en Actions, solo para quien tiene acceso al repositorio (90 días).
+# Se genera el día 1 de cada mes. Para uno al momento o con otros años:
+# Actions → «CV del grupo» → Run workflow. Explicación en herramientas/cv-grupo.mjs.
+name: "CV del grupo"
+on:
+  schedule:
+    - cron: "3 7 1 * *"
+  workflow_dispatch:
+    inputs:
+      anios:
+        description: "Años de proyectos, tesis y premios"
+        default: "10"
+      anios_pub:
+        description: "Años de publicaciones"
+        default: "5"
+permissions:
+  contents: read
+jobs:
+  cv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generar el CV
+        env:
+          ANIOS: ${{ inputs.anios || '10' }}
+          ANIOS_PUB: ${{ inputs.anios_pub || '5' }}
+        run: |
+          npm install --no-save --silent docx@9
+          f="CV-TEG-UAM-$(date +%Y-%m-%d).docx"
+          node herramientas/cv-grupo.mjs "$f"
+          echo "ARCHIVO=$f" >> "$GITHUB_ENV"
+          echo "### CV del grupo listo" >> "$GITHUB_STEP_SUMMARY"
+          echo "Descárgalo abajo, en **Artifacts** → **CV-TEG-UAM**." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CV-TEG-UAM
+          path: ${{ env.ARCHIVO }}
+          retention-days: 90

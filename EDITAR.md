@@ -38,6 +38,15 @@ Para lo más habitual no hace falta tocar `datos.js`: rellena un formulario. Sol
 
 Al enviarlo, en un minuto aparece un comentario con lo que cambiará en la web (o con lo que falta corregir). **Se publica cuando alguien de la comisión marca la casilla «Publicar en la web»** del formulario; entonces se aplica, se comprueba y el formulario se cierra solo. Las fotos se reducen y se les quitan los datos de la cámara (también el GPS). Las ofertas de miembros colaboradores se publican sin esperar, como hasta ahora.
 
+### CV del grupo (para convocatorias)
+
+Cada día 1 de mes se genera un **CV de todo el grupo en Word**: cifras, líneas, miembros, proyectos con financiador e importe, tesis, premios, publicaciones y datos publicados. **No está en la web**; solo puede descargarlo quien tiene acceso al repositorio:
+
+1. Abre la pestaña **Actions** → **CV del grupo** y entra en la ejecución más reciente.
+2. Abajo, en **Artifacts**, pulsa **CV-TEG-UAM** (se descarga un .zip con el Word dentro).
+
+Para uno al momento o con otros años (por defecto, 10 años de proyectos y tesis y 5 de publicaciones): **Run workflow**, cambia los años y pulsa el botón verde. Tarda un minuto. Revisa las cifras antes de enviarlo: salen de lo que hay en la web.
+
 ## 1. Antes de empezar (solo la primera vez)
 
 1. Crea una cuenta gratuita en [github.com](https://github.com/signup) (sirve el correo de la UAM).
