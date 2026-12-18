@@ -6,10 +6,10 @@
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { execFileSync } from 'node:child_process';
 const D = path.resolve(process.argv[2] || '_site'), f = (...p) => path.join(D, ...p), leer = x => fs.readFileSync(f(x), 'utf8');
 if (!fs.existsSync(f('index.html')) || fs.existsSync(f('.git'))) { console.error('Indica la carpeta de la copia que se va a publicar.'); process.exit(1); }
-const SIN_PUB = ['equipo', 'proyecto', 'mapa', 'tesis', 'galeria', 'ofertas'], PARTES = 48;
+const SIN_PUB = ['equipo', 'proyecto', 'mapa', 'tesis', 'galeria', 'ofertas', 'contacto'], PARTES = 48;
 
 const c = { window: {} }; vm.createContext(c); vm.runInContext(leer('datos.js'), c); const W = c.window;
-const minis = (W.MIEMBROS || []).map(m => m.foto).filter(x => x && fs.existsSync(f('img/tarjetas/mini', path.parse(x).name + '.webp')));
+const minis = [...(W.MIEMBROS || []).map(m => m.foto), ...(W.GALERIA || []).map(g => g.img)].filter(x => x && fs.existsSync(f(x.startsWith('img/galeria/') ? 'img/tarjetas/gal' : 'img/tarjetas/mini', path.parse(x).name + '.webp')));
 const escribe = (nombre, omitir) => fs.writeFileSync(f(nombre), Object.entries(W).filter(([k]) => !omitir.includes(k)).map(([k, v]) => `window.${k}=${JSON.stringify(v)};`).join('\n') + `\nwindow.RESUMENES_PARTES=${PARTES};window.MINIS=${JSON.stringify(minis)};\n`);
 escribe('datos-base.js', ['PUBLICACIONES']); escribe('datos.js', []);
 

@@ -74,6 +74,10 @@ Cada una es un archivo en `.github/workflows/` que ejecuta un script de `herrami
 | Noticias que mencionan al grupo | día 3 | Noticias de la UAM + Google News | un aviso `propuesta-noticia` por noticia; **para publicarla, marcar su casilla «Publicar en la web» o ponerle la etiqueta `publicar`**; cerrarlo la descarta |
 | Proyectos sugeridos | día 3 | Financiación declarada en los artículos (OpenAlex) | aviso `revisar-proyectos` con las ayudas que no están en `PROYECTOS` |
 | Espectrograma del mes | día 1 | Biblioteca de grabaciones de Xeno-canto | `espectrograma.js` |
+| Enlaces rotos | día 5 | Los enlaces a otras webs de `datos.js` | aviso `enlaces-rotos` (no cambia nada) |
+| CV del grupo | día 1 | Todo `datos.js` | Word con contraseña para descargar en *Actions* (no se publica); ver EDITAR.md |
+| Ofertas caducadas | cada noche | `OFERTAS` | retira las que han pasado de plazo y cierra su formulario |
+
 
 Limitaciones conocidas: TESEO no se puede consultar automáticamente (se usa el repositorio de la UAM); CORDIS no permite buscar por investigador (los proyectos se deducen de la financiación de los artículos); Xeno-canto bloquea los servidores de GitHub, por eso los espectrogramas se preparan antes y se guardan en una biblioteca. **Clave de OpenAlex (recomendada):** sin ella, el cupo diario gratuito de OpenAlex se comparte con todos los usuarios de GitHub y a veces se agota; entonces la automatización avisa con un triángulo amarillo y conserva los datos anteriores. Para tener cupo propio: pedir una clave gratuita en [openalex.org/settings/api](https://openalex.org/settings/api) y guardarla en *Settings → Secrets and variables → Actions → New repository secret* con el nombre `OPENALEX_API_KEY`. Algunas automatizaciones usan además la variable opcional `OPENALEX_EMAIL` (*Settings → Secrets and variables → Actions → Variables*).
 
@@ -99,9 +103,13 @@ Con [GoatCounter](https://www.goatcounter.com) (gratuito, sin cookies, no necesi
 `.github/workflows/publicar.yml` se ejecuta en cada cambio:
 
 1. **Comprueba** `datos.js` con `herramientas/validar.mjs` (comas y comillas, campos obligatorios, años, líneas que existen, fotos que existen…). Si hay errores, marca el cambio con una ✗, indica la línea y **no publica**: sigue en línea la última versión correcta. También se puede ejecutar en local: `node herramientas/validar.mjs`.
-2. **Publica** la web en GitHub Pages: monta las páginas desde `paginas/`, genera `sitemap.xml` (para Google) y reduce las fotos grandes de la galería.
+2. **Publica** la web en GitHub Pages: monta las páginas desde `paginas/`, crea las fichas y las imágenes para compartir, genera `sitemap.xml` (para Google), reduce las fotos grandes de la galería y aligera la copia publicada (`herramientas/optimizar.mjs`).
 
 Para que la comprobación bloquee la publicación hay que elegir, una sola vez, *Settings → Pages → Build and deployment → Source → **GitHub Actions***. Mientras siga en «Deploy from a branch», la web se publica directamente desde `main` y la comprobación solo avisa.
+
+### Formularios
+
+Además de las ofertas, hay formularios para actualizar una ficha, añadir un proyecto, una publicación, una noticia o fotos de la galería, y para avisar de un error (`.github/ISSUE_TEMPLATE/`). Los procesa `.github/workflows/formularios.yml` con `herramientas/formulario.mjs` (y `herramientas/foto.py` para las fotos): comenta qué cambiará y lo publica cuando alguien con permiso marca «Publicar en la web». Cómo usarlos: EDITAR.md, apartado 0.
 
 ### Ofertas con formulario
 
@@ -127,6 +135,20 @@ En Equipo, el grupo (profesorado, posdoctorales…) sale del campo `puesto`. Si 
 `herramientas/optimizar.mjs` prepara la copia que se publica, sin tocar los archivos del repositorio: las páginas que no muestran publicaciones cargan `datos-base.js` (`datos.js` sin ellas), los resúmenes se parten en trozos pequeños, las listas usan miniaturas de las fotos y el código se compacta. Si una página nueva necesita las publicaciones, no la añadas a `SIN_PUB`.
 
 Si alguien cambia de nombre en la web, escribe el nombre nuevo en `"nombre"` y el de antes en `"antes"`: su dirección antigua llevará a la nueva. Cámbialo también en `herramientas/autores-openalex.json`.
+
+## Índice de la carpeta `herramientas/`
+
+Cada script explica al principio qué hace y cómo probarlo.
+
+| Para qué | Archivos |
+|---|---|
+| Montar y publicar la web | `generar-paginas.mjs` (páginas desde `paginas/`), `fichas.mjs` (una página por persona y proyecto), `tarjetas.py` (imágenes para compartir y miniaturas), `sitemap.mjs`, `optimizar.mjs` (aligera la copia publicada), `validar.mjs` (comprueba `datos.js`) |
+| Publicaciones | `actualizar-publicaciones.mjs`, `actualizar-citas.mjs`, `auto-publicaciones-extra.mjs`, `actualizar-sjr.mjs` (una vez al año) · datos: `autores-openalex.json`, `sjr-cuartiles.json`, `correcciones-texto.json` |
+| Automatizaciones mensuales | `auto-miembros.mjs` y `confirmar-miembros.mjs`, `auto-tesis.mjs`, `auto-datos-abiertos.mjs`, `auto-proyectos.mjs`, `auto-noticias.mjs` y `publicar-noticia.mjs` (con `estado/noticias-vistas.json`), `auto-espectrograma.mjs` (con `espectrogramas.json`), `auto-enlaces.mjs`, `cv-grupo.mjs` |
+| Ofertas | `oferta-desde-issue.mjs`, `auto-ofertas-uam.mjs` (con `ofertas-uam.json`), `caducar-ofertas.mjs` |
+| Formularios | `formulario.mjs`, `foto.py` |
+| A mano | `espectrograma.py` (prepara un espectrograma nuevo desde una grabación) |
+| Común a todos | `lib/comun.mjs` (leer y escribir `datos.js`, normalizar nombres, avisos) |
 
 ## Dependencias
 

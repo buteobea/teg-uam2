@@ -202,7 +202,7 @@ const signs = (m, txt) => firmas(m).some(f => String(txt || '').includes(f));
 const pid = p => slug(p.t);
 const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
 // al publicar se crean miniaturas de las fotos de personas (W.MINIS); la foto completa solo se usa en la ficha
-const mini = f => (W.MINIS || []).includes(f) ? f.replace(/^.*\/(.+)\.\w+$/, 'img/tarjetas/mini/$1.webp') : f;
+const mini = f => (W.MINIS || []).includes(f) ? f.replace(/^.*\/(.+)\.\w+$/, f.startsWith('img/galeria/') ? 'img/tarjetas/gal/$1.webp' : 'img/tarjetas/mini/$1.webp') : f;
 const avatar = m => m.foto ? `<img src="${esc(asset(mini(m.foto)))}" alt="" loading="lazy" onerror="this.replaceWith('${esc(initials(m.nombre))}')">` : esc(initials(m.nombre));
 
 /* ---------- navegación y pie ---------- */
@@ -394,7 +394,7 @@ galeria() {
   const cap = x => [tr(x, 'pie'), x.lugar, x.fecha].filter(Boolean).map(esc).join(' · ');
   const src = x => x.fuente ? ` · <a href="${esc(x.fuente)}">${EN ? 'source' : 'fuente'} ↗</a>` : '';
   const draw = () => { list = GAL.filter(x => !f || x.linea === f);
-    g.innerHTML = list.map((x, i) => `<figure><button class="gimg" data-i="${i}" aria-label="${esc(tr(x, 'pie') || S.photoBy)}"><img src="${esc(asset(x.img))}" alt="${esc(tr(x, 'pie') || '')}" loading="lazy"></button><figcaption>${cap(x)}<small>© ${esc(x.autor || 'TEG-UAM')}${src(x)}</small></figcaption></figure>`).join(''); };
+    g.innerHTML = list.map((x, i) => `<figure><button class="gimg" data-i="${i}" aria-label="${esc(tr(x, 'pie') || S.photoBy)}"><img src="${esc(asset(mini(x.img)))}" alt="${esc(tr(x, 'pie') || '')}" loading="lazy"></button><figcaption>${cap(x)}<small>© ${esc(x.autor || 'TEG-UAM')}${src(x)}</small></figcaption></figure>`).join(''); };
   draw();
   const dlg = $('#lightbox'); let cur = 0, opener = null;
   const show = i => { cur = (i + list.length) % list.length; const x = list[cur]; $('#lbimg').src = asset(x.img); $('#lbimg').alt = tr(x, 'pie') || ''; $('#lbcap').innerHTML = `${cap(x)} <small>© ${esc(x.autor || 'TEG-UAM')}${src(x)} · ${cur + 1}/${list.length}</small>`; };

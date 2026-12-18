@@ -54,4 +54,8 @@ for p in personas:
 for p in personas:
     f = RAIZ / p['foto'] if p['foto'] else None
     if f and f.exists(): ImageOps.fit(ImageOps.exif_transpose(Image.open(f)).convert('RGB'), (132, 132), Image.LANCZOS).save(SAL / 'mini' / f'{f.stem}.webp', quality=80, method=6)
+# miniaturas de la galería (la foto grande solo se carga al abrirla)
+(SAL / 'gal').mkdir(exist_ok=True)
+for g in (RAIZ / 'img/galeria').glob('*.*'):
+    im = ImageOps.exif_transpose(Image.open(g)).convert('RGB'); im.thumbnail((760, 760), Image.LANCZOS); im.save(SAL / 'gal' / f'{g.stem}.webp', quality=78, method=6)
 print(f'✓ {len(personas) * 2} imágenes para compartir')
