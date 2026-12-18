@@ -56,7 +56,8 @@ export async function main({ pedirFn = pedir, escribir = true } = {}) {
   // 2. datos de contacto de los miembros
   for (const m of M) {
     const p = enLista(m);
-    if (!p) { if (!m.antiguo) bajas.push(m); continue; }
+    // quien tiene su ficha en otro departamento (p. ej. Biología) no sale en estos listados: no es una baja
+    if (!p) { if (!m.antiguo && !(m.uam && !m.uam.includes('dpto-ecologia'))) bajas.push(m); continue; }
     const html = await pedirFn(p.url); if (!html) continue;
     const f = leerFicha(html), nuevo = { ...m }, cambios = [];
     if (!m.uam) { nuevo.uam = p.url; cambios.push('ficha UAM'); }

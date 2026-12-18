@@ -271,8 +271,6 @@ p{margin:0 0 1em;max-width:68ch}
 .meter .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
 .meter .tr{height:10px;background:var(--tint);border-radius:999px;overflow:hidden;border:1px solid var(--rule)}
 .meter .tr i{display:block;height:100%;width:0;background:var(--leaf);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
-.pubgrid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(24px,4vw,56px);align-items:start}
-@media(max-width:860px){.pubgrid{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;z-index:60}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
@@ -323,13 +321,10 @@ footer p{font-size:14.5px}
 .skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--leaf);color:#12170E;padding:8px 14px;border-radius:8px}.skip:focus{left:8px}
 .nav ul a.lang{border:1.5px solid currentColor;border-radius:999px;padding:6px 12px;margin:4px 0 4px 8px;font-size:13px;letter-spacing:.04em}
 .spec.noreal svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-.spec .strip{position:absolute;inset:0 auto 0 0;display:flex;height:100%;width:max-content;animation:sweep linear infinite}
 .spec .tile{position:relative;height:100%;flex:none}
 .spec .tile img{height:100%;width:auto;display:block;max-width:none}
 .spec .det{position:absolute;border:1.5px solid var(--straw);border-radius:2px}
 .spec .det em{position:absolute;left:-1.5px;bottom:100%;font:500 12px "IBM Plex Mono",monospace;font-style:italic;color:var(--straw);background:rgba(18,23,14,.82);padding:2px 6px;white-space:nowrap}
-@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.spec .strip{animation:none}}
 .person.old .av{filter:grayscale(1);opacity:.8}
 .ficha.big{grid-template-columns:max-content 1fr;gap:10px 20px;font-size:15.5px;border-top:1.5px solid var(--text);padding-top:16px}
 .ptime{margin-top:28px}.ptime .track{background-image:none}.ptime .bar{top:5px;bottom:5px}
@@ -409,12 +404,6 @@ h2.h3{font-size:19px;line-height:1.25;font-weight:650;font-stretch:106%}
 a.badge.oa{text-decoration:none;min-height:24px;line-height:22px}
 
 /* tesis agrupadas por año */
-.tgroup{border-top:1.5px solid var(--text)}
-.tgroup summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;cursor:pointer;font-weight:700;font-size:19px;list-style:none}
-.tgroup summary::-webkit-details-marker{display:none}
-.tgroup summary span:first-child::before{content:"▸";display:inline-block;width:1.2em;color:var(--acc);transition:transform .2s}
-.tgroup[open] summary span:first-child::before{transform:rotate(90deg)}
-.tgroup .tl{padding-bottom:18px}
 .impact .mc small{margin-bottom:8px}.impact .mc strong{font-weight:700;color:var(--text)}
 .impact #impnote{grid-column:1/4;margin:0;align-self:start}
 .impact{grid-template-rows:auto 1fr;row-gap:14px}.impact .mc{grid-row:span 2}
